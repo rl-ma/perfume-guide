@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Find Me a Perfume — INSY 669/670 RAG Studio</title>
+  <meta name="description" content="Editorial Retrieval-Augmented Fragrance Recommendation Studio for McGill MMA INSY 669/670 — TF-IDF, MiniLM-L6 + FAISS, Reciprocal Rank Fusion, and Local Qwen2.5-0.5B." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="apothecary-shell">
+    <!-- Top Editorial Header & Live Model Telemetry -->
+    <header class="site-header" role="banner">
+      <div class="header-top-row">
+        <div class="brand-identity">
+          <p class="brand-eyebrow">MCGILL MMA · INSY 669 / 670 TEXT ANALYTICS &amp; GROUNDED RAG LABORATORY</p>
+          <div class="brand-title-wrap">
+            <h1 class="brand-title">Find Me a Perfume</h1>
+            <span class="brand-divider" aria-hidden="true">—</span>
+            <span class="brand-subtitle">INSY 669/670 RAG Studio</span>
+          </div>
+        </div>
+
+        <!-- Live Model Readiness Telemetry Pill -->
+        <div class="telemetry-cluster" id="model-telemetry-pill" aria-live="polite" title="Live backend model telemetry from GET /health">
+          <span class="status-dot status-loading" id="model-status-dot" aria-hidden="true"></span>
+          <div class="telemetry-details">
+            <div class="telemetry-line-primary">
+              <span class="telemetry-model-tag" id="telemetry-embed-label">MiniLM-L6 + FAISS</span>
+              <span class="telemetry-sep" aria-hidden="true">&middot;</span>
+              <span class="telemetry-model-tag" id="telemetry-llm-label">Qwen2.5-0.5B-Instruct</span>
+            </div>
+            <div class="telemetry-line-secondary">
+              <span class="telemetry-state-badge" id="telemetry-llm-state">Connecting to /health…</span>
+              <span class="telemetry-device-chip" id="telemetry-device">CPU</span>
+              <span class="telemetry-pod-chip" id="telemetry-pod" hidden>local</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Corpus Size & Multi-Region Source Telemetry Strip -->
+      <div class="header-source-strip" aria-label="Indexed Fragrance Corpus Breakdown">
+        <div class="corpus-total-pill" id="corpus-pill">
+          <span class="corpus-label">INDEXED CORPUS</span>
+          <strong class="corpus-number" id="corpus-count">—</strong>
+          <span class="corpus-unit">fragrances</span>
+        </div>
+
+        <div class="source-pills-group" role="group" aria-label="Regional data sources">
+          <button type="button" class="source-region-pill" data-jump-region="Global" title="Inspect Global fragrances in Catalog Explorer">
+            <span class="region-dot region-dot-global" aria-hidden="true"></span>
+            <span class="region-pill-name">Global</span>
+            <span class="region-pill-sub">Fragrantica · Parfumo · Sephora</span>
+            <span class="region-pill-count" id="count-region-global">—</span>
+          </button>
+
+          <button type="button" class="source-region-pill" data-jump-region="CN-Nosetime" title="Inspect Chinese / Nosetime fragrances in Catalog Explorer">
+            <span class="region-dot region-dot-cn" aria-hidden="true"></span>
+            <span class="region-pill-name">CN · Nosetime</span>
+            <span class="region-pill-sub">香水时代 &amp; CN Niche</span>
+            <span class="region-pill-count" id="count-region-cn">—</span>
+          </button>
+
+          <button type="button" class="source-region-pill" data-jump-region="IN-DFA" title="Inspect Indian community fragrances in Catalog Explorer">
+            <span class="region-dot region-dot-in" aria-hidden="true"></span>
+            <span class="region-pill-name">IN · r/DesiFragranceAddicts</span>
+            <span class="region-pill-sub">High-Heat &amp; Monsoon Community</span>
+            <span class="region-pill-count" id="count-region-in">—</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Three Primary Navigation Tabs -->
+      <nav class="primary-tabs" role="tablist" aria-label="Studio Sections">
+        <button
+          type="button"
+          class="tab-btn is-active"
+          id="tab-btn-advisor"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-advisor"
+          data-tab="advisor"
+        >
+          <span class="tab-index">01</span>
+          <span class="tab-copy">
+            <span class="tab-title">Fragrance Advisor</span>
+            <span class="tab-caption">RAG Chat + Grounded Evidence</span>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="tab-btn"
+          id="tab-btn-eval"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-eval"
+          data-tab="eval"
+        >
+          <span class="tab-index">02</span>
+          <span class="tab-copy">
+            <span class="tab-title">Retrieval Experiment</span>
+            <span class="tab-caption">Recall@k &amp; Abstention Benchmark</span>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="tab-btn"
+          id="tab-btn-catalog"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-catalog"
+          data-tab="catalog"
+        >
+          <span class="tab-index">03</span>
+          <span class="tab-copy">
+            <span class="tab-title">Catalog Explorer &amp; Architecture</span>
+            <span class="tab-caption">Multi-Source Corpus + Local Model Guide</span>
+          </span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: FRAGRANCE ADVISOR (RAG CHAT + EVIDENCE)                        -->
+    <!-- ===================================================================== -->
+    <main class="studio-main">
+      <section
+        id="panel-advisor"
+        class="tab-panel is-active"
+        role="tabpanel"
+        aria-labelledby="tab-btn-advisor"
+      >
+        <!-- Architecture / Retriever Selector -->
+        <div class="control-deck">
+          <div class="deck-header">
+            <div>
+              <h2 class="deck-heading">Retriever Architecture Selector</h2>
+              <p class="deck-subheading">
+                Compare sparse keyword matching, dense neural embeddings, and rank-fused hybrid retrieval on identical queries.
+              </p>
+            </div>
+            <div class="session-turn-pill" id="turn-counter-badge">Session: 0 turns</div>
+          </div>
+
+          <div class="retriever-grid" role="radiogroup" aria-label="Retriever Architecture">
+            <!-- Mode 1: TF-IDF -->
+            <label class="retriever-card" data-mode-card="tfidf">
+              <input type="radio" name="retriever-mode" value="tfidf" />
+              <div class="retriever-card-top">
+                <span class="arch-badge badge-standard">COURSE STANDARD (Northstar Lab)</span>
+                <span class="retriever-radio-indicator" aria-hidden="true"></span>
+              </div>
+              <div class="retriever-card-title">Keyword: TF-IDF + Cosine</div>
+              <p class="retriever-card-desc">
+                Lexical bag-of-words &amp; n-gram sparse vectors (<code>TfidfVectorizer</code> + cosine similarity). High precision for exact brand or note names; vulnerable to vocabulary mismatch.
+              </p>
+            </label>
+
+            <!-- Mode 2: Semantic FAISS (Default) -->
+            <label class="retriever-card is-selected" data-mode-card="faiss">
+              <input type="radio" name="retriever-mode" value="faiss" checked />
+              <div class="retriever-card-top">
+                <span class="arch-badge badge-standard">COURSE STANDARD (Northstar Lab)</span>
+                <span class="retriever-radio-indicator" aria-hidden="true"></span>
+              </div>
+              <div class="retriever-card-title">Semantic: MiniLM-L6 + FAISS IndexFlatIP</div>
+              <p class="retriever-card-desc">
+                Dense 384-d embeddings (<code>all-MiniLM-L6-v2</code>, L2-normalized) indexed in exact <code>IndexFlatIP</code>. Captures olfactory mood, season, and paraphrased intent.
+              </p>
+            </label>
+
+            <!-- Mode 3: Hybrid RRF -->
+            <label class="retriever-card" data-mode-card="hybrid_rrf">
+              <input type="radio" name="retriever-mode" value="hybrid_rrf" />
+              <div class="retriever-card-top">
+                <span class="arch-badge badge-experimental">EXPERIMENTAL</span>
+                <span class="retriever-radio-indicator" aria-hidden="true"></span>
+              </div>
+              <div class="retriever-card-title">Hybrid: Reciprocal Rank Fusion (RRF)</div>
+              <p class="retriever-card-desc">
+                Scale-invariant rank fusion <code>&Sigma; 1 / (k + rank)</code> uniting lexical specificity (brands, notes) with dense semantic similarity across global &amp; regional reviews.
+              </p>
+            </label>
+          </div>
+
+          <!-- Pedagogical State Reset Notice (Chatbot_Complete_Classroom_Lab.ipynb rule) -->
+          <div class="pedagogical-reset-notice" id="state-reset-banner" role="status" hidden>
+            <div class="notice-body">
+              <span class="notice-kicker">CLASSROOM LAB PROTOCOL</span>
+              <p id="state-reset-text">
+                Switching retriever mode cleared conversation history (<code>history = []</code>) so prior turns do not contaminate controlled side-by-side retrieval comparisons.
+              </p>
+            </div>
+            <button type="button" class="notice-dismiss-btn" id="btn-dismiss-reset" aria-label="Dismiss notice">&times;</button>
+          </div>
+
+          <!-- Experimental Callout Banner -->
+          <div class="experimental-banner" id="experimental-banner" role="status" hidden>
+            <div class="experimental-banner-header">
+              <span class="experimental-pill">EXPERIMENTAL EXTENSION ACTIVE</span>
+              <span class="experimental-title">Beyond INSY 669/670 Northstar Lab Baseline</span>
+            </div>
+            <p class="experimental-methodology" id="experimental-core-explanation">
+              <strong>Why RRF Instead of Summing Raw Scores (Northstar Lab Cell 11):</strong>
+              Sparse lexical TF-IDF cosine scores and dense <code>MiniLM-L6</code> inner-product embeddings occupy incompatible numerical distributions and sparsity scales—summing raw scores directly causes dense similarity magnitudes to dominate lexical matches. Reciprocal Rank Fusion (<code>RRF(d) = &Sigma; 1 / (k + rank<sub>m</sub>(d))</code>) fuses scale-invariant ordinal ranks instead.
+            </p>
+            <ul class="experimental-notes-list" id="experimental-notes-list"></ul>
+          </div>
+
+          <!-- Fine-Grained RAG Controls Bar -->
+          <div class="advisor-controls-bar">
+            <div class="control-group">
+              <label for="control-region" class="control-label">Region / Source Filter</label>
+              <select id="control-region" class="apothecary-select">
+                <option value="all">All Sources (Global + CN + IN)</option>
+                <option value="Global">Global (Fragrantica · Parfumo · Sephora)</option>
+                <option value="CN-Nosetime">Chinese / Nosetime &amp; CN Niche</option>
+                <option value="IN-DFA">Indian / r/DesiFragranceAddicts</option>
+              </select>
+            </div>
+
+            <div class="control-group control-group-compact">
+              <label for="control-topk" class="control-label">Top-K Evidence</label>
+              <select id="control-topk" class="apothecary-select">
+                <option value="3">k = 3</option>
+                <option value="4" selected>k = 4</option>
+                <option value="5">k = 5</option>
+              </select>
+            </div>
+
+            <div class="toggles-cluster">
+              <label class="toggle-control" title="Generate natural-language grounded synthesis using local Qwen/Qwen2.5-0.5B-Instruct (or deterministic extractive fallback when unchecked)">
+                <input type="checkbox" id="control-use-llm" checked />
+                <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
+                <span class="toggle-text">Local Qwen2.5-0.5B LLM</span>
+              </label>
+
+              <label class="toggle-control" title="Mode E Customer Memory: extract and retain user scent preferences across multi-turn dialogue">
+                <input type="checkbox" id="control-use-memory" checked />
+                <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
+                <span class="toggle-text">Mode E Customer Memory</span>
+              </label>
+            </div>
+
+            <div class="controls-spacer"></div>
+
+            <button type="button" class="btn-secondary btn-clear" id="btn-clear-chat">
+              Clear Conversation
+            </button>
+          </div>
+
+          <!-- 5 Clickable Demo Query Chips -->
+          <div class="demo-chips-bar">
+            <span class="demo-chips-label">Curated Demo Queries:</span>
+            <div class="demo-chips-list" role="list">
+              <button
+                type="button"
+                class="demo-chip"
+                data-query="Something fresh and woody for summer, but not too sweet or heavy"
+              >
+                <span class="chip-tag">Negation · Summer</span>
+                <span class="chip-text">“Something fresh and woody for summer, but not too sweet or heavy”</span>
+              </button>
+
+              <button
+                type="button"
+                class="demo-chip"
+                data-query="Similar to Bleu de Chanel, but sweeter and warmer for winter evenings"
+              >
+                <span class="chip-tag">Proposal Anchor</span>
+                <span class="chip-text">“Similar to Bleu de Chanel, but sweeter and warmer for winter evenings”</span>
+              </button>
+
+              <button
+                type="button"
+                class="demo-chip"
+                data-query="Beast mode fresh citrus or vetiver for 40°C humid Indian summer/monsoon"
+              >
+                <span class="chip-tag">IN · High-Heat Climate</span>
+                <span class="chip-text">“Beast mode fresh citrus or vetiver for 40°C humid Indian summer/monsoon”</span>
+              </button>
+
+              <button
+                type="button"
+                class="demo-chip"
+                data-query="清冷木质茶香，适合秋冬安静看书穿 (Calm woody tea scent)"
+              >
+                <span class="chip-tag">CN · Cross-Lingual</span>
+                <span class="chip-text">“清冷木质茶香，适合秋冬安静看书穿 (Calm woody tea scent)”</span>
+              </button>
+
+              <button
+                type="button"
+                class="demo-chip chip-abstention"
+                data-query="What is your 60-day refund policy on opened perfume bottles?"
+              >
+                <span class="chip-tag">Course Policy · Abstention</span>
+                <span class="chip-text">“What is your 60-day refund policy on opened perfume bottles?”</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Two-Column Split Workspace -->
+        <div class="advisor-workspace">
+          <!-- LEFT COLUMN: Multi-Turn Consultation Dialogue -->
+          <div class="workspace-col chat-column">
+            <div class="column-header">
+              <div>
+                <h3 class="column-title">Grounded Consultation Log</h3>
+                <p class="column-subtitle">Click any <code>[PERF-XXXX]</code> citation badge to spotlight its retrieved dossier card.</p>
+              </div>
+              <span class="memory-state-pill" id="active-memory-indicator">Mode E Memory: Ready</span>
+            </div>
+
+            <div class="chat-log" id="chat-log" aria-live="polite">
+              <div class="chat-welcome-card" id="chat-welcome-card">
+                <p class="welcome-eyebrow">APOTHECARY CONSULTATION DESK</p>
+                <h4 class="welcome-heading">Describe an olfactory mood, climate, note profile, or reference bottle.</h4>
+                <p class="welcome-copy">
+                  Every recommendation is strictly grounded in retrieved catalog records and community reviews across
+                  <strong>Global</strong>, <strong>Nosetime (中文)</strong>, and <strong>r/DesiFragranceAddicts</strong>.
+                  Out-of-scope store policy questions trigger <strong>Course AI Policy grounded abstention</strong> rather than hallucination.
+                </p>
+                <div class="welcome-pillars">
+                  <div class="welcome-pillar">
+                    <span class="pillar-code">[PERF-XXXX]</span>
+                    <span>Clickable inline evidence citations</span>
+                  </div>
+                  <div class="welcome-pillar">
+                    <span class="pillar-code">Mode E</span>
+                    <span>Multi-turn scent preference memory</span>
+                  </div>
+                  <div class="welcome-pillar">
+                    <span class="pillar-code">Inspectable</span>
+                    <span>Full grounded system prompt preview</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <form class="chat-composer" id="chat-form" autocomplete="off">
+              <label for="query-input" class="sr-only">Describe your ideal fragrance</label>
+              <textarea
+                id="query-input"
+                class="composer-textarea"
+                rows="2"
+                placeholder="Ask for a fragrance profile, occasion, climate, or comparison (English or 中文)… Press Enter to send"
+                required
+              ></textarea>
+              <div class="composer-actions">
+                <span class="composer-hint" id="composer-mode-hint">Active: Semantic (MiniLM-L6 + FAISS)</span>
+                <button type="submit" class="btn-primary" id="btn-submit-query">
+                  <span id="submit-btn-label">Consult Advisor</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- RIGHT COLUMN: Retrieved Fragrance Evidence Cards -->
+          <div class="workspace-col evidence-column">
+            <div class="column-header">
+              <div>
+                <h3 class="column-title">Retrieved Fragrance Evidence</h3>
+                <p class="column-subtitle" id="evidence-subtitle">Top-K retrieved dossier cards &amp; olfactory pyramids</p>
+              </div>
+              <span class="evidence-count-badge" id="evidence-meta-badge">Awaiting query</span>
+            </div>
+
+            <div class="evidence-list" id="evidence-list">
+              <div class="evidence-empty-state" id="evidence-empty-state">
+                <div class="specimen-emblem" aria-hidden="true">No. 00</div>
+                <h4>No Active Evidence Dossier</h4>
+                <p>
+                  Submit a natural-language fragrance query or select one of the five curated pedagogical demo chips above to inspect retrieved
+                  <code>[PERF-XXXX]</code> records, similarity scores, olfactory note pyramids, main accords, and community reviews.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- TAB 2: RETRIEVAL EXPERIMENT (RECALL@K BENCHMARK)                      -->
+      <!-- ===================================================================== -->
+      <section
+        id="panel-eval"
+        class="tab-panel"
+        role="tabpanel"
+        aria-labelledby="tab-btn-eval"
+        hidden
+      >
+        <div class="section-hero-card">
+          <div class="section-hero-copy">
+            <p class="section-eyebrow">CONTROLLED EMPIRICAL EVALUATION · DATA/EVAL_QUERIES.JSON</p>
+            <h2 class="section-title">Retriever Benchmark: Keyword vs. Semantic vs. Hybrid RRF</h2>
+            <p class="section-desc">
+              Evaluates all three retrieval architectures live on the curated test benchmark covering lexical note matching, paraphrased seasonal moods,
+              negation constraints, high-heat Indian monsoon slang, Chinese cross-lingual descriptions, and mandatory out-of-scope abstention queries.
+            </p>
+          </div>
+
+          <div class="eval-controls">
+            <div class="control-group control-group-compact">
+              <label for="eval-k-select" class="control-label">Cutoff (k)</label>
+              <select id="eval-k-select" class="apothecary-select">
+                <option value="3">Recall@3</option>
+                <option value="5" selected>Recall@5</option>
+                <option value="10">Recall@10</option>
+              </select>
+            </div>
+            <button type="button" class="btn-primary btn-eval-run" id="btn-run-eval">
+              Run Live Benchmark
+            </button>
+          </div>
+        </div>
+
+        <div class="eval-status-banner" id="eval-status-box" hidden></div>
+
+        <!-- Pre-run Instructional State -->
+        <div class="eval-empty-card" id="eval-empty-state">
+          <div class="specimen-emblem" aria-hidden="true">R@5</div>
+          <h3>Ready to Execute Live Retrieval Benchmark</h3>
+          <p>
+            Click <strong>Run Live Benchmark</strong> to query <code>GET /api/eval?k=5</code> and compare
+            <strong>Keyword (TF-IDF)</strong>, <strong>Semantic (MiniLM-L6 + FAISS)</strong>, and
+            <strong>Hybrid (Reciprocal Rank Fusion — Experimental)</strong> across <code>Recall@k</code>,
+            <code>Abstention Accuracy</code>, and <code>Mean Latency (ms)</code>.
+          </p>
+        </div>
+
+        <!-- Populated Benchmark Results -->
+        <div class="eval-results-wrap" id="eval-results-container" hidden>
+          <!-- Summary Comparison Table & Horizontal Score Bars -->
+          <div class="eval-summary-grid">
+            <div class="eval-card">
+              <div class="eval-card-header">
+                <h3>Aggregate Metric Comparison</h3>
+                <span class="eval-meta-pill" id="eval-query-count-pill">k = 5</span>
+              </div>
+              <div class="table-responsive">
+                <table class="apothecary-table" id="eval-summary-table">
+                  <thead>
+                    <tr>
+                      <th>Retriever Mode</th>
+                      <th>Classification</th>
+                      <th id="th-recall-k">Recall@5</th>
+                      <th>Abstention Acc.</th>
+                      <th>Avg Latency</th>
+                    </tr>
+                  </thead>
+                  <tbody id="eval-summary-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="eval-card">
+              <div class="eval-card-header">
+                <h3>Visual Score Distribution</h3>
+                <span class="eval-meta-pill">Higher % is better · Lower ms is faster</span>
+              </div>
+              <div class="eval-bars-stack" id="eval-bars-grid"></div>
+            </div>
+          </div>
+
+          <!-- Per-Query Hit / Miss Breakdown -->
+          <div class="eval-card eval-per-query-card">
+            <div class="eval-card-header eval-card-header-wrap">
+              <div>
+                <h3>Per-Query Hit / Miss &amp; Abstention Breakdown</h3>
+                <p class="eval-card-sub">Inspect individual benchmark prompts and send any query directly to the Fragrance Advisor.</p>
+              </div>
+              <div class="filter-pill-row" id="eval-filter-group" role="group" aria-label="Filter benchmark rows">
+                <button type="button" class="mini-filter-pill is-active" data-eval-filter="all">All Queries</button>
+                <button type="button" class="mini-filter-pill" data-eval-filter="retrieval">Retrieval Queries</button>
+                <button type="button" class="mini-filter-pill" data-eval-filter="abstention">Abstention Tests</button>
+                <button type="button" class="mini-filter-pill" data-eval-filter="diff">Mode Disagreements</button>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="apothecary-table per-query-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Benchmark Query &amp; Expected Ground Truth</th>
+                    <th>Keyword (TF-IDF)</th>
+                    <th>Semantic (FAISS)</th>
+                    <th>Hybrid (RRF · Exp)</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="eval-per-query-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- TAB 3: CATALOG EXPLORER & MODEL ARCHITECTURE GUIDE                    -->
+      <!-- ===================================================================== -->
+      <section
+        id="panel-catalog"
+        class="tab-panel"
+        role="tabpanel"
+        aria-labelledby="tab-btn-catalog"
+        hidden
+      >
+        <!-- Architecture Guide Card -->
+        <div class="architecture-guide-card">
+          <div class="arch-guide-header">
+            <div>
+              <p class="section-eyebrow">SYSTEM ARCHITECTURE &amp; COURSE AI POLICY TRANSPARENCY</p>
+              <h2 class="section-title">How the Models Load &amp; Run Locally (Zero External Paid APIs)</h2>
+            </div>
+            <span class="arch-runtime-pill" id="arch-runtime-summary">100% Local Execution</span>
+          </div>
+
+          <!-- 4-Stage Visual Pipeline Diagram -->
+          <div class="pipeline-diagram" aria-label="RAG Architecture Pipeline">
+            <div class="pipeline-stage">
+              <div class="stage-step-num">STAGE 01 · CORPUS</div>
+              <h3 class="stage-title">Multi-Source Fragrance harmonization</h3>
+              <p class="stage-body">
+                Unifies structured olfactory pyramids, accords, and community reviews across
+                <strong>Global</strong> (Fragrantica, Parfumo, FragDB, Sephora),
+                <strong>CN · Nosetime</strong> (香水时代 &amp; Chinese niche houses), and
+                <strong>IN · r/DesiFragranceAddicts</strong>.
+              </p>
+              <div class="stage-code-tag">data/perfumes.json</div>
+            </div>
+
+            <div class="pipeline-arrow" aria-hidden="true">&rarr;</div>
+
+            <div class="pipeline-stage">
+              <div class="stage-step-num">STAGE 02 · INDEXING</div>
+              <h3 class="stage-title">Dual Lexical &amp; Dense Vector Stores</h3>
+              <p class="stage-body">
+                <strong>TF-IDF:</strong> <code>TfidfVectorizer</code> sparse cosine matrix.<br />
+                <strong>Semantic:</strong> <code>all-MiniLM-L6-v2</code> encodes composite scent documents into L2-normalized <code>384-d</code> vectors inside <code>faiss.IndexFlatIP(384)</code>.
+              </p>
+              <div class="stage-code-tag">faiss.IndexFlatIP(384)</div>
+            </div>
+
+            <div class="pipeline-arrow" aria-hidden="true">&rarr;</div>
+
+            <div class="pipeline-stage stage-experimental">
+              <div class="stage-step-num">STAGE 03 · EXPERIMENTAL</div>
+              <h3 class="stage-title">RRF Fusion &amp; Cross-Lingual Glossary</h3>
+              <p class="stage-body">
+                Optional CN&harr;EN olfactory term expansion + regional filtering + Reciprocal Rank Fusion
+                <code>&Sigma; 1/(60 + rank)</code>—avoiding uncalibrated raw score addition (Northstar Lab Cell 11).
+              </p>
+              <div class="stage-code-tag">mode = "hybrid_rrf"</div>
+            </div>
+
+            <div class="pipeline-arrow" aria-hidden="true">&rarr;</div>
+
+            <div class="pipeline-stage">
+              <div class="stage-step-num">STAGE 04 · GENERATION</div>
+              <h3 class="stage-title">Grounded Local Causal LLM</h3>
+              <p class="stage-body">
+                <code>Qwen/Qwen2.5-0.5B-Instruct</code> loaded locally via Hugging Face <code>AutoModelForCausalLM</code> + Mode E memory, strict <code>[PERF-XXXX]</code> citations, and confidence-gated abstention.
+              </p>
+              <div class="stage-code-tag">AutoModelForCausalLM</div>
+            </div>
+          </div>
+
+          <!-- Live Model Spec Strip populated from /health -->
+          <div class="arch-specs-strip" id="arch-specs-strip">
+            <div class="spec-cell">
+              <span class="spec-label">Embedding Encoder</span>
+              <code class="spec-value" id="spec-embed-model">sentence-transformers/all-MiniLM-L6-v2</code>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-label">Dense Vector Index</span>
+              <code class="spec-value" id="spec-faiss-index">faiss.IndexFlatIP (384-d, L2-norm)</code>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-label">Causal Generator</span>
+              <code class="spec-value" id="spec-llm-model">Qwen/Qwen2.5-0.5B-Instruct</code>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-label">Compute Device &amp; Status</span>
+              <code class="spec-value" id="spec-device-status">Checking /health…</code>
+            </div>
+          </div>
+        </div>
+
+        <!-- Searchable & Filterable Catalog Explorer -->
+        <div class="catalog-explorer-card">
+          <div class="catalog-toolbar">
+            <div class="catalog-toolbar-left">
+              <h2 class="catalog-heading">Multi-Source Fragrance Catalog Explorer</h2>
+              <p class="catalog-subheading" id="catalog-count-label">Loading indexed fragrances…</p>
+            </div>
+
+            <div class="catalog-controls">
+              <div class="region-filter-tabs" role="group" aria-label="Filter catalog by region">
+                <button type="button" class="catalog-region-btn is-active" data-cat-region="all">All Sources</button>
+                <button type="button" class="catalog-region-btn" data-cat-region="Global">Global</button>
+                <button type="button" class="catalog-region-btn" data-cat-region="CN-Nosetime">CN · Nosetime</button>
+                <button type="button" class="catalog-region-btn" data-cat-region="IN-DFA">IN · r/DesiFragranceAddicts</button>
+              </div>
+
+              <div class="catalog-search-box">
+                <label for="catalog-search-input" class="sr-only">Search catalog by perfume, brand, note, or accord</label>
+                <input
+                  type="search"
+                  id="catalog-search-input"
+                  class="apothecary-input"
+                  placeholder="Search brand, perfume, note, accord, or 中文…"
+                />
+                <button type="button" class="search-clear-btn" id="catalog-search-clear" hidden aria-label="Clear search">&times;</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="catalog-grid" id="catalog-grid" aria-live="polite"></div>
+
+          <div class="catalog-footer" id="catalog-load-more-wrap" hidden>
+            <button type="button" class="btn-secondary" id="btn-catalog-more">
+              Load More Fragrances
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        <strong>Find Me a Perfume</strong> &middot; McGill MMA INSY 669/670 Text Analytics &amp; RAG Project &middot;
+        Course-Standard <code>TF-IDF</code> &amp; <code>MiniLM-L6 + FAISS</code> + Experimental <code>Hybrid RRF</code> &amp; Local <code>Qwen2.5-0.5B-Instruct</code>
+      </p>
+    </footer>
+  </div>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

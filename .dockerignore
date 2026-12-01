@@ -1,0 +1,19 @@
+# [COURSE-STANDARD: INSY670 .dockerignore]
+__pycache__/
+*.py[codz]
+.git/
+
+# [EXPERIMENTAL: Exclude local virtualenvs, OS artifacts, and runtime embedding caches from build context]
+.venv/
+venv/
+env/
+.cache/
+data/.cache*
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.vscode/
+.DS_Store
+.env
+.env.*
+*.docx

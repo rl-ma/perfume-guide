@@ -1,0 +1,15 @@
+# [COURSE-STANDARD: INSY670 requirements.txt — Flask web service + scikit-learn]
+flask>=3.0
+scikit-learn>=1.3
+numpy>=1.26
+
+# [COURSE-STANDARD: ASS4.ipynb Step A.1.2 — NLTK English stopwords for negation-preserving preprocessing]
+nltk>=3.8
+
+# [COURSE-STANDARD: Northstar_RAG_FAISS_Revised_Lab.ipynb Cell 3 — MiniLM embeddings, FAISS, and Qwen2.5]
+faiss-cpu>=1.8
+torch>=2.2
+transformers>=4.45
+accelerate>=0.34
+huggingface-hub>=0.25
+sentence-transformers>=3.0
