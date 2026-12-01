@@ -187,24 +187,78 @@ h2 {
 }
 .infobox th { width: 42%; color: var(--wiki-muted); font-weight: 600; }
 
-/* Search box */
+/* LLM Chat Panel (Wiki-styled, ready for Qwen3-4B plugin) */
+.chat-panel {
+  background: var(--wiki-subtle);
+  border: 1px solid var(--wiki-border);
+  padding: 12px 14px;
+  margin-bottom: 16px;
+}
+.chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--wiki-border-soft);
+  font-size: 13px;
+}
+.chat-header-controls { display: flex; gap: 8px; align-items: center; }
+.chat-log {
+  background: var(--wiki-surface);
+  border: 1px solid var(--wiki-border-soft);
+  padding: 12px;
+  max-height: 320px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.chat-msg {
+  padding: 8px 10px;
+  border: 1px solid #eaecf0;
+  background: var(--wiki-subtle);
+}
+.chat-msg.user {
+  background: #eaf3ff;
+  border-color: #c8dcf7;
+}
+.chat-role {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--wiki-muted);
+  margin-bottom: 2px;
+}
+.chat-body { font-size: 13.5px; }
+.chat-input-row { display: flex; gap: 8px; align-items: stretch; }
+.chat-input-row textarea {
+  flex: 1;
+  padding: 7px 10px;
+  border: 1px solid var(--wiki-border);
+  font-family: inherit;
+  font-size: 13.5px;
+  resize: vertical;
+}
+.wiki-btn-secondary {
+  background: var(--wiki-surface);
+  color: var(--wiki-ink);
+  border: 1px solid var(--wiki-border);
+  padding: 5px 10px;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.wiki-btn-secondary:hover { background: var(--wiki-table-head); }
+
+/* Search box (Catalog tab) */
 .wiki-search-box {
   background: var(--wiki-subtle);
   border: 1px solid var(--wiki-border-soft);
   padding: 12px 14px;
   margin-bottom: 16px;
 }
-.search-meta-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 12px;
-  align-items: center;
-  margin-bottom: 10px;
-  font-size: 12.5px;
-}
-.search-meta-row input { flex: 1 1 260px; }
-.search-form-row { display: flex; gap: 8px; }
-.search-form-row input { flex: 1; }
 input, select {
   padding: 6px 9px;
   border: 1px solid var(--wiki-border);

@@ -67,43 +67,54 @@
 
           <!-- Right-hand Wiki Infobox -->
           <table class="infobox">
-            <caption>Perfume Guide RAG System</caption>
+            <caption>Perfume Guide System</caption>
             <tbody>
               <tr><th>Course</th><td>McGill MMA INSY 669/670</td></tr>
               <tr><th>Catalog Size</th><td>1,502 fragrances &amp; attars</td></tr>
               <tr><th>Sources</th><td>Scento, Khuloud (CC BY 4.0)</td></tr>
               <tr><th>Social Corpus</th><td>10,802 YT + 738 Reddit</td></tr>
               <tr><th>Dense Index</th><td><code>all-MiniLM-L6-v2</code> + FAISS</td></tr>
-              <tr><th>Local Generator</th><td><code>Qwen/Qwen3-4B</code> (Colab T4)</td></tr>
-              <tr><th>Hosting</th><td>GitHub Pages (static)</td></tr>
+              <tr><th>LLM Plugin</th><td><code>Qwen/Qwen3-4B</code></td></tr>
             </tbody>
           </table>
 
           <p>
             <strong>Find Me a Perfume</strong> is a natural-language fragrance discovery and social media text analytics
             project. Unlike rigid e-commerce dropdowns, this advisor matches subjective descriptions—such as
-            <em>"fresh citrus and vetiver for hot summer office, not too sweet"</em>—against verified catalog entries
-            and cites each recommendation by its exact catalog identifier (e.g., <code>[PERF-0517]</code>).
+            <em>"fresh citrus and vetiver for hot summer office, not too sweet"</em>—against verified catalog entries.
           </p>
 
-          <h2>Search the Fragrance Catalog</h2>
-          <div class="wiki-search-box">
-            <div class="search-meta-row">
-              <label for="api-url">Live RAG Backend URL <span class="muted">(optional Flask/Colab tunnel)</span></label>
-              <input id="api-url" type="url" placeholder="Leave blank for instant client-side search over 1,502 entries" />
-              <label for="region-select">Region</label>
-              <select id="region-select">
-                <option value="all">All Regions</option>
-                <option value="Global">Global (Scento)</option>
-                <option value="IN-DFA">India / Attars (Khuloud)</option>
-              </select>
+          <h2>Qwen3-4B Fragrance Chat</h2>
+          <div class="chat-panel">
+            <div class="chat-header">
+              <span><strong>Assistant:</strong> <code>Qwen/Qwen3-4B</code> Plugin <span class="muted">(grounded in 1,502 catalog entries)</span></span>
+              <div class="chat-header-controls">
+                <select id="region-select" aria-label="Region filter">
+                  <option value="all">All Regions</option>
+                  <option value="Global">Global (Scento)</option>
+                  <option value="IN-DFA">India / Attars (Khuloud)</option>
+                </select>
+                <button type="button" id="btn-clear-chat" class="wiki-btn-secondary">Clear chat</button>
+              </div>
             </div>
-            <form id="search-form" class="search-form-row">
-              <input id="query-input" type="text" placeholder="Describe notes, season, occasion, or mood…" required />
-              <button type="submit" class="wiki-btn">Search</button>
+
+            <div id="chat-log" class="chat-log">
+              <div class="chat-msg assistant">
+                <div class="chat-role">Qwen3-4B Advisor</div>
+                <div class="chat-body">
+                  Ask me for a fragrance by notes, season, occasion, or mood. For example:
+                  <em>"fresh citrus and vetiver for summer office"</em> or <em>"smoky oud and leather for winter evenings"</em>.
+                </div>
+              </div>
+            </div>
+
+            <form id="chat-form" class="chat-input-row">
+              <textarea id="query-input" rows="2" placeholder="Message Qwen3-4B Fragrance Advisor…" required></textarea>
+              <button type="submit" class="wiki-btn">Send</button>
             </form>
+
             <div class="example-links">
-              <span class="muted">Example queries:</span>
+              <span class="muted">Try asking:</span>
               <a href="#" class="chip" data-q="fresh citrus bergamot vetiver for summer office">Fresh summer office</a> ·
               <a href="#" class="chip" data-q="warm vanilla tonka amber gourmand winter date night">Winter date night</a> ·
               <a href="#" class="chip" data-q="smoky oud leather dark evening">Smoky oud &amp; leather</a> ·
@@ -112,8 +123,10 @@
             </div>
           </div>
 
-          <div id="answer-box" class="ambox hidden"></div>
-          <div id="results-list" class="wiki-results"></div>
+          <div id="results-section" class="hidden">
+            <h2>Matched Catalog Entries</h2>
+            <div id="results-list" class="wiki-results"></div>
+          </div>
         </section>
 
         <!-- TAB 2: CATALOG EXPLORER -->
@@ -122,7 +135,7 @@
           <div class="site-sub">Verified fragrance &amp; attar records from Scento (1,479) and Khuloud Perfumes (23)</div>
 
           <div class="wiki-search-box catalog-controls">
-            <input id="catalog-filter" type="text" placeholder="Filter by ID, fragrance name, brand, family, or note…" />
+            <input id="catalog-filter" type="text" placeholder="Filter by fragrance name, brand, family, or note…" />
             <select id="catalog-region">
               <option value="all">All Regions</option>
               <option value="Global">Global (Scento)</option>
@@ -135,11 +148,10 @@
             <table class="wikitable" id="catalog-table">
               <thead>
                 <tr>
-                  <th>ID</th>
                   <th>Fragrance</th>
                   <th>Brand</th>
                   <th>Family</th>
-                  <th>Key Notes</th>
+                  <th>Notes</th>
                   <th>Region</th>
                 </tr>
               </thead>

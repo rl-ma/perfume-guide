@@ -113,7 +113,14 @@
       "earthy"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Cardamom",
+      "Pink Pepper",
+      "Patchouli",
+      "Amber",
+      "Oud",
+      "Tonka Bean"
+    ],
     "base_notes": [],
     "seasons": [
       "autumn",
@@ -243,7 +250,15 @@
       "spicy"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Cardamom",
+      "Iris",
+      "Violet",
+      "Ambroxan",
+      "Sandalwood",
+      "Papyrus",
+      "Cedarwood"
+    ],
     "base_notes": [],
     "seasons": [
       "autumn",
@@ -375,7 +390,11 @@
       "creamy"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Ylang-Ylang",
+      "Rose",
+      "Jasmine"
+    ],
     "base_notes": [],
     "seasons": [
       "spring",
@@ -411,7 +430,15 @@
       "rich"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Oud",
+      "Oud",
+      "Lavender",
+      "Saffron",
+      "Patchouli",
+      "Musk",
+      "Nutmeg"
+    ],
     "base_notes": [],
     "seasons": [
       "autumn",
@@ -491,7 +518,11 @@
       "creamy"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Coffee",
+      "White Flowers",
+      "Vanilla"
+    ],
     "base_notes": [],
     "seasons": [
       "autumn",
@@ -625,7 +656,14 @@
       "fruity"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Tobacco",
+      "Ginger",
+      "Spice",
+      "Tonka Bean",
+      "Chocolate",
+      "Fruit"
+    ],
     "base_notes": [],
     "seasons": [
       "autumn",
@@ -790,7 +828,12 @@
       "musky"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Ambroxan",
+      "Jasmine",
+      "Oakmoss",
+      "Ambrette"
+    ],
     "base_notes": [],
     "seasons": [
       "autumn",
@@ -826,7 +869,11 @@
       "salty"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Sea Notes",
+      "Mandarin",
+      "Sage"
+    ],
     "base_notes": [],
     "seasons": [
       "spring",
@@ -958,7 +1005,11 @@
       "creamy"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Neroli",
+      "Amber",
+      "Musk"
+    ],
     "base_notes": [],
     "seasons": [
       "autumn",
@@ -994,7 +1045,14 @@
       "sweet"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Cinnamon",
+      "Rum",
+      "Tobacco",
+      "Saffron",
+      "Sandalwood",
+      "Hedione"
+    ],
     "base_notes": [],
     "seasons": [
       "autumn",
@@ -1124,7 +1182,11 @@
       "fresh"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Sea Notes",
+      "Iris",
+      "Vanilla"
+    ],
     "base_notes": [],
     "seasons": [
       "spring",
@@ -1160,7 +1222,11 @@
       "fresh"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Bergamot",
+      "Praline",
+      "Patchouli"
+    ],
     "base_notes": [],
     "seasons": [
       "spring",
@@ -1243,7 +1309,14 @@
       "sweet"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Mushroom",
+      "Ylang-Ylang",
+      "Orchid",
+      "Plum",
+      "Rum",
+      "Patchouli"
+    ],
     "base_notes": [],
     "seasons": [
       "autumn",
@@ -1455,7 +1528,11 @@
       "creamy"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Ginger",
+      "Tuberose",
+      "Sandalwood"
+    ],
     "base_notes": [],
     "seasons": [
       "autumn",
@@ -1538,7 +1615,13 @@
       "musky"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Vanilla",
+      "Tonka Bean",
+      "Amberwood",
+      "Musk",
+      "Brown Sugar"
+    ],
     "base_notes": [],
     "seasons": [
       "autumn",
@@ -1667,7 +1750,11 @@
       "creamy"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Iris",
+      "Neroli",
+      "Geranium"
+    ],
     "base_notes": [],
     "seasons": [
       "spring",
@@ -1804,7 +1891,14 @@
       "sweet"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Bergamot",
+      "Turkish Rose",
+      "Rose",
+      "Jasmine",
+      "Vanilla",
+      "Hedione"
+    ],
     "base_notes": [],
     "seasons": [
       "spring",
@@ -1888,7 +1982,11 @@
       "creamy"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Jasmine Sambac",
+      "Cashmeran",
+      "Vanilla"
+    ],
     "base_notes": [],
     "seasons": [
       "autumn",
@@ -2156,7 +2254,11 @@
       "creamy"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Jasmine Sambac",
+      "Cashmeran",
+      "Amber"
+    ],
     "base_notes": [],
     "seasons": [
       "autumn",
@@ -2339,7 +2441,14 @@
       "floral"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Cherry",
+      "Almond",
+      "Griotte Syrup",
+      "Rose",
+      "Balsam of Peru",
+      "Tonka Bean"
+    ],
     "base_notes": [],
     "seasons": [
       "autumn",
@@ -2705,7 +2814,12 @@
       "resinous"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Mango",
+      "Lotus",
+      "Incense",
+      "Sycamore wood"
+    ],
     "base_notes": [],
     "seasons": [
       "spring",
@@ -2740,7 +2854,11 @@
       "herbal"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Mandarin",
+      "Bergamot",
+      "Tarragon"
+    ],
     "base_notes": [],
     "seasons": [
       "spring",
@@ -2949,7 +3067,11 @@
       "sweet"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Lavender",
+      "Liquorice",
+      "Cypress"
+    ],
     "base_notes": [],
     "seasons": [
       "spring",
@@ -3030,7 +3152,13 @@
       "smoky"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "White Flowers",
+      "Amber",
+      "Vanilla",
+      "Musk",
+      "Castoreum"
+    ],
     "base_notes": [],
     "seasons": [
       "autumn",
@@ -3066,7 +3194,11 @@
       "fresh"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Vanilla",
+      "Lavandin",
+      "Vetiver"
+    ],
     "base_notes": [],
     "seasons": [
       "autumn",
@@ -3349,7 +3481,14 @@
       "floral"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Bergamot",
+      "Cardamom",
+      "Pistachio",
+      "Ylang-Ylang",
+      "Benzoin",
+      "Coco de Mer"
+    ],
     "base_notes": [],
     "seasons": [
       "autumn",
@@ -3563,7 +3702,11 @@
       "fresh"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Elemi",
+      "Benzoin",
+      "Bitter orange"
+    ],
     "base_notes": [],
     "seasons": [
       "autumn",
@@ -3599,7 +3742,12 @@
       "earthy"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Honey",
+      "Gardenia",
+      "Blood Orange",
+      "Patchouli"
+    ],
     "base_notes": [],
     "seasons": [
       "spring",
@@ -3635,7 +3783,15 @@
       "green"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Tea",
+      "Bergamot",
+      "Fig",
+      "Bay",
+      "Cedarwood",
+      "Vetiver",
+      "Musk"
+    ],
     "base_notes": [],
     "seasons": [
       "spring",
@@ -4124,7 +4280,15 @@
       "herbal"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Bergamot",
+      "Lavender",
+      "Cedarwood",
+      "Patchouli",
+      "Sandalwood",
+      "Hedione",
+      "Musk"
+    ],
     "base_notes": [],
     "seasons": [
       "spring",
@@ -4262,7 +4426,12 @@
       "earthy"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Bergamot",
+      "Orange Blossom",
+      "Crystal Moss",
+      "Vanilla"
+    ],
     "base_notes": [],
     "seasons": [
       "spring",
@@ -5303,7 +5472,11 @@
       "creamy"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Pear",
+      "Gardenia",
+      "Brown Sugar"
+    ],
     "base_notes": [],
     "seasons": [
       "autumn",
@@ -5685,7 +5858,11 @@
       "creamy"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Almond",
+      "Jasmine Sambac",
+      "Vanilla"
+    ],
     "base_notes": [],
     "seasons": [
       "autumn",
@@ -5764,7 +5941,15 @@
       "citrusy"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Bergamot",
+      "Sage",
+      "Lavender",
+      "Palo Santo",
+      "Pepper",
+      "Sandalwood",
+      "Oud"
+    ],
     "base_notes": [],
     "seasons": [
       "spring",
@@ -5851,7 +6036,11 @@
       "fresh"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Grapefruit",
+      "Mango",
+      "Tonka Bean"
+    ],
     "base_notes": [],
     "seasons": [
       "spring",
@@ -6130,7 +6319,11 @@
       "woody"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Raspberry",
+      "Rose",
+      "Akigalawood"
+    ],
     "base_notes": [],
     "seasons": [
       "spring",
@@ -6166,7 +6359,18 @@
       "warm"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Orange Blossom",
+      "Osmanthus",
+      "Rose",
+      "Musk",
+      "Peach",
+      "Amber",
+      "Musk",
+      "Vanilla",
+      "Vetiver",
+      "Musk"
+    ],
     "base_notes": [],
     "seasons": [
       "spring",
@@ -6390,7 +6594,14 @@
       "powdery"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Almond",
+      "Tonka Bean",
+      "Iris",
+      "Cashmeran",
+      "Leather",
+      "Clary Sage"
+    ],
     "base_notes": [],
     "seasons": [
       "autumn",
@@ -6650,7 +6861,11 @@
       "floral"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Linen",
+      "Peony",
+      "Musk"
+    ],
     "base_notes": [],
     "seasons": [
       "spring",
@@ -7323,7 +7538,11 @@
       "fresh"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Lemon",
+      "Orange Blossom",
+      "Amberwood"
+    ],
     "base_notes": [],
     "seasons": [
       "spring",
@@ -7543,7 +7762,13 @@
       "woody"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "White Flowers",
+      "Amber",
+      "Sandalwood",
+      "Vanilla",
+      "Musk"
+    ],
     "base_notes": [],
     "seasons": [
       "autumn",
@@ -8311,7 +8536,16 @@
       "fruity"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Saffron",
+      "Raspberry",
+      "Thyme",
+      "Frankincense",
+      "Night Blooming Jasmine",
+      "Leather",
+      "Suede",
+      "Amberwood"
+    ],
     "base_notes": [],
     "seasons": [
       "autumn",
@@ -8602,7 +8836,11 @@
       "fresh"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Sandalwood",
+      "Lavender",
+      "Musk"
+    ],
     "base_notes": [],
     "seasons": [
       "spring",
@@ -9905,7 +10143,15 @@
       "warm"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Magnolia",
+      "Jasmine",
+      "Vanilla",
+      "Almond",
+      "Sandalwood",
+      "Heliotrope",
+      "Hedione"
+    ],
     "base_notes": [],
     "seasons": [
       "autumn",
@@ -10738,7 +10984,14 @@
       "spicy"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Cardamom",
+      "Jasmine Sambac",
+      "Leather",
+      "Patchouli",
+      "Oakmoss",
+      "Amber"
+    ],
     "base_notes": [],
     "seasons": [
       "autumn",
@@ -12321,7 +12574,15 @@
       "clean"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Bergamot",
+      "Mandarin",
+      "Magnolia",
+      "Blackcurrant",
+      "Sandalwood",
+      "Musk",
+      "Musk"
+    ],
     "base_notes": [],
     "seasons": [
       "spring",
@@ -13920,7 +14181,12 @@
       "earthy"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Miracle Berry",
+      "Sego Lily",
+      "Patchouli",
+      "Oakwood"
+    ],
     "base_notes": [],
     "seasons": [
       "spring",
@@ -13998,7 +14264,15 @@
       "green"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Tea",
+      "Bergamot",
+      "Fig",
+      "Bay",
+      "Cedarwood",
+      "Vetiver",
+      "Musk"
+    ],
     "base_notes": [],
     "seasons": [
       "spring",
@@ -14175,7 +14449,13 @@
       "powdery"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Bergamot",
+      "Clary Sage",
+      "Iris",
+      "Tonka Bean",
+      "Cedarwood"
+    ],
     "base_notes": [],
     "seasons": [
       "spring",
@@ -14568,7 +14848,11 @@
       "fresh"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Amberwood",
+      "Geranium",
+      "Bergamot"
+    ],
     "base_notes": [],
     "seasons": [
       "spring",
@@ -14649,7 +14933,11 @@
       "warm"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Incense",
+      "Vetiver",
+      "Cedarwood"
+    ],
     "base_notes": [],
     "seasons": [
       "autumn",
@@ -14784,7 +15072,16 @@
       "warm"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Silk tree flower",
+      "Mandarin leaf",
+      "Orange Blossom",
+      "Queen of the night flower",
+      "Rose",
+      "Vanilla",
+      "Sandalwood",
+      "Tonka Bean"
+    ],
     "base_notes": [],
     "seasons": [
       "autumn",
@@ -14869,7 +15166,15 @@
       "fruity"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Cherry",
+      "Cognac",
+      "Vanilla",
+      "Pepper",
+      "Pink Pepper",
+      "Tobacco",
+      "Hedione"
+    ],
     "base_notes": [],
     "seasons": [
       "autumn",
@@ -15085,7 +15390,15 @@
       "citrusy"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Sandalwood",
+      "Vetiver",
+      "Oud",
+      "Pepper",
+      "Bergamot",
+      "Incense",
+      "Nutmeg"
+    ],
     "base_notes": [],
     "seasons": [
       "autumn",
@@ -15829,7 +16142,14 @@
       "spicy"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Saffron",
+      "Mushroom",
+      "Vanilla",
+      "Patchouli",
+      "Oud",
+      "Crocus"
+    ],
     "base_notes": [],
     "seasons": [
       "autumn",
@@ -17746,7 +18066,12 @@
       "amber"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Pepper",
+      "Patchouli",
+      "Cardamom",
+      "Ambergris"
+    ],
     "base_notes": [],
     "seasons": [
       "autumn",
@@ -17874,7 +18199,12 @@
       "warm"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Ylang-Ylang",
+      "Orange Blossom",
+      "Jasmine",
+      "Amber"
+    ],
     "base_notes": [],
     "seasons": [
       "autumn",
@@ -26990,7 +27320,11 @@
       "fresh"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Spice",
+      "Lavender",
+      "Wood"
+    ],
     "base_notes": [],
     "seasons": [
       "spring",
@@ -27068,7 +27402,15 @@
       "powdery"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Bergamot",
+      "Rose",
+      "Myrrh",
+      "Vanilla",
+      "Patchouli",
+      "Heliotropin",
+      "Hedione"
+    ],
     "base_notes": [],
     "seasons": [
       "spring",
@@ -27730,7 +28072,14 @@
       "sweet"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Rose",
+      "Turmeric",
+      "Patchouli",
+      "Sichuan Pepper",
+      "Tonka Bean",
+      "Balsam of Peru"
+    ],
     "base_notes": [],
     "seasons": [
       "autumn",
@@ -42612,7 +42961,11 @@
       "woody"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Bergamot",
+      "Rosemary",
+      "Wood"
+    ],
     "base_notes": [],
     "seasons": [
       "spring",
@@ -42647,7 +43000,11 @@
       "salty"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Sea Notes",
+      "Cypress",
+      "Musk"
+    ],
     "base_notes": [],
     "seasons": [
       "spring",
@@ -44120,7 +44477,17 @@
       "floral"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Cedrat",
+      "Myrtle",
+      "Magnolia",
+      "Cardamom",
+      "Mandarin",
+      "Lime",
+      "Petitgrain",
+      "Mandarin",
+      "Patchouli"
+    ],
     "base_notes": [],
     "seasons": [
       "spring",
@@ -44155,7 +44522,14 @@
       "spicy"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Labdanum",
+      "Lichen",
+      "Pink Pepper",
+      "Clary Sage",
+      "Akigalawood",
+      "Oakmoss"
+    ],
     "base_notes": [],
     "seasons": [
       "autumn",
@@ -44191,7 +44565,14 @@
       "spicy"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Labdanum",
+      "Lichen",
+      "Pink Pepper",
+      "Clary Sage",
+      "Akigalawood",
+      "Oakmoss"
+    ],
     "base_notes": [],
     "seasons": [
       "autumn",
@@ -44227,7 +44608,14 @@
       "woody"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Leather",
+      "Raspberry",
+      "Sandalwood",
+      "Petalia",
+      "Jasmine",
+      "Pink Pepper"
+    ],
     "base_notes": [],
     "seasons": [
       "autumn",
@@ -44263,7 +44651,14 @@
       "floral"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Ebony Wood",
+      "Myrrh",
+      "Tobacco",
+      "Incense",
+      "Geranium",
+      "Cedarwood"
+    ],
     "base_notes": [],
     "seasons": [
       "autumn",
@@ -47274,7 +47669,14 @@
       "spicy"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Petitgrain",
+      "Mandarin",
+      "Pink Pepper",
+      "Yuzu",
+      "Rosemary",
+      "Cedarwood"
+    ],
     "base_notes": [],
     "seasons": [
       "spring",
@@ -49005,7 +49407,12 @@
       "warm"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Iris",
+      "Amber",
+      "Patchouli",
+      "Vetiver"
+    ],
     "base_notes": [],
     "seasons": [
       "autumn",
@@ -49655,7 +50062,11 @@
       "amber"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Bergamot",
+      "Pepper",
+      "Amberwood"
+    ],
     "base_notes": [],
     "seasons": [
       "spring",
@@ -49691,7 +50102,11 @@
       "fresh"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Cold spices",
+      "Lavender",
+      "Musk"
+    ],
     "base_notes": [],
     "seasons": [
       "spring",
@@ -49772,7 +50187,11 @@
       "fresh"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Mandarin",
+      "Tonka Bean",
+      "Sandalwood"
+    ],
     "base_notes": [],
     "seasons": [
       "spring",
@@ -54351,7 +54770,12 @@
       "herbal"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Oud",
+      "Fir Balsam",
+      "Lavender",
+      "Bergamot"
+    ],
     "base_notes": [],
     "seasons": [
       "spring",
@@ -54387,7 +54811,15 @@
       "woody"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Lavender",
+      "Coconut",
+      "Vanilla",
+      "Praline",
+      "Rum",
+      "Cashmeran",
+      "Ambroxan"
+    ],
     "base_notes": [],
     "seasons": [
       "autumn",
@@ -54423,7 +54855,15 @@
       "citrusy"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Bergamot",
+      "Lavender",
+      "Vanilla",
+      "Caramel",
+      "Red berries",
+      "Sandalwood",
+      "Patchouli"
+    ],
     "base_notes": [],
     "seasons": [
       "spring",
@@ -55527,7 +55967,11 @@
       "warm"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Poppy",
+      "Iris",
+      "Tonka Bean"
+    ],
     "base_notes": [],
     "seasons": [
       "autumn",
@@ -55604,7 +56048,11 @@
       "fresh"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Mandarin",
+      "Honey",
+      "Tobacco"
+    ],
     "base_notes": [],
     "seasons": [
       "autumn",
@@ -55639,7 +56087,11 @@
       "amber"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Whisky",
+      "Vanilla",
+      "Amber"
+    ],
     "base_notes": [],
     "seasons": [
       "autumn",
@@ -57007,7 +57459,11 @@
       "earthy"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Absinthe",
+      "Violet Leaf",
+      "Patchouli"
+    ],
     "base_notes": [],
     "seasons": [
       "spring",
@@ -58168,7 +58624,15 @@
       "green"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Fig",
+      "Bergamot",
+      "Bitter orange",
+      "Sesame",
+      "Cedarwood",
+      "Vetiver",
+      "Tea"
+    ],
     "base_notes": [],
     "seasons": [
       "spring",
@@ -60441,7 +60905,12 @@
       "woody"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Jasmine",
+      "Tuberose",
+      "Cashmeran",
+      "Vanilla"
+    ],
     "base_notes": [],
     "seasons": [
       "autumn",
@@ -60477,7 +60946,13 @@
       "floral"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Bergamot",
+      "Coconut",
+      "Jasmine",
+      "Benzoin",
+      "Vanilla"
+    ],
     "base_notes": [],
     "seasons": [
       "autumn",
@@ -62849,7 +63324,11 @@
       "smoky"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Cardamom",
+      "Caramel",
+      "Tobacco"
+    ],
     "base_notes": [],
     "seasons": [
       "autumn",
@@ -62883,7 +63362,11 @@
       "sweet"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Saffron",
+      "Pimento",
+      "Caramel"
+    ],
     "base_notes": [],
     "seasons": [
       "autumn",
@@ -62918,7 +63401,11 @@
       "fresh"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Peach",
+      "Patchouli",
+      "Bergamot"
+    ],
     "base_notes": [],
     "seasons": [
       "spring",
@@ -62954,7 +63441,11 @@
       "fresh"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Pistachio",
+      "Violet Leaf",
+      "Leather"
+    ],
     "base_notes": [],
     "seasons": [
       "autumn",
@@ -63099,7 +63590,11 @@
       "amber"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Vanilla",
+      "Rose",
+      "Amber"
+    ],
     "base_notes": [],
     "seasons": [
       "autumn",
@@ -63135,7 +63630,11 @@
       "fresh"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Violet Leaf",
+      "Mimosa",
+      "Musk"
+    ],
     "base_notes": [],
     "seasons": [
       "spring",
@@ -63171,7 +63670,11 @@
       "creamy"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Orange Blossom",
+      "Chantilly",
+      "Sandalwood"
+    ],
     "base_notes": [],
     "seasons": [
       "autumn",
@@ -66118,7 +66621,11 @@
       "creamy"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Cinnamon",
+      "Ylang-Ylang",
+      "Sandalwood"
+    ],
     "base_notes": [],
     "seasons": [
       "autumn",
@@ -68987,7 +69494,11 @@
       "warm"
     ],
     "top_notes": [],
-    "middle_notes": [],
+    "middle_notes": [
+      "Iris",
+      "Vanilla",
+      "Black Ink"
+    ],
     "base_notes": [],
     "seasons": [
       "autumn",
