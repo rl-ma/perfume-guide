@@ -34,11 +34,10 @@
       <div class="sidebar-box">
         <div class="sidebar-title">Corpus Statistics</div>
         <dl class="sidebar-stats">
-          <dt>Fragrances</dt><dd>1,496</dd>
+          <dt>Perfumes</dt><dd>1,496</dd>
           <dt>YouTube Comments</dt><dd>10,802</dd>
           <dt>Reddit Posts</dt><dd>738</dd>
           <dt>Held-Out Test F1</dt><dd>0.4873</dd>
-          <dt>Local LLM</dt><dd>Qwen3-4B</dd>
         </dl>
       </div>
       <div class="sidebar-box">
@@ -73,8 +72,6 @@
               <tr><th>Catalog Size</th><td>1,496 perfumes (100% notes)</td></tr>
               <tr><th>Sources</th><td>Scento, Khuloud (CC BY 4.0)</td></tr>
               <tr><th>Social Corpus</th><td>10,802 YT + 738 Reddit</td></tr>
-              <tr><th>Dense Index</th><td><code>all-MiniLM-L6-v2</code> + FAISS</td></tr>
-              <tr><th>LLM Plugin</th><td><code>Qwen/Qwen3-4B</code></td></tr>
             </tbody>
           </table>
 
@@ -84,43 +81,39 @@
             <em>"fresh citrus and vetiver for hot summer office, not too sweet"</em>—against verified catalog entries.
           </p>
 
-          <h2>Qwen3-4B Fragrance Chat</h2>
+          <h2>Fragrance Advisor Chat</h2>
           <div class="chat-panel">
             <div class="chat-header">
-              <span><strong>Assistant:</strong> <code>Qwen/Qwen3-4B</code> Plugin <span class="muted">(grounded in 1,502 catalog entries)</span></span>
-              <div class="chat-header-controls">
-                <select id="region-select" aria-label="Region filter">
-                  <option value="all">All Regions</option>
-                  <option value="Global">Global (Scento)</option>
-                  <option value="IN-DFA">India / Attars (Khuloud)</option>
-                </select>
-                <button type="button" id="btn-clear-chat" class="wiki-btn-secondary">Clear chat</button>
+              <span><strong>Fragrance Advisor</strong> <span class="muted">(grounded in 1,496 catalog entries)</span></span>
+              <button type="button" id="btn-clear-chat" class="wiki-btn-secondary">Clear chat</button>
+            </div>
+
+            <!-- Dedicated Reply Box -->
+            <div class="reply-box" id="reply-box">
+              <div class="reply-box-label">Advisor Reply</div>
+              <div id="reply-box-content" class="reply-box-content">
+                Ask for a fragrance by notes, season, occasion, or mood—for example,
+                <em>"fresh citrus and vetiver for summer office"</em> or <em>"smoky oud and leather for winter evenings"</em>.
               </div>
             </div>
 
-            <div id="chat-log" class="chat-log">
-              <div class="chat-msg assistant">
-                <div class="chat-role">Qwen3-4B Advisor</div>
-                <div class="chat-body">
-                  Ask me for a fragrance by notes, season, occasion, or mood. For example:
-                  <em>"fresh citrus and vetiver for summer office"</em> or <em>"smoky oud and leather for winter evenings"</em>.
+            <!-- Conversation History -->
+            <div id="chat-log" class="chat-log hidden"></div>
+
+            <!-- Longer Input Text Box -->
+            <form id="chat-form" class="chat-input-col">
+              <textarea id="query-input" rows="4" placeholder="Describe the fragrance you are looking for (notes, season, occasion, mood, or what you want to avoid)…" required></textarea>
+              <div class="chat-actions-row">
+                <div class="example-links">
+                  <span class="muted">Try asking:</span>
+                  <a href="#" class="chip" data-q="fresh citrus bergamot vetiver for summer office">Fresh summer office</a> ·
+                  <a href="#" class="chip" data-q="warm vanilla tonka amber gourmand winter date night">Winter date night</a> ·
+                  <a href="#" class="chip" data-q="smoky oud leather dark evening">Smoky oud &amp; leather</a> ·
+                  <a href="#" class="chip" data-q="clean green tea fig calm everyday">Calm green tea &amp; fig</a>
                 </div>
+                <button type="submit" class="wiki-btn">Send</button>
               </div>
-            </div>
-
-            <form id="chat-form" class="chat-input-row">
-              <textarea id="query-input" rows="2" placeholder="Message Qwen3-4B Fragrance Advisor…" required></textarea>
-              <button type="submit" class="wiki-btn">Send</button>
             </form>
-
-            <div class="example-links">
-              <span class="muted">Try asking:</span>
-              <a href="#" class="chip" data-q="fresh citrus bergamot vetiver for summer office">Fresh summer office</a> ·
-              <a href="#" class="chip" data-q="warm vanilla tonka amber gourmand winter date night">Winter date night</a> ·
-              <a href="#" class="chip" data-q="smoky oud leather dark evening">Smoky oud &amp; leather</a> ·
-              <a href="#" class="chip" data-q="clean green tea fig calm everyday">Calm green tea &amp; fig</a> ·
-              <a href="#" class="chip" data-q="Indian alcohol-free oil-based attar">Indian attar oil</a>
-            </div>
           </div>
 
           <div id="results-section" class="hidden">
@@ -131,16 +124,11 @@
 
         <!-- TAB 2: CATALOG EXPLORER -->
         <section id="tab-catalog" class="panel">
-          <h1 class="first-heading">Catalog Explorer (1,502 Entries)</h1>
-          <div class="site-sub">Verified fragrance &amp; attar records from Scento (1,479) and Khuloud Perfumes (23)</div>
+          <h1 class="first-heading">Catalog Explorer (1,496 Entries)</h1>
+          <div class="site-sub">Verified perfume records from Scento (1,479) and Khuloud Perfumes (17)</div>
 
           <div class="wiki-search-box catalog-controls">
             <input id="catalog-filter" type="text" placeholder="Filter by fragrance name, brand, family, or note…" />
-            <select id="catalog-region">
-              <option value="all">All Regions</option>
-              <option value="Global">Global (Scento)</option>
-              <option value="IN-DFA">India / Attars (Khuloud)</option>
-            </select>
             <span id="catalog-count" class="muted"></span>
           </div>
 
@@ -152,7 +140,6 @@
                   <th>Brand</th>
                   <th>Family</th>
                   <th>Notes</th>
-                  <th>Region</th>
                 </tr>
               </thead>
               <tbody id="catalog-tbody"></tbody>
@@ -163,14 +150,14 @@
         <!-- TAB 3: ANALYTICS & BENCHMARKS -->
         <section id="tab-analytics" class="panel">
           <h1 class="first-heading">Social Media Analytics &amp; Benchmarks</h1>
-          <div class="site-sub">Colab Tesla T4 experiments · Chronological &amp; user-disjoint splits (0 text/user overlap)</div>
+          <div class="site-sub">Chronological &amp; user-disjoint splits (0 text/user overlap)</div>
 
           <h2>Summary of Key Experimental Findings</h2>
           <table class="wikitable">
             <thead>
               <tr>
                 <th>Experiment</th>
-                <th>Winner / Best Configuration</th>
+                <th>Best Approach</th>
                 <th>Headline Metric</th>
                 <th>Key Takeaway</th>
               </tr>
@@ -178,27 +165,27 @@
             <tbody>
               <tr>
                 <td>Sentiment Probe (Slang)</td>
-                <td><code>twitter-roberta-base-sentiment-latest</code></td>
+                <td>Pretrained Sentiment Transformer</td>
                 <td><strong>62.5%</strong> vs. VADER 50.0%</td>
                 <td>Fixes VADER's false positives on <em>"super cheap"</em> and <em>"too sweet"</em>.</td>
               </tr>
               <tr>
                 <td>8-Model Hyperparameter Tuning (VAL)</td>
-                <td><code>MiniLM-L6 + PyTorch MLP (cuda)</code></td>
+                <td>Dense Embeddings + PyTorch MLP</td>
                 <td><strong>Val F1 = 0.4254</strong> (2.8s)</td>
                 <td>Beat Balanced LogReg (0.4070), SMOTE+KNN (0.2632), and tree ensembles.</td>
               </tr>
               <tr>
                 <td>Final Held-Out Evaluation (TEST)</td>
-                <td><code>MiniLM-L6 + PyTorch MLP (cuda)</code></td>
+                <td>Dense Embeddings + PyTorch MLP</td>
                 <td><strong>Test F1 = 0.4873</strong> (Rec 0.6581)</td>
                 <td>Touched once on 1,256 unseen future comments; +0.097 F1 over LogReg.</td>
               </tr>
               <tr>
                 <td>60-Query Cross-Lingual Side Study</td>
-                <td><code>Qwen/Qwen3-4B</code> Translate + <code>MiniLM-EN</code></td>
+                <td>LLM Translation + Dense Retrieval</td>
                 <td><strong>78.0% R@5</strong> (Abst 70.0%)</td>
-                <td>Beat Glossary (70.0%), Qwen2.5-1.5B (66.0%), and Multilingual MiniLM (56.0%).</td>
+                <td>Beat Glossary (70.0%) and Multilingual Embeddings (56.0%).</td>
               </tr>
             </tbody>
           </table>
@@ -219,11 +206,11 @@
             </figure>
             <figure class="thumb">
               <img src="figures/04_final_test_confusion_matrix.png" alt="Held-out test confusion matrix" />
-              <figcaption><strong>Figure 4.</strong> Final held-out TEST confusion matrix for <code>MiniLM-L6 + PyTorch MLP</code> (n = 1,256).</figcaption>
+              <figcaption><strong>Figure 4.</strong> Final held-out TEST confusion matrix (n = 1,256).</figcaption>
             </figure>
             <figure class="thumb wide">
               <img src="figures/05_cross_lingual_benchmark.png" alt="Cross-lingual 60-query side benchmark" />
-              <figcaption><strong>Figure 5.</strong> <code>[EXPERIMENTAL]</code> 60-query cross-lingual benchmark comparing Glossary, <code>Qwen3-4B</code> translation, Native Multilingual MiniLM-L12, and English reference.</figcaption>
+              <figcaption><strong>Figure 5.</strong> <code>[EXPERIMENTAL]</code> 60-query cross-lingual benchmark comparing Glossary, LLM translation, Native Multilingual embeddings, and English reference.</figcaption>
             </figure>
           </div>
         </section>

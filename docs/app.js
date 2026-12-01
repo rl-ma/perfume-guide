@@ -1,21 +1,20 @@
 "use strict";
 
 (function () {
-  // Optional Qwen3-4B backend hook for teammate integration (leave empty for static GitHub Pages mode)
-  const QWEN_API_ENDPOINT = "";
+  // Optional backend hook for teammate integration (leave empty for static GitHub Pages mode)
+  const LLM_API_ENDPOINT = "";
 
   let CORPUS = [];
   let CHAT_HISTORY = [];
 
   const statusPill = document.getElementById("status-pill");
   const queryInput = document.getElementById("query-input");
-  const regionSelect = document.getElementById("region-select");
+  const replyBoxContent = document.getElementById("reply-box-content");
   const chatLog = document.getElementById("chat-log");
   const btnClearChat = document.getElementById("btn-clear-chat");
   const resultsSection = document.getElementById("results-section");
   const resultsList = document.getElementById("results-list");
   const catalogFilter = document.getElementById("catalog-filter");
-  const catalogRegion = document.getElementById("catalog-region");
   const catalogCount = document.getElementById("catalog-count");
   const catalogTbody = document.getElementById("catalog-tbody");
 
@@ -55,16 +54,16 @@
   }
 
   function appendChat(role, htmlBody) {
+    chatLog.classList.remove("hidden");
     const div = document.createElement("div");
     div.className = "chat-msg " + role;
-    div.innerHTML = `<div class="chat-role">${role === "user" ? "You" : "Qwen3-4B Advisor"}</div><div class="chat-body">${htmlBody}</div>`;
+    div.innerHTML = `<div class="chat-role">${role === "user" ? "You" : "Fragrance Advisor"}</div><div class="chat-body">${htmlBody}</div>`;
     chatLog.appendChild(div);
     chatLog.scrollTop = chatLog.scrollHeight;
   }
 
   function renderEntry(doc, scoreText) {
     const notes = [...(doc.top_notes || []), ...(doc.middle_notes || []), ...(doc.base_notes || [])].slice(0, 10);
-    const regions = (doc.region_tags || []).join(", ");
     return `
       <div class="wiki-entry">
         <div class="wiki-entry-title">
@@ -74,7 +73,6 @@
         </div>
         <p class="wiki-entry-meta">
           <strong>Family:</strong> ${esc(doc.family || "Fragrance")} ·
-          <strong>Region:</strong> ${esc(regions || "Global")} ·
           <strong>Price:</strong> ${esc(doc.price_info || "Catalog")}
           ${notes.length ? ` · <strong>Notes:</strong> ${esc(notes.join(", "))}` : ""}
         </p>
@@ -83,12 +81,11 @@
     `;
   }
 
-  function clientSearch(query, region, topK = 6) {
+  function clientSearch(query, topK = 6) {
     const tokens = query.toLowerCase().split(/[^a-z0-9]+/).filter((t) => t.length >= 2);
     if (!tokens.length) return [];
     const scored = [];
     for (const doc of CORPUS) {
-      if (region !== "all" && !(doc.region_tags || []).includes(region)) continue;
       const hay = [
         doc.name, doc.brand, doc.family,
         ...(doc.accords || []), ...(doc.top_notes || []),
@@ -112,17 +109,18 @@
     appendChat("user", esc(clean));
     CHAT_HISTORY.push({ role: "user", content: clean });
 
-    const region = regionSelect.value;
-
-    if (QWEN_API_ENDPOINT) {
+    if (LLM_API_ENDPOINT) {
+      replyBoxContent.innerHTML = `<span class="muted">Generating reply…</span>`;
       try {
-        const resp = await fetch(QWEN_API_ENDPOINT, {
+        const resp = await fetch(LLM_API_ENDPOINT, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ query: clean, mode: "faiss", top_k: 4, region_filter: region, use_llm: true, history: CHAT_HISTORY }),
+          body: JSON.stringify({ query: clean, mode: "faiss", top_k: 4, use_llm: true, history: CHAT_HISTORY }),
         });
         const data = await resp.json();
-        appendChat("assistant", esc(data.answer));
+        const safeAns = esc(data.answer);
+        replyBoxContent.innerHTML = safeAns;
+        appendChat("assistant", safeAns);
         CHAT_HISTORY.push({ role: "assistant", content: data.answer });
         resultsSection.classList.remove("hidden");
         resultsList.innerHTML = (data.retrieved || []).map((d) => renderEntry(d, `score ${d.score}`)).join("");
@@ -132,9 +130,10 @@
       }
     }
 
-    const hits = clientSearch(clean, region, 6);
+    const hits = clientSearch(clean, 6);
     if (!hits.length) {
       const msg = `I could not confirm a matching fragrance in our verified catalog for "${clean}". Try describing specific notes, seasons, or accords.`;
+      replyBoxContent.innerHTML = esc(msg);
       appendChat("assistant", esc(msg));
       CHAT_HISTORY.push({ role: "assistant", content: msg });
       resultsSection.classList.add("hidden");
@@ -150,6 +149,7 @@
       (topNotes ? ` featuring notes of <em>${esc(topNotes)}</em>` : "") + "." +
       (alts ? ` Other strong matches include ${alts}.` : "");
 
+    replyBoxContent.innerHTML = replyHtml;
     appendChat("assistant", replyHtml);
     CHAT_HISTORY.push({ role: "assistant", content: `${top.name} by ${top.brand}` });
     resultsSection.classList.remove("hidden");
@@ -158,9 +158,7 @@
 
   function renderCatalog() {
     const q = catalogFilter.value.trim().toLowerCase();
-    const region = catalogRegion.value;
     const filtered = CORPUS.filter((d) => {
-      if (region !== "all" && !(d.region_tags || []).includes(region)) return false;
       if (!q) return true;
       const hay = `${d.name} ${d.brand} ${d.family} ${(d.top_notes || []).join(" ")} ${(d.middle_notes || []).join(" ")} ${(d.base_notes || []).join(" ")}`.toLowerCase();
       return hay.includes(q);
@@ -174,7 +172,6 @@
           <td>${esc(d.brand)}</td>
           <td>${esc(d.family || "—")}</td>
           <td>${esc(notes || "—")}</td>
-          <td>${esc((d.region_tags || []).join(", "))}</td>
         </tr>
       `;
     }).join("");
@@ -192,13 +189,14 @@
   });
   btnClearChat.addEventListener("click", () => {
     CHAT_HISTORY = [];
-    chatLog.innerHTML = `<div class="chat-msg assistant"><div class="chat-role">Qwen3-4B Advisor</div><div class="chat-body">Chat cleared. Ask me for a fragrance by notes, season, occasion, or mood.</div></div>`;
+    chatLog.innerHTML = "";
+    chatLog.classList.add("hidden");
+    replyBoxContent.innerHTML = `Chat cleared. Ask for a fragrance by notes, season, occasion, or mood.`;
     resultsSection.classList.add("hidden");
     resultsList.innerHTML = "";
   });
 
   catalogFilter.addEventListener("input", renderCatalog);
-  catalogRegion.addEventListener("change", renderCatalog);
 
   fetch("perfumes_corpus.json")
     .then((r) => r.json())
