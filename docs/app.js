@@ -45,6 +45,29 @@
     });
   });
 
+  const FAMILY_MAP = {
+    "Wood & Root": "Woody",
+    "Oud Court": "Woody (Oud)",
+    "White Bloom": "White Floral",
+    "Petal Garden": "Floral",
+    "Green Leaf": "Green / Aromatic",
+    "Velvet Sweet": "Gourmand",
+    "Sunlit Citrus": "Citrus",
+    "Spice Route": "Spicy",
+    "Orchard Fruit": "Fruity",
+    "Amber & Resin": "Amber",
+    "Powder Veil": "Powdery / Soft Floral",
+    "Skin Musk": "Musk",
+    "Smoke & Leather": "Leather / Smoky",
+    "Salt & Mineral": "Aquatic / Mineral",
+  };
+
+  function formatFamily(raw) {
+    if (!raw) return "Fragrance";
+    if (FAMILY_MAP[raw]) return FAMILY_MAP[raw];
+    return raw.replace(/\b[a-z]/g, (c) => c.toUpperCase());
+  }
+
   function esc(str) {
     return String(str ?? "")
       .replace(/&/g, "&amp;")
@@ -72,7 +95,7 @@
           ${scoreText ? `<code style="margin-left:6px;">${esc(scoreText)}</code>` : ""}
         </div>
         <p class="wiki-entry-meta">
-          <strong>Family:</strong> ${esc(doc.family || "Fragrance")} ·
+          <strong>Family:</strong> ${esc(formatFamily(doc.family))} ·
           <strong>Price:</strong> ${esc(doc.price_info || "Catalog")}
           ${notes.length ? ` · <strong>Notes:</strong> ${esc(notes.join(", "))}` : ""}
         </p>
@@ -87,7 +110,7 @@
     const scored = [];
     for (const doc of CORPUS) {
       const hay = [
-        doc.name, doc.brand, doc.family,
+        doc.name, doc.brand, doc.family, formatFamily(doc.family),
         ...(doc.accords || []), ...(doc.top_notes || []),
         ...(doc.middle_notes || []), ...(doc.base_notes || []),
         ...(doc.seasons || []), doc.description,
@@ -145,7 +168,7 @@
     const alts = hits.slice(1, 3).map((h) => `<strong>${esc(h.doc.name)}</strong> (${esc(h.doc.brand)})`).join(" and ");
     const topNotes = [...(top.top_notes || []), ...(top.middle_notes || []), ...(top.base_notes || [])].slice(0, 5).join(", ");
     const replyHtml =
-      `Top catalog match is <strong>${esc(top.name)}</strong> by ${esc(top.brand)} (${esc(top.family)})` +
+      `Top catalog match is <strong>${esc(top.name)}</strong> by ${esc(top.brand)} (${esc(formatFamily(top.family))})` +
       (topNotes ? ` featuring notes of <em>${esc(topNotes)}</em>` : "") + "." +
       (alts ? ` Other strong matches include ${alts}.` : "");
 
@@ -160,7 +183,7 @@
     const q = catalogFilter.value.trim().toLowerCase();
     const filtered = CORPUS.filter((d) => {
       if (!q) return true;
-      const hay = `${d.name} ${d.brand} ${d.family} ${(d.top_notes || []).join(" ")} ${(d.middle_notes || []).join(" ")} ${(d.base_notes || []).join(" ")}`.toLowerCase();
+      const hay = `${d.name} ${d.brand} ${d.family} ${formatFamily(d.family)} ${(d.top_notes || []).join(" ")} ${(d.middle_notes || []).join(" ")} ${(d.base_notes || []).join(" ")}`.toLowerCase();
       return hay.includes(q);
     });
     catalogCount.textContent = `Showing ${Math.min(filtered.length, 60)} of ${filtered.length} entries`;
@@ -170,7 +193,7 @@
         <tr>
           <td><strong>${esc(d.name)}</strong></td>
           <td>${esc(d.brand)}</td>
-          <td>${esc(d.family || "—")}</td>
+          <td>${esc(formatFamily(d.family))}</td>
           <td>${esc(notes || "—")}</td>
         </tr>
       `;
