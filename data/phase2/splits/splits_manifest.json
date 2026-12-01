@@ -1,0 +1,66 @@
+{
+  "total_deduped_rows": 60602,
+  "total_kept_user_disjoint": 57700,
+  "total_repeat_author_rows_pruned": 2902,
+  "zero_text_overlap_verified": true,
+  "zero_author_overlap_verified": true,
+  "splits": {
+    "train_thru_2024": {
+      "rows": 20606,
+      "unique_authors": 16190,
+      "pruned_repeat_authors": 0,
+      "date_range": [
+        "2017-04-28",
+        "2024-11-30"
+      ],
+      "by_source": {
+        "youtube_p2": 5973,
+        "reddit_arctic_shift_p2": 14633
+      },
+      "by_season": {
+        "Spring": 5074,
+        "Summer": 5868,
+        "Fall": 5124,
+        "Winter": 4540
+      }
+    },
+    "val_2025": {
+      "rows": 12461,
+      "unique_authors": 11049,
+      "pruned_repeat_authors": 720,
+      "date_range": [
+        "2024-12-01",
+        "2025-11-30"
+      ],
+      "by_source": {
+        "youtube_p2": 7285,
+        "reddit_arctic_shift_p2": 5176
+      },
+      "by_season": {
+        "Winter": 2232,
+        "Spring": 2649,
+        "Summer": 3597,
+        "Fall": 3983
+      }
+    },
+    "test_2026": {
+      "rows": 24633,
+      "unique_authors": 20508,
+      "pruned_repeat_authors": 2182,
+      "date_range": [
+        "2025-12-01",
+        "2026-12-01"
+      ],
+      "by_source": {
+        "youtube_p2": 19471,
+        "reddit_arctic_shift_p2": 5162
+      },
+      "by_season": {
+        "Winter": 4148,
+        "Spring": 5380,
+        "Summer": 6159,
+        "Fall": 8946
+      }
+    }
+  }
+}

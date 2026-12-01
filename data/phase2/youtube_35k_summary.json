@@ -1,0 +1,26 @@
+{
+  "total_clean_comments": 35000,
+  "unique_authors": 28137,
+  "unique_videos": 397,
+  "date_range": [
+    "2017-04-28",
+    "2026-12-01"
+  ],
+  "by_season": {
+    "Spring": 7569,
+    "Summer": 9784,
+    "Fall": 12209,
+    "Winter": 5438
+  },
+  "by_bucket": {
+    "blind_buy_regret": 6043,
+    "special_occasions": 7805,
+    "summer_fresh": 4868,
+    "newbies": 3858,
+    "spring_office": 3644,
+    "clones_budget": 5639,
+    "winter_warm": 2682,
+    "niche_luxury": 461
+  },
+  "elapsed_sec": 33.2
+}
