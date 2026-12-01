@@ -157,7 +157,7 @@ h2 {
   margin: 22px 0 10px;
   padding-bottom: 3px;
   border-bottom: 1px solid var(--wiki-border-soft);
-  clear: left;
+  clear: both;
 }
 
 /* Right-hand Infobox */
@@ -189,6 +189,7 @@ h2 {
 
 /* LLM Chat Panel (Wiki-styled, ready for Qwen3-4B plugin) */
 .chat-panel {
+  clear: both;
   background: var(--wiki-subtle);
   border: 1px solid var(--wiki-border);
   padding: 12px 14px;

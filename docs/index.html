@@ -88,19 +88,7 @@
               <button type="button" id="btn-clear-chat" class="wiki-btn-secondary">Clear chat</button>
             </div>
 
-            <!-- Dedicated Reply Box -->
-            <div class="reply-box" id="reply-box">
-              <div class="reply-box-label">Advisor Reply</div>
-              <div id="reply-box-content" class="reply-box-content">
-                Ask for a fragrance by notes, season, occasion, or mood—for example,
-                <em>"fresh citrus and vetiver for summer office"</em> or <em>"smoky oud and leather for winter evenings"</em>.
-              </div>
-            </div>
-
-            <!-- Conversation History -->
-            <div id="chat-log" class="chat-log hidden"></div>
-
-            <!-- Longer Input Text Box -->
+            <!-- Longer Input Text Box (Top) -->
             <form id="chat-form" class="chat-input-col">
               <textarea id="query-input" rows="4" placeholder="Describe the fragrance you are looking for (notes, season, occasion, mood, or what you want to avoid)…" required></textarea>
               <div class="chat-actions-row">
@@ -114,6 +102,18 @@
                 <button type="submit" class="wiki-btn">Send</button>
               </div>
             </form>
+
+            <!-- Dedicated Reply Box (Below Input) -->
+            <div class="reply-box" id="reply-box" style="margin-top: 12px; margin-bottom: 0;">
+              <div class="reply-box-label">Advisor Reply</div>
+              <div id="reply-box-content" class="reply-box-content">
+                Ask for a fragrance by notes, season, occasion, or mood—for example,
+                <em>"fresh citrus and vetiver for summer office"</em> or <em>"smoky oud and leather for winter evenings"</em>.
+              </div>
+            </div>
+
+            <!-- Conversation History -->
+            <div id="chat-log" class="chat-log hidden" style="margin-top: 10px; margin-bottom: 0;"></div>
           </div>
 
           <div id="results-section" class="hidden">
