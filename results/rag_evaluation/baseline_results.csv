@@ -1,0 +1,4 @@
+mode,label,classification,is_experimental,k,recall_at_k,fractional_recall_at_k,abstention_at_k,abstention_accuracy,avg_latency_ms,total_latency_ms,answerable_hits,answerable_total,abstention_hits,abstention_total
+tfidf,Keyword (TF-IDF + Cosine),COURSE STANDARD,False,5,0.56,0.1669,0.3333,0.3333,2.98,92.35,14,25,2,6
+faiss,Semantic (MiniLM-L6 + FAISS),COURSE STANDARD,False,5,0.44,0.0855,0.3333,0.3333,8.8,272.88,11,25,2,6
+hybrid_rrf,Hybrid (Reciprocal Rank Fusion),EXPERIMENTAL,True,5,0.52,0.1572,0.1667,0.1667,11.53,357.41,13,25,1,6

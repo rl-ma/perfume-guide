@@ -1,0 +1,2 @@
+mode,top_k,tfidf_min_score,faiss_min_score,recall_at_k,fractional_recall_at_k,abstention_accuracy,false_abstention_rate,balanced_score
+hybrid_rrf,10,0.2,0.25,0.55,0.1400289607083695,1.0,0.0,0.7096774193548387

@@ -1,0 +1,584 @@
+{
+    "query": "I am looking for a winter fragrance with coffee and vanilla notes.",
+    "answer": "[PERF-1280] Ristretto Intense Café by Montale features coffee and vanilla notes, suitable for winter. [PERF-1247] Coffee Break by Maison Margiela Fragrances includes coffee and vanilla, appropriate for winter. [PERF-0849] Passion Woman by Armaf contains coffee and vanilla, ideal for winter. [PERF-1253] Amore Caffè by Mancera has coffee and vanilla, suitable for winter. [PERF-1464] Black Opium Le Parfum by Yves Saint Laurent includes coffee and vanilla, appropriate for winter.",
+    "retrieved": [
+        {
+            "id": "PERF-1280",
+            "name": "Ristretto Intense Café :",
+            "name_zh": "",
+            "brand": "Montale",
+            "region_tags": [
+                "Global"
+            ],
+            "sources": [
+                "Scento (CC BY 4.0)"
+            ],
+            "gender": "Unisex",
+            "year": null,
+            "family": "Velvet Sweet",
+            "accords": [
+                "sweet",
+                "warm",
+                "floral",
+                "amber"
+            ],
+            "top_notes": [
+                "Coffee",
+                "Rose"
+            ],
+            "middle_notes": [
+                "Rose",
+                "Coffee"
+            ],
+            "base_notes": [
+                "Vanilla",
+                "Musk",
+                "Toffee",
+                "Amber"
+            ],
+            "seasons": [
+                "autumn",
+                "winter",
+                "spring"
+            ],
+            "longevity": "eau-de-parfum",
+            "sillage": "Moderate",
+            "price_info": "Catalog",
+            "rating": null,
+            "description": "Coffee and rose share the top and heart, so the two blend into one roasted floral idea. Vanilla, toffee, musk and amber add a sweet, warm base.",
+            "description_zh": "",
+            "reviews": [],
+            "title": "Ristretto Intense Café : by Montale",
+            "text": "Velvet Sweet fragrance (Unisex). Regions: Global. Main accords: sweet, warm, floral, amber. Notes: Coffee, Rose, Rose, Coffee, Vanilla, Musk, Toffee, Amber. Best seasons: autumn, winter, spring. Longevity: eau-de-parfum. Sillage: Moderate. Coffee and rose share the top and heart, so the two blend into one roasted floral idea. Vanilla, toffee, musk and amber add a sweet, warm base.",
+            "score": 0.02976,
+            "score_type": "rrf_fusion",
+            "tfidf_rank": 3,
+            "faiss_rank": 12,
+            "tfidf_score": 0.2522,
+            "faiss_score": 0.644
+        },
+        {
+            "id": "PERF-1247",
+            "name": "Coffee Break",
+            "name_zh": "",
+            "brand": "Maison Margiela Fragrances",
+            "region_tags": [
+                "Global"
+            ],
+            "sources": [
+                "Scento (CC BY 4.0)"
+            ],
+            "gender": "Unisex",
+            "year": null,
+            "family": "Velvet Sweet",
+            "accords": [
+                "sweet",
+                "warm",
+                "earthy",
+                "herbal"
+            ],
+            "top_notes": [
+                "Pepper",
+                "Patchouli",
+                "Orange Blossom"
+            ],
+            "middle_notes": [
+                "Lavender",
+                "Coffee",
+                "Milk",
+                "Tonka Bean",
+                "Benzoin",
+                "Cypriol"
+            ],
+            "base_notes": [
+                "Vanilla",
+                "Cedarwood",
+                "Vetiver"
+            ],
+            "seasons": [
+                "autumn",
+                "winter",
+                "spring"
+            ],
+            "longevity": "eau-de-toilette",
+            "sillage": "Moderate",
+            "price_info": "Catalog",
+            "rating": null,
+            "description": "Coffee and milk sit in the heart alongside lavender and tonka bean, giving a creamy, slightly herbal sweetness. Vanilla, cedarwood and vetiver close it warmly.",
+            "description_zh": "",
+            "reviews": [],
+            "title": "Coffee Break by Maison Margiela Fragrances",
+            "text": "Velvet Sweet fragrance (Unisex). Regions: Global. Main accords: sweet, warm, earthy, herbal. Notes: Pepper, Patchouli, Orange Blossom, Lavender, Coffee, Milk, Tonka Bean, Benzoin, Cypriol, Vanilla, Cedarwood, Vetiver. Best seasons: autumn, winter, spring. Longevity: eau-de-toilette. Sillage: Moderate. Coffee and milk sit in the heart alongside lavender and tonka bean, giving a creamy, slightly herbal sweetness. Vanilla, cedarwood and vetiver close it warmly.",
+            "score": 0.01639,
+            "score_type": "rrf_fusion",
+            "tfidf_rank": null,
+            "faiss_rank": 1,
+            "tfidf_score": null,
+            "faiss_score": 0.6854
+        },
+        {
+            "id": "PERF-0849",
+            "name": "Passion Woman",
+            "name_zh": "",
+            "brand": "Armaf",
+            "region_tags": [
+                "Global"
+            ],
+            "sources": [
+                "Scento (CC BY 4.0)"
+            ],
+            "gender": "Unisex",
+            "year": null,
+            "family": "Velvet Sweet",
+            "accords": [
+                "sweet",
+                "warm",
+                "spicy"
+            ],
+            "top_notes": [
+                "Pink Pepper"
+            ],
+            "middle_notes": [
+                "Coffee"
+            ],
+            "base_notes": [
+                "Vanilla"
+            ],
+            "seasons": [
+                "autumn",
+                "winter"
+            ],
+            "longevity": "Moderate",
+            "sillage": "Moderate",
+            "price_info": "Catalog",
+            "rating": null,
+            "description": "Pink pepper's mild heat leads into coffee, and vanilla rounds off the base. Sweet, warm and gently spiced.",
+            "description_zh": "",
+            "reviews": [],
+            "title": "Passion Woman by Armaf",
+            "text": "Velvet Sweet fragrance (Unisex). Regions: Global. Main accords: sweet, warm, spicy. Notes: Pink Pepper, Coffee, Vanilla. Best seasons: autumn, winter. Longevity: Moderate. Sillage: Moderate. Pink pepper's mild heat leads into coffee, and vanilla rounds off the base. Sweet, warm and gently spiced.",
+            "score": 0.01639,
+            "score_type": "rrf_fusion",
+            "tfidf_rank": 1,
+            "faiss_rank": null,
+            "tfidf_score": 0.3742,
+            "faiss_score": null
+        },
+        {
+            "id": "PERF-1253",
+            "name": "Amore Caffè",
+            "name_zh": "",
+            "brand": "Mancera",
+            "region_tags": [
+                "Global"
+            ],
+            "sources": [
+                "Scento (CC BY 4.0)"
+            ],
+            "gender": "Unisex",
+            "year": null,
+            "family": "Velvet Sweet",
+            "accords": [
+                "sweet",
+                "warm",
+                "amber"
+            ],
+            "top_notes": [
+                "Coffee",
+                "Amaretto"
+            ],
+            "middle_notes": [
+                "Ice Cream",
+                "Speculoos"
+            ],
+            "base_notes": [
+                "Vanilla",
+                "Brown Sugar",
+                "Ambergris"
+            ],
+            "seasons": [
+                "autumn",
+                "winter"
+            ],
+            "longevity": "eau-de-parfum",
+            "sillage": "Moderate",
+            "price_info": "Catalog",
+            "rating": null,
+            "description": "Coffee and amaretto lead into a dessert-like heart of ice cream and speculoos, resting on vanilla, brown sugar and ambergris. Sweet, warm and amber-toned.",
+            "description_zh": "",
+            "reviews": [],
+            "title": "Amore Caffè by Mancera",
+            "text": "Velvet Sweet fragrance (Unisex). Regions: Global. Main accords: sweet, warm, amber. Notes: Coffee, Amaretto, Ice Cream, Speculoos, Vanilla, Brown Sugar, Ambergris. Best seasons: autumn, winter. Longevity: eau-de-parfum. Sillage: Moderate. Coffee and amaretto lead into a dessert-like heart of ice cream and speculoos, resting on vanilla, brown sugar and ambergris. Sweet, warm and amber-toned.",
+            "score": 0.01613,
+            "score_type": "rrf_fusion",
+            "tfidf_rank": null,
+            "faiss_rank": 2,
+            "tfidf_score": null,
+            "faiss_score": 0.6723
+        },
+        {
+            "id": "PERF-0929",
+            "name": "The Other Side of Oud",
+            "name_zh": "",
+            "brand": "Atkinsons",
+            "region_tags": [
+                "Global"
+            ],
+            "sources": [
+                "Scento (CC BY 4.0)"
+            ],
+            "gender": "Unisex",
+            "year": null,
+            "family": "Velvet Sweet",
+            "accords": [
+                "warm",
+                "sweet",
+                "spicy",
+                "floral"
+            ],
+            "top_notes": [
+                "Ginger",
+                "Cinnamon",
+                "Cardamom"
+            ],
+            "middle_notes": [
+                "Geranium",
+                "Coffee"
+            ],
+            "base_notes": [
+                "Vanilla",
+                "Coffee",
+                "Oud"
+            ],
+            "seasons": [
+                "autumn",
+                "winter"
+            ],
+            "longevity": "eau-de-parfum",
+            "sillage": "Moderate",
+            "price_info": "Catalog",
+            "rating": null,
+            "description": "Ginger, cinnamon and cardamom open warm and spiced, with geranium and roasted coffee at the heart. Vanilla and oud finish it dark and sweet, the coffee echoing through the base.",
+            "description_zh": "",
+            "reviews": [],
+            "title": "The Other Side of Oud by Atkinsons",
+            "text": "Velvet Sweet fragrance (Unisex). Regions: Global. Main accords: warm, sweet, spicy, floral. Notes: Ginger, Cinnamon, Cardamom, Geranium, Coffee, Vanilla, Coffee, Oud. Best seasons: autumn, winter. Longevity: eau-de-parfum. Sillage: Moderate. Ginger, cinnamon and cardamom open warm and spiced, with geranium and roasted coffee at the heart. Vanilla and oud finish it dark and sweet, the coffee echoing through the base.",
+            "score": 0.01613,
+            "score_type": "rrf_fusion",
+            "tfidf_rank": 2,
+            "faiss_rank": null,
+            "tfidf_score": 0.276,
+            "faiss_score": null
+        },
+        {
+            "id": "PERF-0070",
+            "name": "Intense Cafe",
+            "name_zh": "",
+            "brand": "Montale",
+            "region_tags": [
+                "Global"
+            ],
+            "sources": [
+                "Scento (CC BY 4.0)"
+            ],
+            "gender": "Unisex",
+            "year": null,
+            "family": "Petal Garden",
+            "accords": [
+                "floral",
+                "sweet",
+                "warm",
+                "amber"
+            ],
+            "top_notes": [
+                "Floral notes"
+            ],
+            "middle_notes": [
+                "Rose",
+                "Coffee"
+            ],
+            "base_notes": [
+                "Amber",
+                "Vanilla",
+                "Musk"
+            ],
+            "seasons": [
+                "autumn",
+                "winter",
+                "spring"
+            ],
+            "longevity": "eau-de-parfum",
+            "sillage": "Moderate",
+            "price_info": "Catalog",
+            "rating": null,
+            "description": "Rose and coffee form the heart of this warm gourmand, framed by a floral opening. Amber, vanilla and white musk give it a creamy, roasted-sweet base.",
+            "description_zh": "",
+            "reviews": [],
+            "title": "Intense Cafe by Montale",
+            "text": "Petal Garden fragrance (Unisex). Regions: Global. Main accords: floral, sweet, warm, amber. Notes: Floral notes, Rose, Coffee, Amber, Vanilla, Musk. Best seasons: autumn, winter, spring. Longevity: eau-de-parfum. Sillage: Moderate. Rose and coffee form the heart of this warm gourmand, framed by a floral opening. Amber, vanilla and white musk give it a creamy, roasted-sweet base.",
+            "score": 0.01587,
+            "score_type": "rrf_fusion",
+            "tfidf_rank": null,
+            "faiss_rank": 3,
+            "tfidf_score": null,
+            "faiss_score": 0.6682
+        },
+        {
+            "id": "PERF-0834",
+            "name": "Odyssey Spectra",
+            "name_zh": "",
+            "brand": "Armaf",
+            "region_tags": [
+                "Global"
+            ],
+            "sources": [
+                "Scento (CC BY 4.0)"
+            ],
+            "gender": "Unisex",
+            "year": null,
+            "family": "Spice Route",
+            "accords": [
+                "warm",
+                "floral",
+                "spicy",
+                "sweet"
+            ],
+            "top_notes": [
+                "Cinnamon",
+                "Apple",
+                "Bergamot"
+            ],
+            "middle_notes": [
+                "Cinnamon",
+                "Lavender",
+                "Orange Blossom",
+                "Lily of the Valley"
+            ],
+            "base_notes": [
+                "Vanilla",
+                "Tobacco",
+                "Tonka Bean",
+                "Amber",
+                "Patchouli"
+            ],
+            "seasons": [
+                "autumn",
+                "winter",
+                "spring"
+            ],
+            "longevity": "eau-de-parfum",
+            "sillage": "Moderate",
+            "price_info": "Catalog",
+            "rating": null,
+            "description": "Cinnamon and apple bring a spiced, juicy start, lavender and orange blossom make a floral heart, and vanilla, tobacco, tonka bean and amber leave a sweet, warm finish.",
+            "description_zh": "",
+            "reviews": [],
+            "title": "Odyssey Spectra by Armaf",
+            "text": "Spice Route fragrance (Unisex). Regions: Global. Main accords: warm, floral, spicy, sweet. Notes: Cinnamon, Apple, Bergamot, Cinnamon, Lavender, Orange Blossom, Lily of the Valley, Vanilla, Tobacco, Tonka Bean, Amber, Patchouli. Best seasons: autumn, winter, spring. Longevity: eau-de-parfum. Sillage: Moderate. Cinnamon and apple bring a spiced, juicy start, lavender and orange blossom make a floral heart, and vanilla, tobacco, tonka bean and amber leave a sweet, warm finish.",
+            "score": 0.01562,
+            "score_type": "rrf_fusion",
+            "tfidf_rank": null,
+            "faiss_rank": 4,
+            "tfidf_score": null,
+            "faiss_score": 0.6621
+        },
+        {
+            "id": "PERF-1464",
+            "name": "Black Opium Le Parfum",
+            "name_zh": "",
+            "brand": "Yves Saint Laurent",
+            "region_tags": [
+                "Global"
+            ],
+            "sources": [
+                "Scento (CC BY 4.0)"
+            ],
+            "gender": "Unisex",
+            "year": null,
+            "family": "Velvet Sweet",
+            "accords": [
+                "sweet",
+                "warm",
+                "floral"
+            ],
+            "top_notes": [
+                "Floral notes"
+            ],
+            "middle_notes": [
+                "Vanilla"
+            ],
+            "base_notes": [
+                "Coffee"
+            ],
+            "seasons": [
+                "autumn",
+                "winter",
+                "spring"
+            ],
+            "longevity": "parfum",
+            "sillage": "Moderate",
+            "price_info": "Catalog",
+            "rating": null,
+            "description": "Coffee and vanilla form a warm, sweet base beneath a veil of floral notes. Dark, cosy and gourmand, with a soft flowery glow.",
+            "description_zh": "",
+            "reviews": [],
+            "title": "Black Opium Le Parfum by Yves Saint Laurent",
+            "text": "Velvet Sweet fragrance (Unisex). Regions: Global. Main accords: sweet, warm, floral. Notes: Floral notes, Vanilla, Coffee. Best seasons: autumn, winter, spring. Longevity: parfum. Sillage: Moderate. Coffee and vanilla form a warm, sweet base beneath a veil of floral notes. Dark, cosy and gourmand, with a soft flowery glow.",
+            "score": 0.01562,
+            "score_type": "rrf_fusion",
+            "tfidf_rank": 4,
+            "faiss_rank": null,
+            "tfidf_score": 0.2508,
+            "faiss_score": null
+        },
+        {
+            "id": "PERF-0486",
+            "name": "Replica Coffee Break",
+            "name_zh": "",
+            "brand": "Maison Margiela Fragrances",
+            "region_tags": [
+                "Global"
+            ],
+            "sources": [
+                "Scento (CC BY 4.0)"
+            ],
+            "gender": "Unisex",
+            "year": null,
+            "family": "Green Leaf",
+            "accords": [
+                "herbal",
+                "fresh",
+                "sweet",
+                "woody"
+            ],
+            "top_notes": [
+                "Coffee",
+                "Apple",
+                "Lemon"
+            ],
+            "middle_notes": [
+                "Lavender",
+                "Mint",
+                "Orange Blossom"
+            ],
+            "base_notes": [
+                "Milk mousse",
+                "Sandalwood",
+                "Cedarwood"
+            ],
+            "seasons": [
+                "spring",
+                "summer",
+                "autumn"
+            ],
+            "longevity": "eau-de-toilette",
+            "sillage": "Moderate",
+            "price_info": "Catalog",
+            "rating": null,
+            "description": "A café-inspired scent: coffee, red apple and lemon, then lavender, spearmint and orange flower, finishing on milk mousse, sandalwood and cedarwood. Comforting, creamy and lightly herbal.",
+            "description_zh": "",
+            "reviews": [],
+            "title": "Replica Coffee Break by Maison Margiela Fragrances",
+            "text": "Green Leaf fragrance (Unisex). Regions: Global. Main accords: herbal, fresh, sweet, woody. Notes: Coffee, Apple, Lemon, Lavender, Mint, Orange Blossom, Milk mousse, Sandalwood, Cedarwood. Best seasons: spring, summer, autumn. Longevity: eau-de-toilette. Sillage: Moderate. A café-inspired scent: coffee, red apple and lemon, then lavender, spearmint and orange flower, finishing on milk mousse, sandalwood and cedarwood. Comforting, creamy and lightly herbal.",
+            "score": 0.01538,
+            "score_type": "rrf_fusion",
+            "tfidf_rank": null,
+            "faiss_rank": 5,
+            "tfidf_score": null,
+            "faiss_score": 0.6575
+        },
+        {
+            "id": "PERF-0801",
+            "name": "Miss Armaf Attitude",
+            "name_zh": "",
+            "brand": "Armaf",
+            "region_tags": [
+                "Global"
+            ],
+            "sources": [
+                "Scento (CC BY 4.0)"
+            ],
+            "gender": "Unisex",
+            "year": null,
+            "family": "Velvet Sweet",
+            "accords": [
+                "floral",
+                "sweet",
+                "warm",
+                "creamy"
+            ],
+            "top_notes": [
+                "Almond",
+                "Rose",
+                "Jasmine",
+                "Bergamot"
+            ],
+            "middle_notes": [
+                "Tuberose",
+                "Orange Blossom",
+                "Daffodil",
+                "Coffee"
+            ],
+            "base_notes": [
+                "Vanilla",
+                "Tonka Bean",
+                "Amber",
+                "Sandalwood",
+                "Cedarwood"
+            ],
+            "seasons": [
+                "autumn",
+                "winter",
+                "spring"
+            ],
+            "longevity": "eau-de-parfum",
+            "sillage": "Moderate",
+            "price_info": "Catalog",
+            "rating": null,
+            "description": "Creamy, sweet florals: rose, jasmine and tuberose sit with almond and a trace of coffee, resting on vanilla, tonka bean and sandalwood.",
+            "description_zh": "",
+            "reviews": [],
+            "title": "Miss Armaf Attitude by Armaf",
+            "text": "Velvet Sweet fragrance (Unisex). Regions: Global. Main accords: floral, sweet, warm, creamy. Notes: Almond, Rose, Jasmine, Bergamot, Tuberose, Orange Blossom, Daffodil, Coffee, Vanilla, Tonka Bean, Amber, Sandalwood, Cedarwood. Best seasons: autumn, winter, spring. Longevity: eau-de-parfum. Sillage: Moderate. Creamy, sweet florals: rose, jasmine and tuberose sit with almond and a trace of coffee, resting on vanilla, tonka bean and sandalwood.",
+            "score": 0.01538,
+            "score_type": "rrf_fusion",
+            "tfidf_rank": 5,
+            "faiss_rank": null,
+            "tfidf_score": 0.2343,
+            "faiss_score": null
+        }
+    ],
+    "retrieved_ids": [
+        "PERF-1280",
+        "PERF-1247",
+        "PERF-0849",
+        "PERF-1253",
+        "PERF-0929",
+        "PERF-0070",
+        "PERF-0834",
+        "PERF-1464",
+        "PERF-0486",
+        "PERF-0801"
+    ],
+    "retrieval_time": 0.030690136999965034,
+    "generation_time": 9.147556412000085,
+    "total_time": 9.183864904999837,
+    "citation_evaluation": {
+        "cited_ids": [
+            "PERF-0849",
+            "PERF-1247",
+            "PERF-1253",
+            "PERF-1280",
+            "PERF-1464"
+        ],
+        "valid_ids": [
+            "PERF-0849",
+            "PERF-1247",
+            "PERF-1253",
+            "PERF-1280",
+            "PERF-1464"
+        ],
+        "unsupported_ids": [],
+        "citation_accuracy": 1.0
+    }
+}

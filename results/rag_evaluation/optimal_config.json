@@ -1,0 +1,16 @@
+{
+    "tfidf": {
+        "top_k": 10,
+        "min_score": 0.08
+    },
+    "faiss": {
+        "top_k": 10,
+        "min_score": 0.25
+    },
+    "hybrid_rrf": {
+        "top_k": 10,
+        "tfidf_min_score": 0.2,
+        "faiss_min_score": 0.25,
+        "rrf_k": 60
+    }
+}
