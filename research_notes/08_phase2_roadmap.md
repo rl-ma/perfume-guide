@@ -19,20 +19,13 @@
 - **High-Throughput Local Serving:** Serve `Qwen/Qwen3-14B` or `Qwen/Qwen3-30B-A3B-FP8` via **`vLLM`** (~10–15× faster than T4 `transformers.generate()`), and connect the hosted API endpoint to `LLM_API_ENDPOINT` in `docs/app.js` to turn the GitHub Pages Wiki into a live RAG app.
 - **Continuous Faithfulness Auditing:** Run `Qwen/Qwen2.5-72B-Instruct-AWQ` as an automated LLM-as-a-Judge (`scripts/07_colab_a100_four_advanced_experiments.py` Exp 4) for regression testing on every prompt or catalog update.
 
-## 4. Parked / Ready-to-Run A100 Experiments (Phase 2 Compute Backlog)
+## 4. Completed A100 Benchmarks (Moved from Backlog → Done!)
 
-All four advanced experiments + the teammate RAG upgrade are pre-written and parked in `scripts/` — ready to run in one command whenever A100 / G4 / L4 compute is available (not required for the 10-minute Phase 1 presentation):
+All 5 A100 experiments (`scripts/07` & `scripts/08`) were executed and logged in `Perfume_Guide_Advanced_A100_Experiments.ipynb`:
+- **Full-Corpus Brand & Aspect Leaderboard (`9,897` comments, `2,635` brand mentions):** Luxury houses (Dior `28.6%` value, Chanel `25.0%` value, Creed `12.5%` value) vs. Middle Eastern clone houses (Lattafa `100%` value/longevity, Armaf `90.6%` scent, Afnan `93.6%` scent).
+- **60-Query Cross-Lingual Retrieval:** `Qwen3-Embedding-4B + bge-reranker-v2-m3` hit **100.0% R@5 / 0.920 MRR@5 / 100.0% Abstention** in `138.4 ms` on native Chinese queries.
+- **BERTopic vs. LDA:** Isolated `26.6%` noise and creator praise spam (`1,118` rows) from product hype clusters in `86.7s`.
+- **72B LLM-as-a-Judge RAG Audit:** **96.0% Faithfulness**, **100.0% Citations**, **100.0% OOS Abstention**, **4.15/5 Helpfulness**.
+- **Teammate 31-Query RAG Upgrade:** Fixed `Q-29/30/31` in-domain policy retrieval abstention (`0% → 100%`, Balanced Score `0.000 → 0.750`) + `vLLM Qwen3-30B-A3B-FP8` **11.9× faster** than T4 (`0.192s` vs `2.29s`).
 
-| # | Parked Experiment | Script | Models & Goal |
-| :--- | :--- | :--- | :--- |
-| **1** | **Full-Corpus Brand & Perfume Aspect Leaderboard** | `scripts/07_colab_a100_four_advanced_experiments.py` | `Qwen/Qwen3-30B-A3B-FP8` (`vLLM`) across all `9,897+` cleaned comments to extract `(brand, perfume, scent, longevity, projection, value)` and enrich `perfumes_corpus.json` cards. |
-| **2** | **Next-Gen Retriever + Reranker (60-Query Cross-Lingual)** | `scripts/07_colab_a100_four_advanced_experiments.py` | Benchmark `BAAI/bge-m3` & `Qwen/Qwen3-Embedding-4B` + `BAAI/bge-reranker-v2-m3` against `MiniLM-L12` on the exact **60-query** cross-lingual benchmark. |
-| **3** | **BERTopic vs. Classic LDA (`k = 10`)** | `scripts/07_colab_a100_four_advanced_experiments.py` | Neural topic modeling (`BAAI/bge-large-en-v1.5` + UMAP + HDBSCAN) on `7,323` `TRAIN` comments vs. Module 4 LDA for sharper pain-point clusters (*reformulations*, *dupes*). |
-| **4** | **72B LLM-as-a-Judge RAG Faithfulness Audit** | `scripts/07_colab_a100_four_advanced_experiments.py` | `Qwen/Qwen2.5-72B-Instruct-AWQ` grading `Qwen/Qwen3-4B` RAG outputs on faithfulness, citation validity, helpfulness, and abstention across 25 queries. |
-| **5** | **A100 RAG Upgrade on Teammate's 31 `eval_queries.json`** | `scripts/08_colab_rag_a100_upgrade.py` | Head-to-head vs. T4 `MiniLM-L6` + `Qwen3-4B`: adds `bge-m3` / `Qwen3-Embedding-4B` + `bge-reranker-v2-m3` (fixing `0%` in-domain policy abstention on `Q-29/30/31`) + `vLLM` `Qwen3-30B-A3B-FP8`. |
-
-```bash
-# Run anytime A100 / G4 / L4 compute is available:
-WANDB_DISABLED=true WANDB_MODE=disabled python3 scripts/07_colab_a100_four_advanced_experiments.py
-WANDB_DISABLED=true WANDB_MODE=disabled python3 scripts/08_colab_rag_a100_upgrade.py
-```
+*Remaining true Phase 2 items (Sections 1–3 above): 12-month Reddit seasonal archive, multi-season walk-forward splits, Active Learning loop on `7,323` `TRAIN` rows, and live hosted `vLLM` API wired into `docs/app.js`.*

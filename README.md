@@ -14,8 +14,12 @@ A **Social Media Text Analytics & Grounded RAG** fragrance recommendation projec
 2. **Advanced A100 Experimental Log (`[EXPERIMENTAL]`)** (`Perfume_Guide_Advanced_A100_Experiments.ipynb`):
    - **Method 1 (2-Teacher Consensus):** `Qwen/Qwen3-30B-A3B-FP8` + `mistralai/Mistral-Small-24B-Instruct-2501` via `vLLM` (Cohen's κ = `0.7356`) → Distilled **`SetFit BGE-base`** reached **Val F1 = 0.7222** (Acc **95.31%**, **100.0% Slang Probe**), lifting `TF-IDF+LogReg` (`0.2800 → 0.5000`) and `MiniLM+MLP` (`0.3789 → 0.4419`).
    - **Method 2 (3-Teacher Majority Vote):** Added `Qwen/Qwen2.5-72B-Instruct-AWQ` (pairwise κ = `0.736–0.750`, `87.5%` Slang Probe) → Distilled **`SetFit BGE-large`** reached **Val F1 = 0.7368** (Prec **93.33%**, Acc **95.98%**, Test F1 **0.4444**, **100.0% Slang Probe**), outperforming standard 435M BF16 `DeBERTa-v3-large` fine-tuning (`F1 = 0.0` majority collapse on 598 rows / 71 negatives).
-   - **Aspect-Level Retail Findings (`n = 1,097` consensus rows):** Shoppers praise **Scent (79.4% pos)** and **Projection (78.0% pos)**, while complaining heavily about **Longevity (58.6% pos)** and **Price/Value (44.7% pos — #1 net-negative complaint driver)**.
-   - **Phase 2 Backlog:** See `research_notes/08_phase2_roadmap.md` for parked post-course upgrades (multi-season rolling splits, Active Learning, and ready-to-run A100 scripts `07`–`08`).
+   - **Full-Corpus Brand & Aspect Leaderboard (`9,897` comments, `2,635` brand mentions, `100%` valid JSON):** Luxury houses (Dior `28.6%` value, Chanel `25.0%` value, YSL `22.2%` value, Creed `12.5%` value) face heavy price pushback despite `77–87%` scent praise, while Middle Eastern houses (`Lattafa` `100%` value/longevity, `Armaf` `90.6%` scent, `Afnan` `93.6%` scent) win value & performance sentiment.
+   - **Next-Gen 60-Query Cross-Lingual Retrieval + Reranker:** **`Qwen3-Embedding-4B` + `BAAI/bge-reranker-v2-m3`** achieved **100.0% R@5**, **0.920 MRR@5**, and **100.0% Abstention** on native Chinese queries in `138.4 ms` (no LLM translation needed).
+   - **BERTopic vs. LDA (`7,323` `TRAIN`):** BERTopic (`BAAI/bge-large-en-v1.5`) isolated `26.6%` noise & YouTube creator praise spam (`1,118` rows) from product hype clusters.
+   - **72B LLM-as-a-Judge RAG Audit (`25` queries):** `Qwen2.5-72B-AWQ` graded `BAAI/bge-m3 + Qwen3-4B` at **96.0% Faithfulness**, **100.0% Citation Validity**, **100.0% OOS Abstention**, and **4.15/5 Helpfulness**.
+   - **A100 RAG Upgrade on Teammate's 31 `eval_queries.json`:** `Qwen3-Embedding-4B + BAAI/bge-reranker-v2-m3` fixed in-domain policy retrieval abstention (`Q-29/30/31`) from **`0.0% → 100.0%`** (All-6 Abstention `50% → 100%`, Balanced Score `0.000 → 0.750`, Frac Recall `0.2615`), while `vLLM Qwen3-30B-A3B-FP8` cut generation latency from `2.29s → 0.192s` (**11.9× speedup**).
+   - **Phase 2 Backlog:** See `research_notes/08_phase2_roadmap.md` for post-course standalone upgrades (12-month Reddit archive, multi-season rolling splits, Active Learning, and live API hosting).
 3. **Grounded RAG Web App & Evaluation (Teammate Module)** (`app.py`, `rag_engine.py`, branch `jingyu-rag-evaluation`):
    - Evaluates **TF-IDF**, **`all-MiniLM-L6-v2` + FAISS**, and **Hybrid RRF** over the **1,496-perfume catalog** (`Recall@10 = 0.80`), with grounded **`Qwen/Qwen3-4B`** generation (**100% citation accuracy**, **100% generation abstention** on T4).
    - **Identified A100 Upgrade (`scripts/08_colab_rag_a100_upgrade.py`):** Adding `BAAI/bge-m3` + `BAAI/bge-reranker-v2-m3` Cross-Encoder to fix `0%` retrieval abstention on in-domain policy/medical queries (`Q-29/Q-30/Q-31`) and boost fractional recall, paired with `vLLM` `Qwen3-30B-A3B-FP8`.
@@ -48,7 +52,8 @@ All raw and processed datasets are saved locally so teammates can run the notebo
   - `04_colab_llm_translation_benchmark.py` — 60-query cross-lingual benchmark (`Qwen2.5-1.5B` vs. `Qwen3-4B`)
   - `05_colab_teacher_student_absa.py` — Method 1: Dual-Teacher `vLLM` (`Qwen3-30B-A3B` + `Mistral-Small-24B`) → `SetFit BGE-base`
   - `06_colab_a100_72b_deberta_large.py` — Method 2: 3-Teacher Majority (`+ Qwen2.5-72B-AWQ`) → `SetFit BGE-large` vs. `DeBERTa-v3-large`
-  - `07_colab_a100_four_advanced_experiments.py` & `08_colab_rag_a100_upgrade.py` — Parked Phase 2 A100 scripts (documented in `research_notes/08_phase2_roadmap.md`)
+  - `07_colab_a100_four_advanced_experiments.py` — Completed A100 suite (Full-Corpus Brand/Aspect Leaderboard, 60-Query `Qwen3-Embedding-4B` + Reranker, BERTopic vs. LDA, 72B RAG Judge)
+  - `08_colab_rag_a100_upgrade.py` — Completed A100 RAG upgrade on teammate's 31 `eval_queries.json` (`100%` policy abstention, `11.9×` speedup)
 - `research_notes/01_development_summary.md` (`01`–`08`, including `08_phase2_roadmap.md` for standalone Phase 2 upgrades: multi-season rolling splits, Active Learning, Cross-Encoder RAG gate, and live brand/aspect intelligence)
 
 ---
