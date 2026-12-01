@@ -1,0 +1,13 @@
+{
+    "model": "Qwen/Qwen3-4B",
+    "gpu": "Tesla T4",
+    "precision": "torch.float16",
+    "loading_time_seconds": 103.34,
+    "gpu_memory_after_loading_gib": 7.55,
+    "total_gpu_memory_gib": 14.56,
+    "citation_accuracy_demo": 1.0,
+    "retrieval_abstention_accuracy": 0.5,
+    "generation_abstention_accuracy": 1.0,
+    "average_abstention_latency_seconds": 2.293515187166728,
+    "number_of_abstention_queries": 6
+}
