@@ -8,25 +8,34 @@
   const apiUrlInput = document.getElementById("api-url");
   const regionSelect = document.getElementById("region-select");
   const answerBox = document.getElementById("answer-box");
-  const resultsGrid = document.getElementById("results-grid");
+  const resultsList = document.getElementById("results-list");
   const catalogFilter = document.getElementById("catalog-filter");
   const catalogRegion = document.getElementById("catalog-region");
   const catalogCount = document.getElementById("catalog-count");
-  const catalogGrid = document.getElementById("catalog-grid");
+  const catalogTbody = document.getElementById("catalog-tbody");
 
-  // Tab switching
-  document.querySelectorAll(".tab").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
-      document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
-      btn.classList.add("active");
-      document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+  function activateTab(tabName) {
+    document.querySelectorAll(".wiki-tab").forEach((b) => {
+      b.classList.toggle("active", b.dataset.tab === tabName);
+    });
+    document.querySelectorAll(".panel").forEach((p) => {
+      p.classList.toggle("active", p.id === "tab-" + tabName);
+    });
+  }
+
+  document.querySelectorAll(".wiki-tab").forEach((btn) => {
+    btn.addEventListener("click", () => activateTab(btn.dataset.tab));
+  });
+  document.querySelectorAll("[data-nav]").forEach((link) => {
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      activateTab(link.dataset.nav);
     });
   });
 
-  // Demo chips
   document.querySelectorAll(".chip").forEach((chip) => {
-    chip.addEventListener("click", () => {
+    chip.addEventListener("click", (e) => {
+      e.preventDefault();
       queryInput.value = chip.dataset.q;
       runSearch(chip.dataset.q);
     });
@@ -40,25 +49,28 @@
       .replace(/"/g, "&quot;");
   }
 
-  function renderCard(doc, scoreText) {
-    const notes = [...(doc.top_notes || []), ...(doc.middle_notes || []), ...(doc.base_notes || [])].slice(0, 8);
-    const regions = (doc.region_tags || []).map((r) => `<span class="badge">${esc(r)}</span>`).join("");
+  function renderEntry(doc, scoreText) {
+    const notes = [...(doc.top_notes || []), ...(doc.middle_notes || []), ...(doc.base_notes || [])].slice(0, 10);
+    const regions = (doc.region_tags || []).join(", ");
     return `
-      <article class="perfume-card">
-        <div class="badge-row">
-          <span class="badge">${esc(doc.id)}</span>
-          ${regions}
-          ${scoreText ? `<span class="badge">${esc(scoreText)}</span>` : ""}
+      <div class="wiki-entry">
+        <div class="wiki-entry-title">
+          <code>[${esc(doc.id)}]</code> ${esc(doc.name)}
+          <span class="muted" style="font-weight:400;">— ${esc(doc.brand)}</span>
+          ${scoreText ? `<code style="margin-left:6px;">${esc(scoreText)}</code>` : ""}
         </div>
-        <h3>${esc(doc.name)}</h3>
-        <p class="muted"><strong>${esc(doc.brand)}</strong> · ${esc(doc.family || "Fragrance")} · ${esc(doc.price_info || "Catalog")}</p>
-        ${notes.length ? `<p class="muted"><strong>Notes:</strong> ${esc(notes.join(", "))}</p>` : ""}
-        ${doc.description ? `<p class="muted">${esc(doc.description.slice(0, 180))}${doc.description.length > 180 ? "…" : ""}</p>` : ""}
-      </article>
+        <p class="wiki-entry-meta">
+          <strong>Family:</strong> ${esc(doc.family || "Fragrance")} ·
+          <strong>Region:</strong> ${esc(regions || "Global")} ·
+          <strong>Price:</strong> ${esc(doc.price_info || "Catalog")}
+          ${notes.length ? ` · <strong>Notes:</strong> ${esc(notes.join(", "))}` : ""}
+        </p>
+        ${doc.description ? `<p class="wiki-entry-desc">${esc(doc.description.slice(0, 240))}${doc.description.length > 240 ? "…" : ""}</p>` : ""}
+      </div>
     `;
   }
 
-  function clientSearch(query, region, topK = 6) {
+  function clientSearch(query, region, topK = 8) {
     const tokens = query.toLowerCase().split(/[^a-z0-9]+/).filter((t) => t.length >= 2);
     if (!tokens.length) return [];
     const scored = [];
@@ -88,7 +100,7 @@
 
     if (apiBase) {
       answerBox.classList.remove("hidden");
-      answerBox.innerHTML = `<p class="muted">Querying live RAG backend at <code>${esc(apiBase)}/api/recommend</code>…</p>`;
+      answerBox.innerHTML = `<span class="muted">Querying live RAG backend at <code>${esc(apiBase)}/api/recommend</code>…</span>`;
       try {
         const resp = await fetch(`${apiBase}/api/recommend`, {
           method: "POST",
@@ -96,25 +108,24 @@
           body: JSON.stringify({ query: clean, mode: "faiss", top_k: 4, region_filter: region, use_llm: true }),
         });
         const data = await resp.json();
-        answerBox.innerHTML = `<strong>Grounded RAG Answer (${esc(data.model_info?.llm_model || "Backend")}):</strong><p>${esc(data.answer)}</p>`;
-        resultsGrid.innerHTML = (data.retrieved || []).map((d) => renderCard(d, `score: ${d.score}`)).join("");
+        answerBox.innerHTML = `<strong>Grounded RAG Summary (${esc(data.model_info?.llm_model || "Backend")}):</strong> ${esc(data.answer)}`;
+        resultsList.innerHTML = (data.retrieved || []).map((d) => renderEntry(d, `score ${d.score}`)).join("");
         return;
       } catch (err) {
-        answerBox.innerHTML = `<p class="muted">Could not reach live backend (${esc(err.message)}). Falling back to client-side search.</p>`;
+        answerBox.innerHTML = `<span class="muted">Live backend unreachable (${esc(err.message)}). Showing client-side catalog matches instead.</span>`;
       }
     }
 
-    const hits = clientSearch(clean, region, 6);
+    const hits = clientSearch(clean, region, 8);
     answerBox.classList.remove("hidden");
     if (!hits.length) {
-      answerBox.innerHTML = `<strong>Abstained (No Catalog Match):</strong><p class="muted">No verified fragrances matched "${esc(clean)}" in the local catalog.</p>`;
-      resultsGrid.innerHTML = "";
+      answerBox.innerHTML = `<strong>Abstained:</strong> No verified catalog entries matched <em>"${esc(clean)}"</em>.`;
+      resultsList.innerHTML = "";
       return;
     }
     const top = hits[0].doc;
-    answerBox.innerHTML = `<strong>Client-Side Catalog Match (Static GitHub Pages Mode):</strong>
-      <p>Top match is <strong>${esc(top.name)}</strong> by ${esc(top.brand)} [${esc(top.id)}] (${esc(top.family)}). Connect a live Colab/Flask backend URL above for full <code>MiniLM + FAISS + Qwen3-4B</code> synthesis.</p>`;
-    resultsGrid.innerHTML = hits.map((h) => renderCard(h.doc, `match: ${Math.round(h.score * 100)}%`)).join("");
+    answerBox.innerHTML = `<strong>Top Catalog Match:</strong> <strong>${esc(top.name)}</strong> by ${esc(top.brand)} <code>[${esc(top.id)}]</code> (${esc(top.family)}). Provide a live Flask/Colab URL above for full <code>MiniLM + FAISS + Qwen3-4B</code> grounded generation.`;
+    resultsList.innerHTML = hits.map((h) => renderEntry(h.doc, `${Math.round(h.score * 100)}% match`)).join("");
   }
 
   function renderCatalog() {
@@ -126,8 +137,20 @@
       const hay = `${d.id} ${d.name} ${d.brand} ${d.family} ${(d.top_notes || []).join(" ")} ${(d.base_notes || []).join(" ")}`.toLowerCase();
       return hay.includes(q);
     });
-    catalogCount.textContent = `Showing ${Math.min(filtered.length, 36)} of ${filtered.length} fragrances`;
-    catalogGrid.innerHTML = filtered.slice(0, 36).map((d) => renderCard(d, "")).join("");
+    catalogCount.textContent = `Showing ${Math.min(filtered.length, 60)} of ${filtered.length} entries`;
+    catalogTbody.innerHTML = filtered.slice(0, 60).map((d) => {
+      const notes = [...(d.top_notes || []), ...(d.middle_notes || []), ...(d.base_notes || [])].slice(0, 6).join(", ");
+      return `
+        <tr>
+          <td><code>${esc(d.id)}</code></td>
+          <td><strong>${esc(d.name)}</strong></td>
+          <td>${esc(d.brand)}</td>
+          <td>${esc(d.family || "—")}</td>
+          <td>${esc(notes || "—")}</td>
+          <td>${esc((d.region_tags || []).join(", "))}</td>
+        </tr>
+      `;
+    }).join("");
   }
 
   document.getElementById("search-form").addEventListener("submit", (e) => {
@@ -141,7 +164,7 @@
     .then((r) => r.json())
     .then((data) => {
       CORPUS = Array.isArray(data) ? data : [];
-      statusPill.textContent = `${CORPUS.length.toLocaleString()} Fragrances Ready`;
+      statusPill.textContent = `${CORPUS.length.toLocaleString()} articles indexed`;
       renderCatalog();
     })
     .catch(() => {

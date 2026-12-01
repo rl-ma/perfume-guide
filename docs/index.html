@@ -3,115 +3,225 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Find Me a Perfume — INSY 669/670 Demo</title>
+  <title>Find Me a Perfume — Fragrance Wiki &amp; Analytics</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <div>
-        <p class="eyebrow">McGill MMA · INSY 669 / 670 · Social Media Management for Retail</p>
-        <h1>Find Me a Perfume</h1>
-        <p class="subtitle">Social Media Text Analytics &amp; Grounded RAG Fragrance Discovery</p>
+  <div class="wiki-topbar">
+    <div class="wiki-topbar-inner">
+      <div class="wiki-wordmark">
+        <span class="wiki-globe" aria-hidden="true">❖</span>
+        <div>
+          <div class="wiki-brand">PerfumePedia</div>
+          <div class="wiki-tagline">The Free Fragrance &amp; Retail Analytics Encyclopedia · McGill MMA INSY 669/670</div>
+        </div>
       </div>
-      <div class="status-pill" id="status-pill">Loading catalog…</div>
+      <div class="wiki-status" id="status-pill">Loading catalog…</div>
     </div>
-    <nav class="container tabs" role="tablist">
-      <button class="tab active" data-tab="advisor">Fragrance Advisor</button>
-      <button class="tab" data-tab="catalog">Catalog Explorer (1,502)</button>
-      <button class="tab" data-tab="analytics">Analytics &amp; Benchmarks</button>
-    </nav>
-  </header>
+  </div>
 
-  <main class="container">
-    <!-- TAB 1: ADVISOR -->
-    <section id="tab-advisor" class="panel active">
-      <div class="card">
-        <div class="advisor-controls">
-          <div class="field">
-            <label for="api-url">Optional Live RAG Backend URL (Flask / Colab Tunnel)</label>
-            <input id="api-url" type="url" placeholder="Leave blank for instant client-side search over 1,502 perfumes" />
+  <div class="wiki-shell">
+    <!-- Left Wiki Sidebar -->
+    <aside class="wiki-sidebar">
+      <div class="sidebar-box">
+        <div class="sidebar-title">Navigation</div>
+        <ul class="sidebar-links">
+          <li><a href="#advisor" data-nav="advisor">Fragrance Advisor</a></li>
+          <li><a href="#catalog" data-nav="catalog">Catalog Explorer</a></li>
+          <li><a href="#analytics" data-nav="analytics">Analytics &amp; Benchmarks</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-box">
+        <div class="sidebar-title">Corpus Statistics</div>
+        <dl class="sidebar-stats">
+          <dt>Fragrances</dt><dd>1,502</dd>
+          <dt>YouTube Comments</dt><dd>10,802</dd>
+          <dt>Reddit Posts</dt><dd>738</dd>
+          <dt>Held-Out Test F1</dt><dd>0.4873</dd>
+          <dt>Local LLM</dt><dd>Qwen3-4B</dd>
+        </dl>
+      </div>
+      <div class="sidebar-box">
+        <div class="sidebar-title">Data Licenses</div>
+        <p class="sidebar-note">
+          Catalog records from <strong>Scento</strong> and <strong>Khuloud Perfumes</strong> (CC BY 4.0).
+          Social media research splits are non-commercial academic snapshots.
+        </p>
+      </div>
+    </aside>
+
+    <!-- Main Wiki Article Container -->
+    <div class="wiki-main">
+      <!-- 3 Classic Wiki Tabs (Banners Preserved) -->
+      <nav class="wiki-tabs" role="tablist">
+        <button class="wiki-tab active" data-tab="advisor">Fragrance Advisor</button>
+        <button class="wiki-tab" data-tab="catalog">Catalog Explorer (1,502)</button>
+        <button class="wiki-tab" data-tab="analytics">Analytics &amp; Benchmarks</button>
+      </nav>
+
+      <article class="wiki-article">
+        <!-- TAB 1: FRAGRANCE ADVISOR -->
+        <section id="tab-advisor" class="panel active">
+          <h1 class="first-heading">Find Me a Perfume</h1>
+          <div class="site-sub">From PerfumePedia, the INSY 669/670 Social Media Management for Retail demo</div>
+
+          <!-- Right-hand Wiki Infobox -->
+          <table class="infobox">
+            <caption>Perfume Guide RAG System</caption>
+            <tbody>
+              <tr><th>Course</th><td>McGill MMA INSY 669/670</td></tr>
+              <tr><th>Catalog Size</th><td>1,502 fragrances &amp; attars</td></tr>
+              <tr><th>Sources</th><td>Scento, Khuloud (CC BY 4.0)</td></tr>
+              <tr><th>Social Corpus</th><td>10,802 YT + 738 Reddit</td></tr>
+              <tr><th>Dense Index</th><td><code>all-MiniLM-L6-v2</code> + FAISS</td></tr>
+              <tr><th>Local Generator</th><td><code>Qwen/Qwen3-4B</code> (Colab T4)</td></tr>
+              <tr><th>Hosting</th><td>GitHub Pages (static)</td></tr>
+            </tbody>
+          </table>
+
+          <p>
+            <strong>Find Me a Perfume</strong> is a natural-language fragrance discovery and social media text analytics
+            project. Unlike rigid e-commerce dropdowns, this advisor matches subjective descriptions—such as
+            <em>"fresh citrus and vetiver for hot summer office, not too sweet"</em>—against verified catalog entries
+            and cites each recommendation by its exact catalog identifier (e.g., <code>[PERF-0517]</code>).
+          </p>
+
+          <h2>Search the Fragrance Catalog</h2>
+          <div class="wiki-search-box">
+            <div class="search-meta-row">
+              <label for="api-url">Live RAG Backend URL <span class="muted">(optional Flask/Colab tunnel)</span></label>
+              <input id="api-url" type="url" placeholder="Leave blank for instant client-side search over 1,502 entries" />
+              <label for="region-select">Region</label>
+              <select id="region-select">
+                <option value="all">All Regions</option>
+                <option value="Global">Global (Scento)</option>
+                <option value="IN-DFA">India / Attars (Khuloud)</option>
+              </select>
+            </div>
+            <form id="search-form" class="search-form-row">
+              <input id="query-input" type="text" placeholder="Describe notes, season, occasion, or mood…" required />
+              <button type="submit" class="wiki-btn">Search</button>
+            </form>
+            <div class="example-links">
+              <span class="muted">Example queries:</span>
+              <a href="#" class="chip" data-q="fresh citrus bergamot vetiver for summer office">Fresh summer office</a> ·
+              <a href="#" class="chip" data-q="warm vanilla tonka amber gourmand winter date night">Winter date night</a> ·
+              <a href="#" class="chip" data-q="smoky oud leather dark evening">Smoky oud &amp; leather</a> ·
+              <a href="#" class="chip" data-q="clean green tea fig calm everyday">Calm green tea &amp; fig</a> ·
+              <a href="#" class="chip" data-q="Indian alcohol-free oil-based attar">Indian attar oil</a>
+            </div>
           </div>
-          <div class="field small">
-            <label for="region-select">Region</label>
-            <select id="region-select">
+
+          <div id="answer-box" class="ambox hidden"></div>
+          <div id="results-list" class="wiki-results"></div>
+        </section>
+
+        <!-- TAB 2: CATALOG EXPLORER -->
+        <section id="tab-catalog" class="panel">
+          <h1 class="first-heading">Catalog Explorer (1,502 Entries)</h1>
+          <div class="site-sub">Verified fragrance &amp; attar records from Scento (1,479) and Khuloud Perfumes (23)</div>
+
+          <div class="wiki-search-box catalog-controls">
+            <input id="catalog-filter" type="text" placeholder="Filter by ID, fragrance name, brand, family, or note…" />
+            <select id="catalog-region">
               <option value="all">All Regions</option>
               <option value="Global">Global (Scento)</option>
               <option value="IN-DFA">India / Attars (Khuloud)</option>
             </select>
+            <span id="catalog-count" class="muted"></span>
           </div>
-        </div>
 
-        <form id="search-form" class="search-row">
-          <input id="query-input" type="text" placeholder="e.g., fresh citrus and vetiver for hot summer office, not too sweet" required />
-          <button type="submit" class="btn-primary">Find Perfumes</button>
-        </form>
+          <div class="table-wrap">
+            <table class="wikitable" id="catalog-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Fragrance</th>
+                  <th>Brand</th>
+                  <th>Family</th>
+                  <th>Key Notes</th>
+                  <th>Region</th>
+                </tr>
+              </thead>
+              <tbody id="catalog-tbody"></tbody>
+            </table>
+          </div>
+        </section>
 
-        <div class="chips">
-          <button type="button" class="chip" data-q="fresh citrus bergamot vetiver for summer office">Fresh summer office</button>
-          <button type="button" class="chip" data-q="warm vanilla tonka amber gourmand winter date night">Winter date night</button>
-          <button type="button" class="chip" data-q="smoky oud leather dark evening">Smoky oud &amp; leather</button>
-          <button type="button" class="chip" data-q="clean green tea fig calm everyday">Calm green tea &amp; fig</button>
-          <button type="button" class="chip" data-q="Indian alcohol-free oil-based attar">Indian attar oil</button>
-        </div>
-      </div>
+        <!-- TAB 3: ANALYTICS & BENCHMARKS -->
+        <section id="tab-analytics" class="panel">
+          <h1 class="first-heading">Social Media Analytics &amp; Benchmarks</h1>
+          <div class="site-sub">Colab Tesla T4 experiments · Chronological &amp; user-disjoint splits (0 text/user overlap)</div>
 
-      <div id="answer-box" class="card answer-box hidden"></div>
-      <div id="results-grid" class="grid"></div>
-    </section>
+          <h2>Summary of Key Experimental Findings</h2>
+          <table class="wikitable">
+            <thead>
+              <tr>
+                <th>Experiment</th>
+                <th>Winner / Best Configuration</th>
+                <th>Headline Metric</th>
+                <th>Key Takeaway</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Sentiment Probe (Slang)</td>
+                <td><code>twitter-roberta-base-sentiment-latest</code></td>
+                <td><strong>62.5%</strong> vs. VADER 50.0%</td>
+                <td>Fixes VADER's false positives on <em>"super cheap"</em> and <em>"too sweet"</em>.</td>
+              </tr>
+              <tr>
+                <td>8-Model Hyperparameter Tuning (VAL)</td>
+                <td><code>MiniLM-L6 + PyTorch MLP (cuda)</code></td>
+                <td><strong>Val F1 = 0.4254</strong> (2.8s)</td>
+                <td>Beat Balanced LogReg (0.4070), SMOTE+KNN (0.2632), and tree ensembles.</td>
+              </tr>
+              <tr>
+                <td>Final Held-Out Evaluation (TEST)</td>
+                <td><code>MiniLM-L6 + PyTorch MLP (cuda)</code></td>
+                <td><strong>Test F1 = 0.4873</strong> (Rec 0.6581)</td>
+                <td>Touched once on 1,256 unseen future comments; +0.097 F1 over LogReg.</td>
+              </tr>
+              <tr>
+                <td>60-Query Cross-Lingual Side Study</td>
+                <td><code>Qwen/Qwen3-4B</code> Translate + <code>MiniLM-EN</code></td>
+                <td><strong>78.0% R@5</strong> (Abst 70.0%)</td>
+                <td>Beat Glossary (70.0%), Qwen2.5-1.5B (66.0%), and Multilingual MiniLM (56.0%).</td>
+              </tr>
+            </tbody>
+          </table>
 
-    <!-- TAB 2: CATALOG -->
-    <section id="tab-catalog" class="panel">
-      <div class="card catalog-bar">
-        <input id="catalog-filter" type="text" placeholder="Filter by name, brand, note, or family…" />
-        <select id="catalog-region">
-          <option value="all">All Regions</option>
-          <option value="Global">Global (Scento)</option>
-          <option value="IN-DFA">India / Attars (Khuloud)</option>
-        </select>
-        <span id="catalog-count" class="muted"></span>
-      </div>
-      <div id="catalog-grid" class="grid"></div>
-    </section>
+          <h2>Visualizations</h2>
+          <div class="wiki-gallery">
+            <figure class="thumb">
+              <img src="figures/01_sentiment_distribution.png" alt="VADER sentiment distribution by platform" />
+              <figcaption><strong>Figure 1.</strong> VADER sentiment distribution across YouTube comments and Reddit posts (TRAIN).</figcaption>
+            </figure>
+            <figure class="thumb">
+              <img src="figures/02_lda_topics.png" alt="LDA topic prevalence" />
+              <figcaption><strong>Figure 2.</strong> LDA topic prevalence (k = 10) across fragrance social discussions.</figcaption>
+            </figure>
+            <figure class="thumb">
+              <img src="figures/03_model_comparison_f1.png" alt="8-model validation comparison" />
+              <figcaption><strong>Figure 3.</strong> 8-model controlled benchmark using 5-fold <code>StratifiedGroupKFold</code> (VAL).</figcaption>
+            </figure>
+            <figure class="thumb">
+              <img src="figures/04_final_test_confusion_matrix.png" alt="Held-out test confusion matrix" />
+              <figcaption><strong>Figure 4.</strong> Final held-out TEST confusion matrix for <code>MiniLM-L6 + PyTorch MLP</code> (n = 1,256).</figcaption>
+            </figure>
+            <figure class="thumb wide">
+              <img src="figures/05_cross_lingual_benchmark.png" alt="Cross-lingual 60-query side benchmark" />
+              <figcaption><strong>Figure 5.</strong> <code>[EXPERIMENTAL]</code> 60-query cross-lingual benchmark comparing Glossary, <code>Qwen3-4B</code> translation, Native Multilingual MiniLM-L12, and English reference.</figcaption>
+            </figure>
+          </div>
+        </section>
+      </article>
 
-    <!-- TAB 3: ANALYTICS & BENCHMARKS -->
-    <section id="tab-analytics" class="panel">
-      <div class="card">
-        <h2>Colab T4 Experimental Results</h2>
-        <p class="muted">
-          Social media dataset: <strong>10,802 YouTube comments</strong> (100 broad recommendation videos) +
-          <strong>738 Reddit posts</strong> (5 subreddits, <code>[EXPERIMENTAL]</code>), split chronologically &amp; user-disjointly
-          (0 text overlap, 0 user overlap). Winning classifier: <strong>MiniLM-L6 + PyTorch MLP</strong> (Held-Out Test F1 = <strong>0.4873</strong>).
-        </p>
-      </div>
-      <div class="figures-grid">
-        <figure class="card">
-          <img src="figures/01_sentiment_distribution.png" alt="VADER sentiment distribution by platform" />
-          <figcaption>1. VADER Sentiment Distribution by Social Platform (TRAIN)</figcaption>
-        </figure>
-        <figure class="card">
-          <img src="figures/02_lda_topics.png" alt="LDA topic prevalence" />
-          <figcaption>2. LDA Topic Prevalence Across Fragrance Communities (k=10)</figcaption>
-        </figure>
-        <figure class="card">
-          <img src="figures/03_model_comparison_f1.png" alt="8-model validation comparison" />
-          <figcaption>3. 8-Model Controlled Hyperparameter Tuning Benchmark (VAL)</figcaption>
-        </figure>
-        <figure class="card">
-          <img src="figures/04_final_test_confusion_matrix.png" alt="Held-out test confusion matrix" />
-          <figcaption>4. Final Held-Out TEST Confusion Matrix (MiniLM-L6 + PyTorch MLP)</figcaption>
-        </figure>
-        <figure class="card wide">
-          <img src="figures/05_cross_lingual_benchmark.png" alt="Cross-lingual 60-query side benchmark" />
-          <figcaption>5. [EXPERIMENTAL] 60-Query Cross-Lingual Benchmark: Glossary vs. Qwen3-4B Translate vs. Multilingual MiniLM</figcaption>
-        </figure>
-      </div>
-    </section>
-  </main>
-
-  <footer class="container footer">
-    <p>Catalog data: Scento (CC BY 4.0) &amp; Khuloud Perfumes (CC BY 4.0). Hosted statically via GitHub Pages.</p>
-  </footer>
+      <footer class="wiki-footer">
+        This page was built for McGill MMA INSY 669/670. Catalog records are attributed to Scento (CC BY 4.0) and Khuloud Perfumes (CC BY 4.0).
+      </footer>
+    </div>
+  </div>
 
   <script src="app.js"></script>
 </body>
