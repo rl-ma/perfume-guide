@@ -321,7 +321,7 @@
     sendChatMessage(queryInput.value);
   });
   queryInput.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" && !e.shiftKey) {
+    if ((e.key === "Enter" || e.keyCode === 13) && !e.shiftKey && !e.isComposing) {
       e.preventDefault();
       sendChatMessage(queryInput.value);
     }
