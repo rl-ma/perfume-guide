@@ -247,6 +247,7 @@
               </tbody>
             </table>
           </div>
+          <p class="table-footnote"><em>* <code>—</code> indicates models fit directly on TRAIN → VAL rather than wrapped in 5-fold scikit-learn <code>GridSearchCV</code>: <code>PyTorch MLP</code> uses a custom CUDA training loop, while <code>Gradient Boosting</code> (116.9s/fit) and <code>Random Forest</code> (21.1s/fit) were evaluated as single fits on 384-dim embeddings. All 8 models were compared on the exact same VAL split.</em></p>
 
           <h2>3. Context-Aware ABSA Distillation (A100 Method 1 &amp; Method 2)</h2>
           <div class="site-sub">3-Teacher LLM consensus (<code>Qwen3-30B-A3B</code> + <code>Mistral-Small-24B</code> + <code>Qwen2.5-72B-AWQ</code>, pairwise κ = 0.736–0.750, 100% valid JSON) distilled into fast student models.</div>
@@ -308,6 +309,7 @@
               </tbody>
             </table>
           </div>
+          <p class="table-footnote"><em>* <code>—</code> indicates metrics not logged in the T4 RAG grid-search CSVs (<code>results/rag_evaluation/final_test_results.csv</code> recorded Recall@k, Fractional Recall, and held-out Q-29..31 abstention without per-query retrieval latency or all-6 abstention on baseline rows).</em></p>
 
           <h2>5. Cross-Lingual 60-Query Benchmark (All Evaluated Models)</h2>
           <div class="site-sub">25 direct note queries + 25 nuanced poetic Chinese queries + 10 unanswerable abstention traps over 1,496 English perfumes.</div>
@@ -339,6 +341,7 @@
               </tbody>
             </table>
           </div>
+          <p class="table-footnote"><em>* <code>—</code> indicates granular sub-metrics (Direct vs. Nuanced R@5, MRR@5, and per-arm latency) added in the A100 Exp 2 benchmark (<code>scripts/07</code>) that were not logged in the earlier T4 translation ablation (<code>scripts/04</code>).</em></p>
 
           <h2>6. Full-Corpus Brand &amp; Aspect Leaderboard (9,897 Reviews · 2,635 Mentions)</h2>
           <div class="table-wrap">
