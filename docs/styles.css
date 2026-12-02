@@ -662,6 +662,72 @@ input:focus {
   color: var(--ink-muted);
 }
 
+/* Queue / Interrupt prompt bar */
+.queue-prompt {
+  margin-top: 12px;
+  background: rgba(92, 131, 105, 0.14);
+  border: 1px solid rgba(122, 166, 137, 0.45);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--ink-primary);
+}
+.queue-prompt-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Catalog Pagination */
+.catalog-pagination {
+  margin-top: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.page-btn {
+  background: var(--bg-elevated);
+  color: var(--ink-secondary);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 5px 11px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.page-btn:hover:not(:disabled) {
+  background: var(--sage-tint);
+  border-color: var(--sage-bright);
+  color: var(--ink-primary);
+}
+.page-btn.active {
+  background: var(--sage);
+  border-color: var(--sage-bright);
+  color: #f8f4ee;
+  font-weight: 600;
+}
+.page-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.page-ellipsis {
+  color: var(--ink-muted);
+  padding: 0 4px;
+}
+
+.catalog-controls select {
+  min-width: 190px;
+  max-width: 240px;
+}
+
 .wiki-footer {
   margin-top: 20px;
   font-size: 12px;

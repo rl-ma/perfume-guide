@@ -117,6 +117,19 @@ SIMILARITY_RE = re.compile(
     re.IGNORECASE,
 )
 
+POLICY_OR_OOS_RE = re.compile(
+    r"\b(refund|return|returns|shipping|delivery|next-day|warranty|allergy|allergic|hypoallergenic|rash|medical|stock market|gaming laptop|snowboard|bitcoin|weather forecast)\b",
+    re.IGNORECASE,
+)
+
+SEASON_EXPANSIONS = {
+    "winter": "warm cozy amber vanilla spice oud tobacco tonka woody cold weather winter fragrance",
+    "summer": "fresh crisp citrus bergamot aquatic green tea vetiver light hot weather summer fragrance",
+    "spring": "fresh floral green neroli rose jasmine light airy spring daytime fragrance",
+    "fall": "warm spicy woody amber cinnamon sandalwood cardamom autumn fall fragrance",
+    "autumn": "warm spicy woody amber cinnamon sandalwood cardamom autumn fall fragrance",
+}
+
 
 def _norm_name(s: str) -> str:
     s = re.sub(r"\b(replica|eau de parfum|eau de toilette|parfum|extrait|edp|edt|intense|elixir)\b", "", str(s or "").lower())
@@ -148,6 +161,9 @@ def _is_same_perfume(doc: dict[str, Any], seed_norm: str) -> bool:
 
 
 def retrieve_and_rerank(query: str, top_k: int = 4, cand_k: int = 24) -> tuple[list[dict[str, Any]], float, bool]:
+    if POLICY_OR_OOS_RE.search(query):
+        return [], 0.0, True
+
     is_sim_query = bool(SIMILARITY_RE.search(query))
     seed = _find_seed_perfume(query) if is_sim_query else None
     seed_norm = _norm_name(seed.get("name", "")) if seed else ""
@@ -162,8 +178,10 @@ def retrieve_and_rerank(query: str, top_k: int = 4, cand_k: int = 24) -> tuple[l
         )
         rerank_query = f"Perfume sharing notes of {seed_notes} ({seed_accords}, {seed.get('family', '')})"
     else:
-        search_text = query
-        rerank_query = query
+        q_low = query.lower()
+        season_boost = next((exp for s, exp in SEASON_EXPANSIONS.items() if re.search(rf"\b{s}\b", q_low)), "")
+        search_text = f"{query} {season_boost}".strip() if season_boost else query
+        rerank_query = search_text
 
     q_vec = embedder.encode([search_text], convert_to_numpy=True, normalize_embeddings=True).astype("float32")
     _, idxs = index.search(q_vec, cand_k)
@@ -181,7 +199,9 @@ def retrieve_and_rerank(query: str, top_k: int = 4, cand_k: int = 24) -> tuple[l
 
     ranked = sorted(zip(cand_indices, scores), key=lambda x: x[1], reverse=True)
     top_score = ranked[0][1] if ranked else 0.0
-    if top_score < RERANK_THRESHOLD:
+    # Lower threshold for broad conversational fragrance queries; policy/OOS already gated above
+    effective_threshold = min(RERANK_THRESHOLD, 0.004)
+    if top_score < effective_threshold:
         return [], top_score, True
 
     out = []

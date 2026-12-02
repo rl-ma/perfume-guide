@@ -20,9 +20,23 @@
   const btnClearChat = document.getElementById("btn-clear-chat");
   const resultsSection = document.getElementById("results-section");
   const resultsList = document.getElementById("results-list");
+  const catalogBrandFilter = document.getElementById("catalog-brand-filter");
   const catalogFilter = document.getElementById("catalog-filter");
   const catalogCount = document.getElementById("catalog-count");
   const catalogTbody = document.getElementById("catalog-tbody");
+  const catalogPagination = document.getElementById("catalog-pagination");
+  const queuePrompt = document.getElementById("queue-prompt");
+  const queuePromptText = document.getElementById("queue-prompt-text");
+  const btnQueueMsg = document.getElementById("btn-queue-msg");
+  const btnAbortNow = document.getElementById("btn-abort-now");
+  const btnCancelPending = document.getElementById("btn-cancel-pending");
+
+  let IS_GENERATING = false;
+  let ACTIVE_ABORT_CONTROLLER = null;
+  let MESSAGE_QUEUE = [];
+  let PENDING_QUERY = "";
+  let CATALOG_PAGE = 1;
+  const CATALOG_PAGE_SIZE = 50;
 
   function activateTab(tabName) {
     document.querySelectorAll("[data-nav]").forEach((link) => {
@@ -43,8 +57,7 @@
   document.querySelectorAll(".chip").forEach((chip) => {
     chip.addEventListener("click", (e) => {
       e.preventDefault();
-      queryInput.value = chip.dataset.q;
-      sendChatMessage(chip.dataset.q);
+      handleUserSubmit(chip.dataset.q);
     });
   });
 
@@ -224,21 +237,81 @@
     LAST_TURN = null;
   }
 
+  function showQueuePrompt(query) {
+    PENDING_QUERY = query;
+    const preview = query.length > 65 ? query.slice(0, 65) + "…" : query;
+    const qNote = MESSAGE_QUEUE.length ? ` (${MESSAGE_QUEUE.length} already queued)` : "";
+    queuePromptText.textContent = `Still answering your previous question${qNote}. What would you like to do with "${preview}"?`;
+    queuePrompt.classList.remove("hidden");
+  }
+
+  function hideQueuePrompt() {
+    PENDING_QUERY = "";
+    queuePrompt.classList.add("hidden");
+  }
+
+  function handleUserSubmit(rawQuery) {
+    const clean = String(rawQuery || "").trim();
+    if (!clean) return;
+    queryInput.value = "";
+    if (IS_GENERATING) {
+      showQueuePrompt(clean);
+      return;
+    }
+    sendChatMessage(clean);
+  }
+
+  btnQueueMsg.addEventListener("click", () => {
+    if (!PENDING_QUERY) return;
+    MESSAGE_QUEUE.push(PENDING_QUERY);
+    hideQueuePrompt();
+    showTelemetry(`<span class="tele-pill">Queued (${MESSAGE_QUEUE.length}) · will answer next</span>`);
+  });
+
+  btnAbortNow.addEventListener("click", () => {
+    const nextQ = PENDING_QUERY;
+    hideQueuePrompt();
+    if (!nextQ) return;
+    if (ACTIVE_ABORT_CONTROLLER) {
+      ACTIVE_ABORT_CONTROLLER.abort();
+      ACTIVE_ABORT_CONTROLLER = null;
+    }
+    IS_GENERATING = false;
+    sendChatMessage(nextQ);
+  });
+
+  btnCancelPending.addEventListener("click", () => {
+    if (PENDING_QUERY && !queryInput.value) queryInput.value = PENDING_QUERY;
+    hideQueuePrompt();
+  });
+
   async function sendChatMessage(query) {
     const clean = query.trim();
     if (!clean) return;
-    queryInput.value = "";
+    IS_GENERATING = true;
     archivePreviousTurn();
     CHAT_HISTORY.push({ role: "user", content: clean });
 
+    const finishAndDrainQueue = () => {
+      IS_GENERATING = false;
+      ACTIVE_ABORT_CONTROLLER = null;
+      if (MESSAGE_QUEUE.length > 0) {
+        const nextQueued = MESSAGE_QUEUE.shift();
+        sendChatMessage(nextQueued);
+      }
+    };
+
     if (LLM_BASE_URL) {
       replyBoxContent.innerHTML = `<span class="muted">Running Encoder → Cross-Encoder → Qwen3-4B…</span>`;
-      showTelemetry("");
+      showTelemetry(MESSAGE_QUEUE.length ? `<span class="tele-pill">Queued: ${MESSAGE_QUEUE.length}</span>` : "");
+      const controller = new AbortController();
+      ACTIVE_ABORT_CONTROLLER = controller;
       try {
         const resp = await fetch(`${LLM_BASE_URL}/api/recommend`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ query: clean, top_k: 4, history: CHAT_HISTORY.slice(-6) }),
+          signal: controller.signal,
         });
         if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
         const data = await resp.json();
@@ -264,8 +337,12 @@
           resultsSection.classList.add("hidden");
           resultsList.innerHTML = "";
         }
+        finishAndDrainQueue();
         return;
-      } catch (_err) {
+      } catch (err) {
+        if (err && err.name === "AbortError") {
+          return;
+        }
         showTelemetry(`<span class="tele-pill tele-abstain">Live LLM unreachable — using static fallback</span>`);
       }
     }
@@ -281,6 +358,7 @@
       showTelemetry(`<span class="tele-pill tele-abstain">Abstained (Static Mode)</span>`);
       resultsSection.classList.add("hidden");
       resultsList.innerHTML = "";
+      finishAndDrainQueue();
       return;
     }
 
@@ -299,9 +377,50 @@
     showTelemetry(`<span class="tele-pill">Static Catalog Match</span>`);
     resultsSection.classList.remove("hidden");
     resultsList.innerHTML = hits.map((h) => renderEntry(h.doc, `${Math.round(h.score * 100)}% match`)).join("");
+    finishAndDrainQueue();
+  }
+
+  function populateBrandFilter() {
+    if (!catalogBrandFilter) return;
+    const brands = Array.from(new Set(CORPUS.map((d) => String(d.brand || "").trim()).filter(Boolean)))
+      .sort((a, b) => a.localeCompare(b, undefined, { sensitivity: "base" }));
+    catalogBrandFilter.innerHTML =
+      `<option value="">All Brands (${brands.length})</option>` +
+      brands.map((b) => `<option value="${esc(b)}">${esc(b)}</option>`).join("");
+  }
+
+  function renderPagination(totalPages) {
+    if (!catalogPagination) return;
+    if (totalPages <= 1) {
+      catalogPagination.innerHTML = "";
+      return;
+    }
+    const pages = new Set([1, totalPages, CATALOG_PAGE - 1, CATALOG_PAGE, CATALOG_PAGE + 1]);
+    const sorted = Array.from(pages).filter((p) => p >= 1 && p <= totalPages).sort((a, b) => a - b);
+
+    let html = `<button type="button" class="page-btn" data-page="${CATALOG_PAGE - 1}" ${CATALOG_PAGE <= 1 ? "disabled" : ""}>← Prev</button>`;
+    let prev = 0;
+    for (const p of sorted) {
+      if (prev && p - prev > 1) html += `<span class="page-ellipsis">…</span>`;
+      html += `<button type="button" class="page-btn ${p === CATALOG_PAGE ? "active" : ""}" data-page="${p}">${p}</button>`;
+      prev = p;
+    }
+    html += `<button type="button" class="page-btn" data-page="${CATALOG_PAGE + 1}" ${CATALOG_PAGE >= totalPages ? "disabled" : ""}>Next →</button>`;
+    catalogPagination.innerHTML = html;
+
+    catalogPagination.querySelectorAll(".page-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = Number(btn.dataset.page);
+        if (target >= 1 && target <= totalPages && target !== CATALOG_PAGE) {
+          CATALOG_PAGE = target;
+          renderCatalog();
+        }
+      });
+    });
   }
 
   function renderCatalog() {
+    const selectedBrand = catalogBrandFilter ? catalogBrandFilter.value : "";
     const terms = catalogFilter.value
       .trim()
       .toLowerCase()
@@ -309,6 +428,7 @@
       .filter(Boolean);
 
     const filtered = CORPUS.filter((d) => {
+      if (selectedBrand && String(d.brand || "").trim() !== selectedBrand) return false;
       if (!terms.length) return true;
       const hay = [
         d.brand, d.name, d.family, formatFamily(d.family),
@@ -325,8 +445,16 @@
       return String(a.name || "").localeCompare(String(b.name || ""), undefined, { sensitivity: "base" });
     });
 
-    catalogCount.textContent = `Showing ${Math.min(filtered.length, 100)} of ${filtered.length} entries`;
-    catalogTbody.innerHTML = filtered.slice(0, 100).map((d) => {
+    const totalPages = Math.max(1, Math.ceil(filtered.length / CATALOG_PAGE_SIZE));
+    if (CATALOG_PAGE > totalPages) CATALOG_PAGE = totalPages;
+    const startIdx = (CATALOG_PAGE - 1) * CATALOG_PAGE_SIZE;
+    const pageItems = filtered.slice(startIdx, startIdx + CATALOG_PAGE_SIZE);
+
+    catalogCount.textContent = filtered.length
+      ? `Showing ${startIdx + 1}–${startIdx + pageItems.length} of ${filtered.length} entries (Page ${CATALOG_PAGE}/${totalPages})`
+      : "0 matching entries";
+
+    catalogTbody.innerHTML = pageItems.map((d) => {
       const notes = [...(d.top_notes || []), ...(d.middle_notes || []), ...(d.base_notes || [])].slice(0, 8).join(", ");
       return `
         <tr>
@@ -337,19 +465,28 @@
         </tr>
       `;
     }).join("");
+
+    renderPagination(totalPages);
   }
 
   document.getElementById("chat-form").addEventListener("submit", (e) => {
     e.preventDefault();
-    sendChatMessage(queryInput.value);
+    handleUserSubmit(queryInput.value);
   });
   queryInput.addEventListener("keydown", (e) => {
     if ((e.key === "Enter" || e.keyCode === 13) && !e.shiftKey && !e.isComposing) {
       e.preventDefault();
-      sendChatMessage(queryInput.value);
+      handleUserSubmit(queryInput.value);
     }
   });
   btnClearChat.addEventListener("click", () => {
+    if (ACTIVE_ABORT_CONTROLLER) {
+      ACTIVE_ABORT_CONTROLLER.abort();
+      ACTIVE_ABORT_CONTROLLER = null;
+    }
+    IS_GENERATING = false;
+    MESSAGE_QUEUE = [];
+    hideQueuePrompt();
     CHAT_HISTORY = [];
     LAST_TURN = null;
     chatLog.innerHTML = "";
@@ -360,7 +497,16 @@
     resultsList.innerHTML = "";
   });
 
-  catalogFilter.addEventListener("input", renderCatalog);
+  catalogFilter.addEventListener("input", () => {
+    CATALOG_PAGE = 1;
+    renderCatalog();
+  });
+  if (catalogBrandFilter) {
+    catalogBrandFilter.addEventListener("change", () => {
+      CATALOG_PAGE = 1;
+      renderCatalog();
+    });
+  }
 
   fetch("perfumes_corpus.json")
     .then((r) => r.json())
@@ -369,6 +515,7 @@
       if (!LLM_BASE_URL) {
         updateConnectionUI(false, null);
       }
+      populateBrandFilter();
       renderCatalog();
     })
     .catch(() => {
