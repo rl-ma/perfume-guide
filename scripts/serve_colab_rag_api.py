@@ -119,9 +119,31 @@ SIMILARITY_RE = re.compile(
 )
 
 POLICY_OR_OOS_RE = re.compile(
-    r"\b(refund|return|returns|shipping|delivery|next-day|warranty|allergy|allergic|hypoallergenic|rash|medical|stock market|gaming laptop|snowboard|bitcoin|weather forecast)\b",
+    r"\b(refund|return|returns|shipping|delivery|next-day|warranty|allergy|allergic|hypoallergenic|rash|medical|stock market|gaming laptop|snowboard|bitcoin|weather forecast)\b|退货|退款|包邮|快递|过敏|医疗|股票|电脑|滑雪板",
     re.IGNORECASE,
 )
+
+CJK_RE = re.compile(r"[\u4e00-\u9fff]")
+
+ZH_HINTS = {
+    "清冷": "cool airy crisp",
+    "木质": "woody cedarwood sandalwood",
+    "茶香": "tea green tea oolong white tea",
+    "茶": "tea",
+    "夏天": "summer fresh light",
+    "冬天": "winter warm amber vanilla",
+    "办公室": "office clean subtle",
+    "不要太甜": "dry fresh not sweet",
+    "不甜": "dry not sweet",
+    "玫瑰": "rose floral",
+    "檀香": "sandalwood woody",
+    "柑橘": "citrus bergamot",
+    "香草": "vanilla",
+    "乌木": "oud",
+    "沉香": "oud",
+    "皮革": "leather",
+    "无花果": "fig",
+}
 
 SEASON_EXPANSIONS = {
     "winter": "warm cozy amber vanilla spice oud tobacco tonka woody cold weather winter fragrance",
@@ -181,7 +203,9 @@ def retrieve_and_rerank(query: str, top_k: int = 4, cand_k: int = 24) -> tuple[l
     else:
         q_low = query.lower()
         season_boost = next((exp for s, exp in SEASON_EXPANSIONS.items() if re.search(rf"\b{s}\b", q_low)), "")
-        search_text = f"{query} {season_boost}".strip() if season_boost else query
+        zh_terms = [en for zh, en in ZH_HINTS.items() if zh in query]
+        zh_boost = " ".join(zh_terms)
+        search_text = " ".join(p for p in [query, season_boost, zh_boost] if p).strip()
         rerank_query = search_text
 
     q_vec = embedder.encode([search_text], convert_to_numpy=True, normalize_embeddings=True).astype("float32")
@@ -200,8 +224,8 @@ def retrieve_and_rerank(query: str, top_k: int = 4, cand_k: int = 24) -> tuple[l
 
     ranked = sorted(zip(cand_indices, scores), key=lambda x: x[1], reverse=True)
     top_score = ranked[0][1] if ranked else 0.0
-    # Lower threshold for broad conversational fragrance queries; policy/OOS already gated above
-    effective_threshold = min(RERANK_THRESHOLD, 0.004)
+    # Lower floor for broad EN / cross-lingual CJK queries; policy & OOS already gated above
+    effective_threshold = 0.001 if CJK_RE.search(query) else min(RERANK_THRESHOLD, 0.004)
     if top_score < effective_threshold:
         return [], top_score, True
 
