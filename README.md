@@ -1,4 +1,4 @@
-# Perfume Guide — Find Me a Perfume
+# PerfumePedia
 
 A **Social Media Text Analytics & Grounded RAG** fragrance recommendation project built for **McGill MMA — INSY 669 / 670** (*Group Project: Social Media Management for Retail*).
 

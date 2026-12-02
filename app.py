@@ -1,5 +1,5 @@
 """
-app.py — Flask Web Application for Perfume Guide RAG Studio
+app.py — Flask Web Application for PerfumePedia RAG Studio
 McGill MMA · INSY 669 / 670 Text Analytics & Deployment
 
 Course References:
@@ -38,7 +38,7 @@ app = Flask(
 _start_bg_llm = os.environ.get("PERFUME_SKIP_BG_LLM", "0") != "1"
 engine = get_engine(start_llm_in_background=_start_bg_llm)
 print(
-    f"[Perfume Guide] Indexed {len(DOCS)} fragrance documents "
+    f"[PerfumePedia] Indexed {len(DOCS)} fragrance documents "
     f"(mock_fallback={engine.using_mock_corpus}, cache_hit={engine.embedding_cache_hit})."
 )
 
@@ -66,8 +66,8 @@ def home() -> Any:
     snap = engine.health_snapshot()
     return (
         "<!doctype html><html><head><meta charset='utf-8'>"
-        "<title>Perfume Guide RAG API</title></head><body>"
-        "<h1>Find Me a Perfume — INSY 669/670 RAG Backend</h1>"
+        "<title>PerfumePedia RAG API</title></head><body>"
+        "<h1>PerfumePedia — INSY 669/670 RAG Backend</h1>"
         f"<p>Indexed corpus size: <strong>{snap['corpus_size']}</strong> fragrances | "
         f"Pod: <code>{socket.gethostname()}</code> | "
         f"LLM status: <code>{snap['models']['llm_status']}</code></p>"

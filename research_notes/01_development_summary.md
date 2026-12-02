@@ -1,4 +1,4 @@
-# Perfume Guide — Development & Experimentation Summary
+# PerfumePedia — Development & Experimentation Summary
 
 **Course:** McGill MMA · INSY 669 / 670 (*Group Project: Social Media Management for Retail*)  
 **Date:** 30 Nov 2026  

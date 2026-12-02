@@ -1,6 +1,6 @@
 # Phase 2 Roadmap — Standalone Project Upgrade Plan
 
-*Captured from Phase 1 (McGill MMA INSY 669/670) diagnostics for turning **Find Me a Perfume** into a standalone production/portfolio project.*
+*Captured from Phase 1 (McGill MMA INSY 669/670) diagnostics for turning **PerfumePedia** into a standalone production/portfolio project.*
 
 ---
 
