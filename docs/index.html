@@ -29,7 +29,7 @@
       <div class="sidebar-box">
         <div class="sidebar-title">Navigation</div>
         <ul class="sidebar-links">
-          <li><a href="#advisor" data-nav="advisor">Fragrance Advisor</a></li>
+          <li><a href="#advisor" data-nav="advisor" class="active">Fragrance Advisor</a></li>
           <li><a href="#catalog" data-nav="catalog">Catalog Explorer</a></li>
           <li><a href="#analytics" data-nav="analytics">Analytics &amp; Benchmarks</a></li>
           <li><a href="#presentation" data-nav="presentation">Presentation</a></li>
@@ -53,16 +53,8 @@
       </div>
     </aside>
 
-    <!-- Main Wiki Article Container -->
+    <!-- Main Container -->
     <div class="wiki-main">
-      <!-- 3 Classic Wiki Tabs (Banners Preserved) -->
-      <nav class="wiki-tabs" role="tablist">
-        <button class="wiki-tab active" data-tab="advisor">Fragrance Advisor</button>
-        <button class="wiki-tab" data-tab="catalog">Catalog Explorer (1,496)</button>
-        <button class="wiki-tab" data-tab="analytics">Analytics &amp; Benchmarks</button>
-        <button class="wiki-tab" data-tab="presentation">Presentation</button>
-      </nav>
-
       <article class="wiki-article">
         <!-- TAB 1: FRAGRANCE ADVISOR -->
         <section id="tab-advisor" class="panel active">
@@ -124,7 +116,7 @@
           <div class="site-sub">Verified perfume records from Scento (1,479) and Khuloud Perfumes (17)</div>
 
           <div class="wiki-search-box catalog-controls">
-            <input id="catalog-filter" type="text" placeholder="Filter by fragrance name, brand, family, or note…" />
+            <input id="catalog-filter" type="text" placeholder="Filter by any combination of brand, fragrance, family, or note (e.g. 'dior sauvage' or 'sauvage dior')…" />
             <span id="catalog-count" class="muted"></span>
           </div>
 
@@ -132,8 +124,8 @@
             <table class="wikitable" id="catalog-table">
               <thead>
                 <tr>
-                  <th>Fragrance</th>
                   <th>Brand</th>
+                  <th>Fragrance</th>
                   <th>Family</th>
                   <th>Notes</th>
                 </tr>

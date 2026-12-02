@@ -25,17 +25,14 @@
   const catalogTbody = document.getElementById("catalog-tbody");
 
   function activateTab(tabName) {
-    document.querySelectorAll(".wiki-tab").forEach((b) => {
-      b.classList.toggle("active", b.dataset.tab === tabName);
+    document.querySelectorAll("[data-nav]").forEach((link) => {
+      link.classList.toggle("active", link.dataset.nav === tabName);
     });
     document.querySelectorAll(".panel").forEach((p) => {
       p.classList.toggle("active", p.id === "tab-" + tabName);
     });
   }
 
-  document.querySelectorAll(".wiki-tab").forEach((btn) => {
-    btn.addEventListener("click", () => activateTab(btn.dataset.tab));
-  });
   document.querySelectorAll("[data-nav]").forEach((link) => {
     link.addEventListener("click", (e) => {
       e.preventDefault();
@@ -296,19 +293,36 @@
   }
 
   function renderCatalog() {
-    const q = catalogFilter.value.trim().toLowerCase();
+    const terms = catalogFilter.value
+      .trim()
+      .toLowerCase()
+      .split(/\s+/)
+      .filter(Boolean);
+
     const filtered = CORPUS.filter((d) => {
-      if (!q) return true;
-      const hay = `${d.name} ${d.brand} ${d.family} ${formatFamily(d.family)} ${(d.top_notes || []).join(" ")} ${(d.middle_notes || []).join(" ")} ${(d.base_notes || []).join(" ")}`.toLowerCase();
-      return hay.includes(q);
+      if (!terms.length) return true;
+      const hay = [
+        d.brand, d.name, d.family, formatFamily(d.family),
+        ...(d.accords || []), ...(d.top_notes || []),
+        ...(d.middle_notes || []), ...(d.base_notes || []),
+        ...(d.seasons || []),
+      ].join(" ").toLowerCase();
+      return terms.every((t) => hay.includes(t));
     });
-    catalogCount.textContent = `Showing ${Math.min(filtered.length, 60)} of ${filtered.length} entries`;
-    catalogTbody.innerHTML = filtered.slice(0, 60).map((d) => {
+
+    filtered.sort((a, b) => {
+      const brandCmp = String(a.brand || "").localeCompare(String(b.brand || ""), undefined, { sensitivity: "base" });
+      if (brandCmp !== 0) return brandCmp;
+      return String(a.name || "").localeCompare(String(b.name || ""), undefined, { sensitivity: "base" });
+    });
+
+    catalogCount.textContent = `Showing ${Math.min(filtered.length, 100)} of ${filtered.length} entries`;
+    catalogTbody.innerHTML = filtered.slice(0, 100).map((d) => {
       const notes = [...(d.top_notes || []), ...(d.middle_notes || []), ...(d.base_notes || [])].slice(0, 8).join(", ");
       return `
         <tr>
-          <td><strong>${esc(d.name)}</strong></td>
-          <td>${esc(d.brand)}</td>
+          <td><strong>${esc(d.brand)}</strong></td>
+          <td>${esc(d.name)}</td>
           <td>${esc(formatFamily(d.family))}</td>
           <td>${esc(notes || "—")}</td>
         </tr>

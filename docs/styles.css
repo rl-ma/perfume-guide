@@ -242,13 +242,23 @@ code {
 .sidebar-links li { margin: 7px 0; }
 .sidebar-links a {
   color: var(--ink-secondary);
-  display: inline-block;
-  transition: color 0.16s ease, transform 0.16s ease;
+  display: block;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  border-left: 2px solid transparent;
+  transition: color 0.16s ease, background 0.16s ease, transform 0.16s ease;
 }
 .sidebar-links a:hover {
   color: var(--sage-bright);
+  background: rgba(241, 229, 216, 0.05);
   text-decoration: none;
   transform: translateX(2px);
+}
+.sidebar-links a.active {
+  color: var(--ink-primary);
+  font-weight: 600;
+  background: var(--sage-tint);
+  border-left-color: var(--sage-bright);
 }
 .sidebar-stats {
   margin: 0;
