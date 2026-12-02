@@ -19,6 +19,7 @@
   const chatLog = document.getElementById("chat-log");
   const btnClearChat = document.getElementById("btn-clear-chat");
   const resultsSection = document.getElementById("results-section");
+  const resultsSourceBadge = document.getElementById("results-source-badge");
   const resultsList = document.getElementById("results-list");
   const catalogBrandFilter = document.getElementById("catalog-brand-filter");
   const catalogFilter = document.getElementById("catalog-filter");
@@ -146,11 +147,40 @@
     }
   }
 
-  function appendChat(role, htmlBody) {
+  function showMatchedEntries(entriesHtml, isPrevious) {
+    if (!entriesHtml) {
+      resultsSection.classList.add("hidden");
+      resultsList.innerHTML = "";
+      if (resultsSourceBadge) resultsSourceBadge.classList.add("hidden");
+      return;
+    }
+    resultsSection.classList.remove("hidden");
+    resultsList.innerHTML = entriesHtml;
+    if (resultsSourceBadge) {
+      resultsSourceBadge.classList.toggle("hidden", !isPrevious);
+    }
+  }
+
+  function appendChat(role, htmlBody, entriesHtml) {
     chatLog.classList.remove("hidden");
     const div = document.createElement("div");
     div.className = "chat-msg " + role;
-    div.innerHTML = `<div class="chat-role">${role === "user" ? "You" : "Fragrance Advisor"}</div><div class="chat-body">${htmlBody}</div>`;
+    const roleLabel = role === "user" ? "You" : "Fragrance Advisor";
+    const viewBtn = (role === "assistant" && entriesHtml)
+      ? `<button type="button" class="wiki-btn-secondary history-view-btn">View Matches</button>`
+      : "";
+    div.innerHTML =
+      `<div class="chat-msg-head"><div class="chat-role">${roleLabel}</div>${viewBtn}</div>` +
+      `<div class="chat-body">${htmlBody}</div>`;
+    if (role === "assistant" && entriesHtml) {
+      const btn = div.querySelector(".history-view-btn");
+      if (btn) {
+        btn.addEventListener("click", () => {
+          showMatchedEntries(entriesHtml, true);
+          resultsSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+      }
+    }
     chatLog.appendChild(div);
     chatLog.scrollTop = chatLog.scrollHeight;
   }
@@ -230,10 +260,9 @@
 
   let LAST_TURN = null;
 
-  function archivePreviousTurn() {
+  function archivePreviousAnswer() {
     if (!LAST_TURN) return;
-    appendChat("user", esc(LAST_TURN.q));
-    appendChat("assistant", LAST_TURN.aHtml);
+    appendChat("assistant", LAST_TURN.aHtml, LAST_TURN.entriesHtml);
     LAST_TURN = null;
   }
 
@@ -289,7 +318,9 @@
     const clean = query.trim();
     if (!clean) return;
     IS_GENERATING = true;
-    archivePreviousTurn();
+    archivePreviousAnswer();
+    // Show user's question in history immediately on Send
+    appendChat("user", esc(clean), "");
     CHAT_HISTORY.push({ role: "user", content: clean });
 
     const finishAndDrainQueue = () => {
@@ -317,7 +348,6 @@
         const data = await resp.json();
         const safeHtml = formatCitations(data.answer || "");
         replyBoxContent.innerHTML = safeHtml;
-        LAST_TURN = { q: clean, aHtml: safeHtml };
         CHAT_HISTORY.push({ role: "assistant", content: data.answer || "" });
 
         const decName = String(data.pipeline?.decoder || "Qwen3-4B").split("/").pop();
@@ -330,13 +360,11 @@
         );
 
         const recs = data.retrieved || [];
-        if (recs.length) {
-          resultsSection.classList.remove("hidden");
-          resultsList.innerHTML = recs.map((d) => renderEntry(d, `rerank ${Number(d.score).toFixed(3)}`)).join("");
-        } else {
-          resultsSection.classList.add("hidden");
-          resultsList.innerHTML = "";
-        }
+        const entriesHtml = recs.length
+          ? recs.map((d) => renderEntry(d, `rerank ${Number(d.score).toFixed(3)}`)).join("")
+          : "";
+        LAST_TURN = { q: clean, aHtml: safeHtml, entriesHtml };
+        showMatchedEntries(entriesHtml, false);
         finishAndDrainQueue();
         return;
       } catch (err) {
@@ -353,11 +381,10 @@
         ? `I cannot confirm store return policies, shipping guarantees, or medical/allergy guarantees from PerfumePedia's verified 1,496-perfume catalog. Try describing the scent notes, season, or occasion you are looking for.`
         : `I could not confirm a matching fragrance in our verified catalog for "${clean}". Try describing specific notes, seasons, or accords.`;
       replyBoxContent.innerHTML = esc(msg);
-      LAST_TURN = { q: clean, aHtml: esc(msg) };
+      LAST_TURN = { q: clean, aHtml: esc(msg), entriesHtml: "" };
       CHAT_HISTORY.push({ role: "assistant", content: msg });
       showTelemetry(`<span class="tele-pill tele-abstain">Abstained (Static Mode)</span>`);
-      resultsSection.classList.add("hidden");
-      resultsList.innerHTML = "";
+      showMatchedEntries("", false);
       finishAndDrainQueue();
       return;
     }
@@ -371,12 +398,12 @@
       (topNotes ? ` featuring notes of <em>${esc(topNotes)}</em>` : "") + "." +
       (alts ? ` Other strong matches include ${alts}.` : "");
 
+    const entriesHtml = hits.map((h) => renderEntry(h.doc, `${Math.round(h.score * 100)}% match`)).join("");
     replyBoxContent.innerHTML = replyHtml;
-    LAST_TURN = { q: clean, aHtml: replyHtml };
+    LAST_TURN = { q: clean, aHtml: replyHtml, entriesHtml };
     CHAT_HISTORY.push({ role: "assistant", content: `${top.name} by ${top.brand}` });
     showTelemetry(`<span class="tele-pill">Static Catalog Match</span>`);
-    resultsSection.classList.remove("hidden");
-    resultsList.innerHTML = hits.map((h) => renderEntry(h.doc, `${Math.round(h.score * 100)}% match`)).join("");
+    showMatchedEntries(entriesHtml, false);
     finishAndDrainQueue();
   }
 
