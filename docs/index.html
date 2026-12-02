@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261202d" />
+  <link rel="stylesheet" href="styles.css?v=20261202e" />
 </head>
 <body>
   <div class="wiki-topbar">
@@ -65,18 +65,20 @@
               <div class="pipe-item"><span class="pipe-label">Decoder</span><code id="pipe-decoder">Qwen/Qwen3-4B</code></div>
             </div>
 
-            <!-- Input Text Box (Top) -->
+            <!-- Example Prompts (Between Pipeline Strip & Input Box) -->
+            <div class="example-links">
+              <span class="muted">Try asking:</span>
+              <a href="#" class="chip" data-q="fresh citrus bergamot vetiver for summer office">Fresh summer office</a>
+              <a href="#" class="chip" data-q="warm vanilla tonka amber gourmand winter date night">Winter date night</a>
+              <a href="#" class="chip" data-q="smoky oud leather dark evening">Smoky oud &amp; leather</a>
+              <a href="#" class="chip" data-q="clean green tea fig calm everyday">Calm green tea &amp; fig</a>
+            </div>
+
+            <!-- Input Text Box with Embedded Send Button -->
             <form id="chat-form" class="chat-input-col">
-              <textarea id="query-input" rows="3" placeholder="Describe the fragrance you want (notes, season, mood, or exclusions)… Press Enter to send (Shift+Enter for new line)" required></textarea>
-              <div class="chat-actions-row">
-                <div class="example-links">
-                  <span class="muted">Try asking:</span>
-                  <a href="#" class="chip" data-q="fresh citrus bergamot vetiver for summer office">Fresh summer office</a>
-                  <a href="#" class="chip" data-q="warm vanilla tonka amber gourmand winter date night">Winter date night</a>
-                  <a href="#" class="chip" data-q="smoky oud leather dark evening">Smoky oud &amp; leather</a>
-                  <a href="#" class="chip" data-q="clean green tea fig calm everyday">Calm green tea &amp; fig</a>
-                </div>
-                <button type="submit" class="wiki-btn">Send</button>
+              <div class="input-box-wrap">
+                <textarea id="query-input" rows="3" placeholder="Describe the fragrance you want (notes, season, mood, or exclusions)… Press Enter to send (Shift+Enter for new line)" required></textarea>
+                <button type="submit" class="wiki-btn input-send-btn">Send</button>
               </div>
             </form>
 
@@ -236,6 +238,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=20261202d"></script>
+  <script src="app.js?v=20261202e"></script>
 </body>
 </html>
