@@ -130,27 +130,30 @@ code {
   color: #f8f4ee;
 }
 
-/* Live LLM connector bar & telemetry pills */
-.llm-connect-bar {
-  background: var(--bg-deep);
-  border: 1px solid var(--border-mid);
-  border-radius: var(--radius-sm);
-  padding: 12px 14px;
-  margin-bottom: 12px;
-}
-.llm-connect-row {
+/* 3-Stage Pipeline Strip (Encoder · Reranker · Decoder) */
+.pipeline-strip {
   display: flex;
-  gap: 8px;
-  align-items: center;
   flex-wrap: wrap;
+  gap: 10px 18px;
+  align-items: center;
+  background: var(--bg-deep);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 9px 14px;
+  margin-bottom: 14px;
 }
-.llm-connect-row input {
-  flex: 1 1 280px;
-}
-.llm-connect-status {
-  margin-top: 8px;
+.pipe-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
   font-size: 12px;
-  line-height: 1.45;
+}
+.pipe-label {
+  color: var(--ink-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 10.5px;
 }
 .reply-box-header {
   display: flex;
@@ -432,8 +435,8 @@ h2 {
   background: var(--bg-deep);
   border: 1px solid var(--border-soft);
   border-radius: var(--radius-sm);
-  padding: 12px;
-  max-height: 320px;
+  padding: 14px;
+  max-height: 460px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
@@ -467,7 +470,8 @@ h2 {
   border: 1px solid var(--border-mid);
   border-left: 4px solid var(--sage);
   border-radius: var(--radius-sm);
-  padding: 14px 16px;
+  padding: 20px 22px;
+  min-height: 210px;
   margin-bottom: 12px;
 }
 .reply-box-label {
@@ -479,8 +483,8 @@ h2 {
   margin-bottom: 5px;
 }
 .reply-box-content {
-  font-size: 14px;
-  line-height: 1.6;
+  font-size: 15.5px;
+  line-height: 1.72;
   color: var(--ink-primary);
 }
 .reply-box-content strong { color: var(--bg-sand); }

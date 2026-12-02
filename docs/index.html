@@ -66,55 +66,24 @@
       <article class="wiki-article">
         <!-- TAB 1: FRAGRANCE ADVISOR -->
         <section id="tab-advisor" class="panel active">
-          <div class="hero-header">
-            <div class="hero-copy">
-              <div class="hero-eyebrow">Verified Olfactory Catalog · 1,496 Fragrances</div>
-              <h1 class="first-heading">PerfumePedia <span class="heading-script">Scent Guide</span></h1>
-              <div class="site-sub">Natural-language fragrance discovery grounded in verified notes &amp; real buyer sentiment — free from rigid checkboxes and GEO hype.</div>
-            </div>
-          </div>
-
-          <!-- Right-hand Editorial Specs Card -->
-          <table class="infobox">
-            <caption>PerfumePedia System</caption>
-            <tbody>
-              <tr><th>Course</th><td>McGill MMA INSY 669/670</td></tr>
-              <tr><th>Catalog Size</th><td>1,496 perfumes (100% notes)</td></tr>
-              <tr><th>Sources</th><td>Scento, Khuloud (CC BY 4.0)</td></tr>
-              <tr><th>Social Corpus</th><td>10,802 YT + 738 Reddit</td></tr>
-            </tbody>
-          </table>
-
-          <p class="lead-copy">
-            <strong>PerfumePedia</strong> matches how buyers actually describe scents—moods, seasons, occasions, and negations such as
-            <em>"fresh citrus and vetiver for hot summer office, not too sweet"</em>—against verified catalog records rather than rigid store dropdowns.
-          </p>
-
-          <h2>Fragrance Advisor Chat</h2>
           <div class="chat-panel">
             <div class="chat-header">
-              <span><strong>Fragrance Advisor</strong> <span class="muted" id="advisor-mode-label">(static catalog mode · 1,496 perfumes)</span></span>
+              <span><strong>Fragrance Advisor</strong> <span class="muted" id="advisor-mode-label">(connecting to live RAG…)</span></span>
               <div class="chat-header-controls">
-                <button type="button" id="btn-toggle-llm" class="wiki-btn-secondary">Connect Live LLM</button>
                 <button type="button" id="btn-clear-chat" class="wiki-btn-secondary">Clear chat</button>
               </div>
             </div>
 
-            <!-- Collapsible Live Colab L4 LLM Connector -->
-            <div id="llm-connect-bar" class="llm-connect-bar hidden">
-              <div class="llm-connect-row">
-                <input id="llm-url-input" type="url" placeholder="Paste Colab L4 tunnel URL (e.g. https://xxxx.trycloudflare.com)" />
-                <button type="button" id="btn-connect-llm" class="wiki-btn">Connect</button>
-                <button type="button" id="btn-disconnect-llm" class="wiki-btn-secondary hidden">Disconnect</button>
-              </div>
-              <div id="llm-connect-status" class="llm-connect-status muted">
-                Run <code>python scripts/serve_colab_rag_api.py</code> on Colab L4/T4, then paste the <code>trycloudflare.com</code> URL above (or open <code>?api=&lt;url&gt;</code>).
-              </div>
+            <!-- 3-Stage Pipeline Strip (Encoder · Reranker · Decoder) -->
+            <div id="pipeline-strip" class="pipeline-strip">
+              <div class="pipe-item"><span class="pipe-label">Encoder</span><code id="pipe-encoder">BAAI/bge-m3</code></div>
+              <div class="pipe-item"><span class="pipe-label">Reranker</span><code id="pipe-reranker">BAAI/bge-reranker-v2-m3</code></div>
+              <div class="pipe-item"><span class="pipe-label">Decoder</span><code id="pipe-decoder">Qwen/Qwen3-4B</code></div>
             </div>
 
-            <!-- Longer Input Text Box (Top) -->
+            <!-- Input Text Box (Top) -->
             <form id="chat-form" class="chat-input-col">
-              <textarea id="query-input" rows="4" placeholder="Describe the fragrance you are looking for (notes, season, occasion, mood, or what you want to avoid)…" required></textarea>
+              <textarea id="query-input" rows="3" placeholder="Describe the fragrance you are looking for (notes, season, occasion, mood, or what you want to avoid)…" required></textarea>
               <div class="chat-actions-row">
                 <div class="example-links">
                   <span class="muted">Try asking:</span>
@@ -127,8 +96,8 @@
               </div>
             </form>
 
-            <!-- Dedicated Reply Box (Below Input) -->
-            <div class="reply-box" id="reply-box" style="margin-top: 12px; margin-bottom: 0;">
+            <!-- Expanded Dedicated Reply Box (Below Input) -->
+            <div class="reply-box" id="reply-box" style="margin-top: 16px; margin-bottom: 0;">
               <div class="reply-box-header">
                 <div class="reply-box-label">Advisor Reply</div>
                 <div id="reply-telemetry" class="reply-telemetry hidden"></div>
@@ -140,7 +109,7 @@
             </div>
 
             <!-- Conversation History -->
-            <div id="chat-log" class="chat-log hidden" style="margin-top: 10px; margin-bottom: 0;"></div>
+            <div id="chat-log" class="chat-log hidden" style="margin-top: 12px; margin-bottom: 0;"></div>
           </div>
 
           <div id="results-section" class="hidden">

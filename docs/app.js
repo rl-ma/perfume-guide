@@ -10,12 +10,9 @@
 
   const statusPill = document.getElementById("status-pill");
   const advisorModeLabel = document.getElementById("advisor-mode-label");
-  const btnToggleLlm = document.getElementById("btn-toggle-llm");
-  const llmConnectBar = document.getElementById("llm-connect-bar");
-  const llmUrlInput = document.getElementById("llm-url-input");
-  const btnConnectLlm = document.getElementById("btn-connect-llm");
-  const btnDisconnectLlm = document.getElementById("btn-disconnect-llm");
-  const llmConnectStatus = document.getElementById("llm-connect-status");
+  const pipeEncoder = document.getElementById("pipe-encoder");
+  const pipeReranker = document.getElementById("pipe-reranker");
+  const pipeDecoder = document.getElementById("pipe-decoder");
   const queryInput = document.getElementById("query-input");
   const replyBoxContent = document.getElementById("reply-box-content");
   const replyTelemetry = document.getElementById("reply-telemetry");
@@ -103,29 +100,22 @@
       const shortGpu = String(meta.device || "GPU").replace(/NVIDIA\s+/i, "");
       statusPill.textContent = `Live LLM · ${shortModel} (${shortGpu})`;
       statusPill.classList.add("is-live");
-      advisorModeLabel.textContent = `(Live 3-Stage RAG · ${shortModel} + bge-reranker-v2-m3)`;
-      btnToggleLlm.textContent = "Live LLM Connected";
-      btnDisconnectLlm.classList.remove("hidden");
-      llmConnectStatus.innerHTML =
-        `<span style="color:#7aa689;font-weight:600;">Connected</span> to <code>${esc(LLM_BASE_URL)}</code> · ` +
-        `Encoder: <code>${esc(meta.encoder)}</code> · Reranker: <code>${esc(meta.reranker)}</code> · Decoder: <code>${esc(meta.llm)}</code>`;
+      advisorModeLabel.textContent = `(Live 3-Stage RAG · ${CORPUS.length ? CORPUS.length.toLocaleString() : "1,496"} perfumes)`;
+      if (pipeEncoder && meta.encoder) pipeEncoder.textContent = meta.encoder;
+      if (pipeReranker && meta.reranker) pipeReranker.textContent = meta.reranker;
+      if (pipeDecoder && meta.llm) pipeDecoder.textContent = meta.llm;
     } else {
       statusPill.textContent = CORPUS.length
         ? `${CORPUS.length.toLocaleString()} perfumes indexed`
         : "Loading catalog…";
       statusPill.classList.remove("is-live");
       advisorModeLabel.textContent = `(static catalog mode · ${CORPUS.length ? CORPUS.length.toLocaleString() : "1,496"} perfumes)`;
-      btnToggleLlm.textContent = "Connect Live LLM";
-      btnDisconnectLlm.classList.add("hidden");
     }
   }
 
-  async function connectToLlm(rawUrl, silent) {
+  async function connectToLlm(rawUrl) {
     const base = normalizeBaseUrl(rawUrl);
     if (!base) return false;
-    if (!silent) {
-      llmConnectStatus.textContent = `Connecting to ${base}/health…`;
-    }
     try {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 8000);
@@ -135,43 +125,16 @@
       const meta = await resp.json();
       LLM_BASE_URL = base;
       LLM_META = meta;
-      llmUrlInput.value = base;
       try { localStorage.setItem(STORAGE_KEY, base); } catch (_e) {}
       updateConnectionUI(true, meta);
       return true;
-    } catch (err) {
+    } catch (_err) {
       LLM_BASE_URL = "";
       LLM_META = null;
       updateConnectionUI(false, null);
-      if (!silent) {
-        llmConnectStatus.innerHTML =
-          `<span style="color:#e58b7b;font-weight:600;">Could not reach ${esc(base)}/health.</span> ` +
-          `Make sure <code>scripts/serve_colab_rag_api.py</code> is running on Colab L4/T4.`;
-      }
       return false;
     }
   }
-
-  btnToggleLlm.addEventListener("click", () => {
-    llmConnectBar.classList.toggle("hidden");
-  });
-  btnConnectLlm.addEventListener("click", () => {
-    connectToLlm(llmUrlInput.value, false);
-  });
-  llmUrlInput.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") {
-      e.preventDefault();
-      connectToLlm(llmUrlInput.value, false);
-    }
-  });
-  btnDisconnectLlm.addEventListener("click", () => {
-    LLM_BASE_URL = "";
-    LLM_META = null;
-    llmUrlInput.value = "";
-    try { localStorage.removeItem(STORAGE_KEY); } catch (_e) {}
-    updateConnectionUI(false, null);
-    llmConnectStatus.textContent = "Disconnected. Running in static catalog fallback mode.";
-  });
 
   function appendChat(role, htmlBody) {
     chatLog.classList.remove("hidden");
@@ -394,21 +357,20 @@
   let savedApi = "";
   try { savedApi = localStorage.getItem(STORAGE_KEY) || ""; } catch (_e) {}
   if (paramApi) {
-    llmConnectBar.classList.remove("hidden");
-    connectToLlm(paramApi, false);
+    connectToLlm(paramApi);
   } else {
     fetch("live_endpoint.json?t=" + Date.now(), { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
       .then((cfg) => {
         const cfgApi = cfg && cfg.api ? String(cfg.api).trim() : "";
         if (cfgApi) {
-          connectToLlm(cfgApi, true);
+          connectToLlm(cfgApi);
         } else if (savedApi) {
-          connectToLlm(savedApi, true);
+          connectToLlm(savedApi);
         }
       })
       .catch(() => {
-        if (savedApi) connectToLlm(savedApi, true);
+        if (savedApi) connectToLlm(savedApi);
       });
   }
 })();
