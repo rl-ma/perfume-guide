@@ -124,6 +124,70 @@ code {
   border-radius: 999px;
   letter-spacing: 0.02em;
 }
+.wiki-status.is-live {
+  background: rgba(92, 131, 105, 0.32);
+  border-color: var(--sage-bright);
+  color: #f8f4ee;
+}
+
+/* Live LLM connector bar & telemetry pills */
+.llm-connect-bar {
+  background: var(--bg-deep);
+  border: 1px solid var(--border-mid);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  margin-bottom: 12px;
+}
+.llm-connect-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.llm-connect-row input {
+  flex: 1 1 280px;
+}
+.llm-connect-status {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.45;
+}
+.reply-box-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.reply-telemetry {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.tele-pill {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  background: rgba(241, 229, 216, 0.08);
+  border: 1px solid var(--border-soft);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.tele-pill.tele-ok {
+  color: #d6f0de;
+  background: rgba(92, 131, 105, 0.28);
+  border-color: rgba(122, 166, 137, 0.5);
+}
+.tele-pill.tele-abstain {
+  color: #f9d4c9;
+  background: rgba(185, 76, 58, 0.24);
+  border-color: rgba(229, 139, 123, 0.45);
+}
+.cite-id {
+  color: var(--sage-bright);
+  font-weight: 600;
+}
 
 /* Main 2-column shell */
 .wiki-shell {

@@ -93,8 +93,23 @@
           <h2>Fragrance Advisor Chat</h2>
           <div class="chat-panel">
             <div class="chat-header">
-              <span><strong>Fragrance Advisor</strong> <span class="muted">(grounded in 1,496 catalog entries)</span></span>
-              <button type="button" id="btn-clear-chat" class="wiki-btn-secondary">Clear chat</button>
+              <span><strong>Fragrance Advisor</strong> <span class="muted" id="advisor-mode-label">(static catalog mode · 1,496 perfumes)</span></span>
+              <div class="chat-header-controls">
+                <button type="button" id="btn-toggle-llm" class="wiki-btn-secondary">Connect Live LLM</button>
+                <button type="button" id="btn-clear-chat" class="wiki-btn-secondary">Clear chat</button>
+              </div>
+            </div>
+
+            <!-- Collapsible Live Colab L4 LLM Connector -->
+            <div id="llm-connect-bar" class="llm-connect-bar hidden">
+              <div class="llm-connect-row">
+                <input id="llm-url-input" type="url" placeholder="Paste Colab L4 tunnel URL (e.g. https://xxxx.trycloudflare.com)" />
+                <button type="button" id="btn-connect-llm" class="wiki-btn">Connect</button>
+                <button type="button" id="btn-disconnect-llm" class="wiki-btn-secondary hidden">Disconnect</button>
+              </div>
+              <div id="llm-connect-status" class="llm-connect-status muted">
+                Run <code>python scripts/serve_colab_rag_api.py</code> on Colab L4/T4, then paste the <code>trycloudflare.com</code> URL above (or open <code>?api=&lt;url&gt;</code>).
+              </div>
             </div>
 
             <!-- Longer Input Text Box (Top) -->
@@ -114,10 +129,13 @@
 
             <!-- Dedicated Reply Box (Below Input) -->
             <div class="reply-box" id="reply-box" style="margin-top: 12px; margin-bottom: 0;">
-              <div class="reply-box-label">Advisor Reply</div>
+              <div class="reply-box-header">
+                <div class="reply-box-label">Advisor Reply</div>
+                <div id="reply-telemetry" class="reply-telemetry hidden"></div>
+              </div>
               <div id="reply-box-content" class="reply-box-content">
                 Ask for a fragrance by notes, season, occasion, or mood—for example,
-                <em>"fresh citrus and vetiver for summer office"</em> or <em>"smoky oud and leather for winter evenings"</em>.
+                <em>"fresh citrus and vetiver for summer office, not too sweet"</em> or <em>"smoky oud and leather for winter evenings"</em>.
               </div>
             </div>
 
