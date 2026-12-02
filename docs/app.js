@@ -215,11 +215,20 @@
     replyTelemetry.classList.remove("hidden");
   }
 
+  let LAST_TURN = null;
+
+  function archivePreviousTurn() {
+    if (!LAST_TURN) return;
+    appendChat("user", esc(LAST_TURN.q));
+    appendChat("assistant", LAST_TURN.aHtml);
+    LAST_TURN = null;
+  }
+
   async function sendChatMessage(query) {
     const clean = query.trim();
     if (!clean) return;
     queryInput.value = "";
-    appendChat("user", esc(clean));
+    archivePreviousTurn();
     CHAT_HISTORY.push({ role: "user", content: clean });
 
     if (LLM_BASE_URL) {
@@ -235,7 +244,7 @@
         const data = await resp.json();
         const safeHtml = formatCitations(data.answer || "");
         replyBoxContent.innerHTML = safeHtml;
-        appendChat("assistant", safeHtml);
+        LAST_TURN = { q: clean, aHtml: safeHtml };
         CHAT_HISTORY.push({ role: "assistant", content: data.answer || "" });
 
         const decName = String(data.pipeline?.decoder || "Qwen3-4B").split("/").pop();
@@ -267,7 +276,7 @@
         ? `I cannot confirm store return policies, shipping guarantees, or medical/allergy guarantees from PerfumePedia's verified 1,496-perfume catalog. Try describing the scent notes, season, or occasion you are looking for.`
         : `I could not confirm a matching fragrance in our verified catalog for "${clean}". Try describing specific notes, seasons, or accords.`;
       replyBoxContent.innerHTML = esc(msg);
-      appendChat("assistant", esc(msg));
+      LAST_TURN = { q: clean, aHtml: esc(msg) };
       CHAT_HISTORY.push({ role: "assistant", content: msg });
       showTelemetry(`<span class="tele-pill tele-abstain">Abstained (Static Mode)</span>`);
       resultsSection.classList.add("hidden");
@@ -285,7 +294,7 @@
       (alts ? ` Other strong matches include ${alts}.` : "");
 
     replyBoxContent.innerHTML = replyHtml;
-    appendChat("assistant", replyHtml);
+    LAST_TURN = { q: clean, aHtml: replyHtml };
     CHAT_HISTORY.push({ role: "assistant", content: `${top.name} by ${top.brand}` });
     showTelemetry(`<span class="tele-pill">Static Catalog Match</span>`);
     resultsSection.classList.remove("hidden");
@@ -342,6 +351,7 @@
   });
   btnClearChat.addEventListener("click", () => {
     CHAT_HISTORY = [];
+    LAST_TURN = null;
     chatLog.innerHTML = "";
     chatLog.classList.add("hidden");
     showTelemetry("");

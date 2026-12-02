@@ -273,48 +273,10 @@ code {
   color: var(--ink-primary);
   text-align: right;
 }
-.sidebar-note {
-  margin: 0;
-  color: var(--ink-muted);
-  font-size: 12px;
-  line-height: 1.55;
-}
-.sidebar-note strong { color: var(--ink-secondary); }
-
-/* Main column + Editorial tabs */
+/* Main column */
 .wiki-main {
   flex: 1;
   min-width: 0;
-}
-.wiki-tabs {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-  margin-bottom: 14px;
-  border-bottom: 1px solid var(--border-soft);
-  padding-bottom: 10px;
-}
-.wiki-tab {
-  background: transparent;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  padding: 8px 16px;
-  font-family: var(--font-sans);
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--ink-secondary);
-  cursor: pointer;
-  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.14s ease;
-}
-.wiki-tab:hover {
-  background: rgba(241, 229, 216, 0.06);
-  color: var(--ink-primary);
-}
-.wiki-tab.active {
-  background: var(--sage-tint);
-  color: var(--ink-primary);
-  font-weight: 600;
-  border-color: rgba(122, 166, 137, 0.45);
 }
 
 .wiki-article {
@@ -328,14 +290,6 @@ code {
 .panel { display: none; }
 .panel.active { display: block; }
 
-.hero-eyebrow {
-  font-size: 11px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--sage-bright);
-  margin-bottom: 4px;
-}
 .first-heading {
   font-family: var(--font-serif);
   font-size: 38px;
@@ -347,26 +301,11 @@ code {
   border-bottom: 1px solid var(--border-soft);
   line-height: 1.1;
 }
-.heading-script {
-  font-family: var(--font-script);
-  font-size: 42px;
-  font-weight: 400;
-  color: var(--bg-sand);
-  opacity: 0.88;
-  margin-left: 8px;
-}
 .site-sub {
   font-size: 13px;
   color: var(--ink-muted);
   margin-bottom: 18px;
 }
-.lead-copy {
-  color: var(--ink-secondary);
-  font-size: 14.5px;
-  max-width: 66ch;
-}
-.lead-copy strong { color: var(--ink-primary); }
-.lead-copy em { color: var(--bg-sand); }
 
 h2 {
   font-family: var(--font-serif);
@@ -379,44 +318,6 @@ h2 {
   border-bottom: 1px solid var(--border-soft);
   clear: both;
 }
-
-/* Right-hand Editorial Specs Card */
-.infobox {
-  float: right;
-  clear: right;
-  width: 270px;
-  margin: 0 0 16px 24px;
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-mid);
-  border-collapse: collapse;
-  font-size: 12.5px;
-  border-radius: var(--radius-sm);
-  overflow: hidden;
-}
-.infobox caption {
-  background: var(--bg-deep);
-  border: 1px solid var(--border-mid);
-  border-bottom: none;
-  font-family: var(--font-serif);
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: var(--bg-sand);
-  padding: 8px 10px;
-  text-align: center;
-}
-.infobox th, .infobox td {
-  padding: 7px 10px;
-  border-top: 1px solid var(--border-soft);
-  vertical-align: top;
-  text-align: left;
-}
-.infobox th {
-  width: 42%;
-  color: var(--ink-muted);
-  font-weight: 500;
-}
-.infobox td { color: var(--ink-primary); }
 
 /* Fragrance Advisor Chat Panel */
 .chat-panel {
@@ -781,11 +682,5 @@ input:focus {
   .wiki-article {
     padding: 20px 18px 26px;
   }
-  .infobox {
-    float: none;
-    width: 100%;
-    margin: 0 0 16px 0;
-  }
   .first-heading { font-size: 30px; }
-  .heading-script { font-size: 34px; }
 }
