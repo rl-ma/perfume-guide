@@ -82,10 +82,36 @@ code {
   gap: 14px;
   flex-wrap: wrap;
 }
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.mobile-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  background: var(--bg-elevated);
+  color: var(--bg-sand);
+  border: 1px solid var(--border-mid);
+  border-radius: var(--radius-sm);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.mobile-menu-btn:hover {
+  border-color: var(--sage-bright);
+  color: var(--ink-primary);
+}
 .wiki-wordmark {
   display: flex;
   align-items: center;
   gap: 12px;
+  min-width: 0;
 }
 .wiki-globe {
   font-size: 22px;
@@ -775,16 +801,134 @@ input:focus {
 }
 
 @media (max-width: 860px) {
+  html, body {
+    overflow-x: hidden;
+    max-width: 100%;
+  }
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+  .wiki-topbar-inner {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .wiki-globe { display: none; }
+  .wiki-brand { font-size: 21px; }
+  .brand-script { font-size: 22px; }
+  .wiki-tagline { display: none; }
+  .wiki-status {
+    font-size: 11px;
+    padding: 4px 9px;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
   .wiki-shell {
     flex-direction: column;
-    padding: 16px 16px 36px;
+    padding: 12px 10px 32px;
+    gap: 12px;
   }
   .wiki-sidebar {
+    display: none;
     width: 100%;
     flex: none;
   }
-  .wiki-article {
-    padding: 20px 18px 26px;
+  .wiki-sidebar.mobile-open {
+    display: block;
   }
-  .first-heading { font-size: 30px; }
+  .wiki-main {
+    width: 100%;
+  }
+  .wiki-article {
+    padding: 14px 12px 20px;
+  }
+  .chat-panel {
+    padding: 12px;
+  }
+  .chat-header {
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .chat-header strong { font-size: 16.5px; }
+  .pipeline-strip {
+    padding: 7px 10px;
+    gap: 8px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .chat-input-col textarea {
+    font-size: 16px;
+    min-height: 86px;
+    padding: 10px 76px 10px 12px;
+  }
+  .input-send-btn {
+    right: 8px;
+    bottom: 8px;
+    padding: 6px 14px;
+    font-size: 13px;
+  }
+  .reply-box {
+    padding: 14px;
+    min-height: 150px;
+  }
+  .reply-box-content {
+    font-size: 14.5px;
+    line-height: 1.65;
+  }
+  .wiki-results {
+    grid-template-columns: 1fr;
+  }
+  .wiki-gallery {
+    grid-template-columns: 1fr;
+  }
+  .catalog-controls {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .catalog-controls select,
+  .catalog-controls input {
+    width: 100%;
+    max-width: 100%;
+    flex: none;
+    font-size: 16px;
+  }
+  /* Stacked mobile cards for Catalog Explorer (no cramped horizontal scrolling) */
+  #catalog-table thead {
+    display: none;
+  }
+  #catalog-table,
+  #catalog-table tbody,
+  #catalog-table tr,
+  #catalog-table td {
+    display: block;
+    width: 100%;
+  }
+  #catalog-table tr {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border-mid);
+  }
+  #catalog-table td {
+    border: none;
+    padding: 2px 0;
+    font-size: 13px;
+    word-break: break-word;
+  }
+  #catalog-table td[data-label="Brand"] {
+    font-size: 14.5px;
+    color: var(--bg-sand);
+  }
+  #catalog-table td[data-label="Fragrance"] {
+    font-size: 14px;
+    color: var(--ink-primary);
+    margin-bottom: 3px;
+  }
+  #catalog-table td[data-label="Family"]::before,
+  #catalog-table td[data-label="Notes"]::before {
+    content: attr(data-label) ": ";
+    color: var(--ink-muted);
+    font-weight: 600;
+    font-size: 11.5px;
+  }
+  .first-heading { font-size: 26px; }
 }

@@ -9,6 +9,8 @@
   let LLM_META = null;
 
   const statusPill = document.getElementById("status-pill");
+  const btnMobileMenu = document.getElementById("btn-mobile-menu");
+  const wikiSidebar = document.querySelector(".wiki-sidebar");
   const advisorModeLabel = document.getElementById("advisor-mode-label");
   const pipeEncoder = document.getElementById("pipe-encoder");
   const pipeReranker = document.getElementById("pipe-reranker");
@@ -39,6 +41,19 @@
   let CATALOG_PAGE = 1;
   const CATALOG_PAGE_SIZE = 50;
 
+  function setMobileMenuOpen(isOpen) {
+    if (!wikiSidebar || !btnMobileMenu) return;
+    wikiSidebar.classList.toggle("mobile-open", isOpen);
+    btnMobileMenu.setAttribute("aria-expanded", String(isOpen));
+    btnMobileMenu.textContent = isOpen ? "✕" : "☰";
+  }
+
+  if (btnMobileMenu && wikiSidebar) {
+    btnMobileMenu.addEventListener("click", () => {
+      setMobileMenuOpen(!wikiSidebar.classList.contains("mobile-open"));
+    });
+  }
+
   function activateTab(tabName) {
     document.querySelectorAll("[data-nav]").forEach((link) => {
       link.classList.toggle("active", link.dataset.nav === tabName);
@@ -46,6 +61,7 @@
     document.querySelectorAll(".panel").forEach((p) => {
       p.classList.toggle("active", p.id === "tab-" + tabName);
     });
+    setMobileMenuOpen(false);
   }
 
   document.querySelectorAll("[data-nav]").forEach((link) => {
@@ -485,10 +501,10 @@
       const notes = [...(d.top_notes || []), ...(d.middle_notes || []), ...(d.base_notes || [])].slice(0, 8).join(", ");
       return `
         <tr>
-          <td><strong>${esc(d.brand)}</strong></td>
-          <td>${esc(d.name)}</td>
-          <td>${esc(formatFamily(d.family))}</td>
-          <td>${esc(notes || "—")}</td>
+          <td data-label="Brand"><strong>${esc(d.brand)}</strong></td>
+          <td data-label="Fragrance">${esc(d.name)}</td>
+          <td data-label="Family">${esc(formatFamily(d.family))}</td>
+          <td data-label="Notes">${esc(notes || "—")}</td>
         </tr>
       `;
     }).join("");
