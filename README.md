@@ -57,7 +57,8 @@ All raw and processed datasets are saved locally so teammates can run the notebo
   - `08_colab_rag_a100_upgrade.py` — Completed A100 RAG upgrade on teammate's 31 `eval_queries.json` (`100%` policy abstention, `11.9×` speedup)
   - `09_phase2_collect_5y_reddit.py` & `10_phase2_collect_35k_youtube.py` — Phase 2 5-year Reddit (`25,603` posts) & 35k YouTube (`35,000` comments) collectors
   - `11_phase2_build_seasonal_splits.py` & `12_phase2_active_learning_seasonal.py` — Phase 2 multi-season splits (`57,700` user-disjoint rows) & Active Learning 4-season benchmark (**Test F1 = `0.7939`**)
-- `research_notes/01_development_summary.md` (`01`–`08`, including `08_phase2_roadmap.md` for standalone Phase 2 upgrades: multi-season rolling splits, Active Learning, Cross-Encoder RAG gate, and live brand/aspect intelligence)
+- `Phase1_Submission_Package.md` — Consolidated Phase 1 written submission (Rubric Audit, Data Description, Prompt Log, 5-Page Written Report, 10-Slide Outline)
+- `research_notes/01_development_summary.md` & `research_notes/08_phase2_roadmap.md` — Phase 1 summary and Phase 2 standalone roadmap
 
 ---
 
