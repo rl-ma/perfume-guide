@@ -3,7 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>PerfumePedia — Fragrance Wiki &amp; Analytics</title>
+  <title>PerfumePedia — Fragrance Discovery &amp; Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -12,8 +15,8 @@
       <div class="wiki-wordmark">
         <span class="wiki-globe" aria-hidden="true">❖</span>
         <div>
-          <div class="wiki-brand">PerfumePedia</div>
-          <div class="wiki-tagline">The Free Fragrance &amp; Retail Analytics Encyclopedia · McGill MMA INSY 669/670</div>
+          <div class="wiki-brand">PerfumePedia <span class="brand-script">Atelier</span></div>
+          <div class="wiki-tagline">Grounded Fragrance Discovery &amp; Buyer Intelligence · McGill MMA INSY 669/670</div>
         </div>
       </div>
       <div class="wiki-status" id="status-pill">Loading catalog…</div>
@@ -63,10 +66,15 @@
       <article class="wiki-article">
         <!-- TAB 1: FRAGRANCE ADVISOR -->
         <section id="tab-advisor" class="panel active">
-          <h1 class="first-heading">PerfumePedia</h1>
-          <div class="site-sub">From PerfumePedia, the INSY 669/670 Social Media Management for Retail demo</div>
+          <div class="hero-header">
+            <div class="hero-copy">
+              <div class="hero-eyebrow">Verified Olfactory Catalog · 1,496 Fragrances</div>
+              <h1 class="first-heading">PerfumePedia <span class="heading-script">Scent Guide</span></h1>
+              <div class="site-sub">Natural-language fragrance discovery grounded in verified notes &amp; real buyer sentiment — free from rigid checkboxes and GEO hype.</div>
+            </div>
+          </div>
 
-          <!-- Right-hand Wiki Infobox -->
+          <!-- Right-hand Editorial Specs Card -->
           <table class="infobox">
             <caption>PerfumePedia System</caption>
             <tbody>
@@ -77,10 +85,9 @@
             </tbody>
           </table>
 
-          <p>
-            <strong>PerfumePedia</strong> is a natural-language fragrance discovery and social media text analytics
-            project. Unlike rigid e-commerce dropdowns, this advisor matches subjective descriptions—such as
-            <em>"fresh citrus and vetiver for hot summer office, not too sweet"</em>—against verified catalog entries.
+          <p class="lead-copy">
+            <strong>PerfumePedia</strong> matches how buyers actually describe scents—moods, seasons, occasions, and negations such as
+            <em>"fresh citrus and vetiver for hot summer office, not too sweet"</em>—against verified catalog records rather than rigid store dropdowns.
           </p>
 
           <h2>Fragrance Advisor Chat</h2>
@@ -96,9 +103,9 @@
               <div class="chat-actions-row">
                 <div class="example-links">
                   <span class="muted">Try asking:</span>
-                  <a href="#" class="chip" data-q="fresh citrus bergamot vetiver for summer office">Fresh summer office</a> ·
-                  <a href="#" class="chip" data-q="warm vanilla tonka amber gourmand winter date night">Winter date night</a> ·
-                  <a href="#" class="chip" data-q="smoky oud leather dark evening">Smoky oud &amp; leather</a> ·
+                  <a href="#" class="chip" data-q="fresh citrus bergamot vetiver for summer office">Fresh summer office</a>
+                  <a href="#" class="chip" data-q="warm vanilla tonka amber gourmand winter date night">Winter date night</a>
+                  <a href="#" class="chip" data-q="smoky oud leather dark evening">Smoky oud &amp; leather</a>
                   <a href="#" class="chip" data-q="clean green tea fig calm everyday">Calm green tea &amp; fig</a>
                 </div>
                 <button type="submit" class="wiki-btn">Send</button>
