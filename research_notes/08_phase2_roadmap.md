@@ -27,5 +27,6 @@ All 5 A100 experiments (`scripts/07` & `scripts/08`) were executed and logged in
 - **BERTopic vs. LDA:** Isolated `26.6%` noise and creator praise spam (`1,118` rows) from product hype clusters in `86.7s`.
 - **72B LLM-as-a-Judge RAG Audit:** **96.0% Faithfulness**, **100.0% Citations**, **100.0% OOS Abstention**, **4.15/5 Helpfulness**.
 - **Teammate 31-Query RAG Upgrade:** Fixed `Q-29/30/31` in-domain policy retrieval abstention (`0% → 100%`, Balanced Score `0.000 → 0.750`) + `vLLM Qwen3-30B-A3B-FP8` **11.9× faster** than T4 (`0.192s` vs `2.29s`).
+- **Phase 2 5-Year Multi-Season Dataset + Active Learning (`scripts/09`–`12`):** Built `57,700` user-disjoint rows (`25,603` 5-year Reddit + `35,000` YouTube) across `train_thru_2024`, `val_2025`, and `test_2026`. Uncertainty sampling enriched minority density `7.4×` (`10.2% → 75.4%`, `70 → 408` TRAIN negatives) and lifted **`SetFit BGE-large`** locked `test_2026` F1 from `0.4444` (Phase 1) → **`0.7547` (Round 1)** → **`0.7939` (Round 2 + Active Learning)** (Summer `0.9286`, Fall `0.8108`, Winter `0.7568`, Spring `0.6897`), beating `Twitter-RoBERTa` (`0.6395`) and `VADER` (`0.3387`).
 
-*Remaining true Phase 2 items (Sections 1–3 above): 12-month Reddit seasonal archive, multi-season walk-forward splits, Active Learning loop on `7,323` `TRAIN` rows, and live hosted `vLLM` API wired into `docs/app.js`.*
+*Remaining production deployment items: manual human gold audit (`manual_validation_sample.csv`) and hosting a live `vLLM` RAG API endpoint wired into `docs/app.js`.*
