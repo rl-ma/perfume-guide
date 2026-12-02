@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261202h" />
+  <link rel="stylesheet" href="styles.css?v=20261202i" />
 </head>
 <body>
   <div class="wiki-topbar">
@@ -175,13 +175,13 @@
                 </tr>
                 <tr>
                   <td>T4 8-Model Classification (VAL)</td>
-                  <td><code>MiniLM-L6</code> + PyTorch MLP</td>
+                  <td><code>MiniLM-L6</code> + PyTorch Neural Network</td>
                   <td><strong>Val F1 = 0.4254</strong> (2.8s)</td>
                   <td>Beat Balanced LogReg (0.4070), SMOTE+KNN (0.2632), Naive Bayes (0.1294), and trees (0.00–0.07).</td>
                 </tr>
                 <tr>
                   <td>T4 Final Held-Out Test (TEST)</td>
-                  <td><code>MiniLM-L6</code> + PyTorch MLP</td>
+                  <td><code>MiniLM-L6</code> + PyTorch Neural Network</td>
                   <td><strong>Test F1 = 0.4873</strong> (Acc 87.1%, Rec 65.8%)</td>
                   <td>Touched once on 1,256 unseen future comments (+0.097 F1 over LogReg); exposed noisy VADER label ceiling.</td>
                 </tr>
@@ -220,7 +220,7 @@
           </div>
 
           <h2>2. Supervised Classification &amp; Hyperparameter Tuning (8-Model T4 Benchmark)</h2>
-          <div class="site-sub">Tuned on TRAIN via 5-fold <code>StratifiedGroupKFold</code> (grouped by <code>author_id</code>) + <code>GridSearchCV</code> (scoring = <code>f1</code>); evaluated on VAL (TEST touched once: Winner <code>MiniLM + MLP</code> = <strong>0.4873 F1</strong>, 87.1% Acc, 65.8% Rec).</div>
+          <div class="site-sub">Tuned on TRAIN via 5-fold <code>StratifiedGroupKFold</code> (grouped by <code>author_id</code>) + <code>GridSearchCV</code> (scoring = <code>f1</code>); evaluated on VAL (TEST touched once: Winner <code>MiniLM + Neural Network</code> = <strong>0.4873 F1</strong>, 87.1% Acc, 65.8% Rec).</div>
           <div class="table-wrap">
             <table class="wikitable">
               <thead>
@@ -236,7 +236,7 @@
                 </tr>
               </thead>
               <tbody>
-                <tr><td>1</td><td><strong>MiniLM-L6 + PyTorch MLP (cuda)</strong></td><td><code>384→128→32→1, 25ep, pos_w</code></td><td>—</td><td>0.3667</td><td>0.5066</td><td><strong>0.4254</strong></td><td><strong>2.8s</strong></td></tr>
+                <tr><td>1</td><td><strong>MiniLM-L6 + PyTorch Neural Network (cuda)</strong></td><td><code>384→128→32→1, 25ep, pos_w</code></td><td>—</td><td>0.3667</td><td>0.5066</td><td><strong>0.4254</strong></td><td><strong>2.8s</strong></td></tr>
                 <tr><td>2</td><td><strong>TF-IDF + Balanced LogReg</strong></td><td><code>C=1.0</code></td><td><strong>0.4347</strong></td><td>0.3646</td><td>0.4605</td><td><strong>0.4070</strong></td><td>9.9s</td></tr>
                 <tr><td>3</td><td>MiniLM-L6 + SMOTE + Cosine KNN</td><td><code>k=5</code> (SMOTE in CV folds)</td><td>0.2372</td><td>0.1741</td><td><strong>0.5395</strong></td><td>0.2632</td><td>8.0s</td></tr>
                 <tr><td>4</td><td>TF-IDF + Cosine KNN</td><td><code>k=3</code></td><td>0.1934</td><td>0.4091</td><td>0.1184</td><td>0.1837</td><td>14.2s</td></tr>
@@ -247,7 +247,7 @@
               </tbody>
             </table>
           </div>
-          <p class="table-footnote"><em>* <code>—</code> indicates models fit directly on TRAIN → VAL rather than wrapped in 5-fold scikit-learn <code>GridSearchCV</code>: <code>PyTorch MLP</code> uses a custom CUDA training loop, while <code>Gradient Boosting</code> (116.9s/fit) and <code>Random Forest</code> (21.1s/fit) were evaluated as single fits on 384-dim embeddings. All 8 models were compared on the exact same VAL split.</em></p>
+          <p class="table-footnote"><em>* <code>—</code> indicates models fit directly on TRAIN → VAL rather than wrapped in 5-fold scikit-learn <code>GridSearchCV</code>: <code>PyTorch Neural Network</code> uses a custom CUDA training loop, while <code>Gradient Boosting</code> (116.9s/fit) and <code>Random Forest</code> (21.1s/fit) were evaluated as single fits on 384-dim embeddings. All 8 models were compared on the exact same VAL split.</em></p>
 
           <h2>3. Context-Aware ABSA Distillation (A100 Method 1 &amp; Method 2)</h2>
           <div class="site-sub">3-Teacher LLM consensus (<code>Qwen3-30B-A3B</code> + <code>Mistral-Small-24B</code> + <code>Qwen2.5-72B-AWQ</code>, pairwise κ = 0.736–0.750, 100% valid JSON) distilled into fast student models.</div>
@@ -270,8 +270,8 @@
                 <tr><td><strong>SetFit <code>bge-base-en-v1.5</code> (2-Teacher)</strong></td><td>0.8125</td><td>0.6500</td><td><strong>0.7222</strong></td><td>95.31%</td><td>0.3077</td><td><strong>96.05%</strong></td><td><strong>100.0% (8/8)</strong></td></tr>
                 <tr><td><code>Twitter-RoBERTa</code> (Zero-Shot, Method 2)</td><td>0.5405</td><td><strong>0.8696</strong></td><td>0.6667</td><td>91.97%</td><td><strong>0.5000</strong></td><td>93.60%</td><td>75.0% (6/8)</td></tr>
                 <tr><td>TF-IDF + Balanced LogReg (2-Teacher Labels)</td><td>0.8750</td><td>0.3500</td><td>0.5000</td><td>93.43%</td><td>0.0000</td><td>94.74%</td><td>62.5% (5/8)</td></tr>
-                <tr><td>MiniLM-L6 + PyTorch MLP (2-Teacher Labels)</td><td>0.2879</td><td><strong>0.9500</strong></td><td>0.4419</td><td>77.46%</td><td>0.2769</td><td>79.39%</td><td>50.0% (4/8)</td></tr>
-                <tr><td>MiniLM-L6 + PyTorch MLP (Old VADER Labels)</td><td>0.2400</td><td>0.9000</td><td>0.3789</td><td>72.30%</td><td>0.1957</td><td>67.54%</td><td>62.5% (5/8)</td></tr>
+                <tr><td>MiniLM-L6 + PyTorch Neural Network (2-Teacher Labels)</td><td>0.2879</td><td><strong>0.9500</strong></td><td>0.4419</td><td>77.46%</td><td>0.2769</td><td>79.39%</td><td>50.0% (4/8)</td></tr>
+                <tr><td>MiniLM-L6 + PyTorch Neural Network (Old VADER Labels)</td><td>0.2400</td><td>0.9000</td><td>0.3789</td><td>72.30%</td><td>0.1957</td><td>67.54%</td><td>62.5% (5/8)</td></tr>
                 <tr><td>TF-IDF + Balanced LogReg (Old VADER Labels)</td><td>0.2333</td><td>0.3500</td><td>0.2800</td><td>83.10%</td><td>0.0667</td><td>87.72%</td><td>50.0% (4/8)</td></tr>
                 <tr><td>VADER (Lexicon Baseline)</td><td>0.2500</td><td>0.2609</td><td>0.2553</td><td>85.94%</td><td>0.2581</td><td>90.80%</td><td>50.0% (4/8)</td></tr>
                 <tr><td><code>DeBERTa-v3-large</code> (Standard BF16 Fine-Tune)</td><td>0.0000</td><td>0.0000</td><td>0.0000</td><td>90.76%</td><td>0.0000</td><td>96.00%</td><td>62.5% (5/8)</td></tr>
@@ -401,7 +401,7 @@
             </figure>
             <figure class="thumb">
               <img src="figures/04_final_test_confusion_matrix.png" alt="Held-out test confusion matrix" />
-              <figcaption><strong>Figure 7.</strong> Final held-out TEST confusion matrix for <code>MiniLM + PyTorch MLP</code> (n = 1,256).</figcaption>
+              <figcaption><strong>Figure 7.</strong> Final held-out TEST confusion matrix for <code>MiniLM + PyTorch Neural Network</code> (n = 1,256).</figcaption>
             </figure>
           </div>
 
