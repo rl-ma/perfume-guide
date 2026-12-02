@@ -153,67 +153,159 @@
         <!-- TAB 3: ANALYTICS & BENCHMARKS -->
         <section id="tab-analytics" class="panel">
           <h1 class="first-heading">Social Media Analytics &amp; Benchmarks</h1>
-          <div class="site-sub">Chronological &amp; user-disjoint splits (0 text/user overlap)</div>
+          <div class="site-sub">Complete Phase 1 T4 &amp; A100 experimental results · Chronological &amp; user-disjoint splits (0 text / author overlap)</div>
 
-          <h2>Summary of Key Experimental Findings</h2>
-          <table class="wikitable">
-            <thead>
-              <tr>
-                <th>Experiment</th>
-                <th>Best Approach</th>
-                <th>Headline Metric</th>
-                <th>Key Takeaway</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Sentiment Probe (Slang)</td>
-                <td>Pretrained Sentiment Transformer</td>
-                <td><strong>62.5%</strong> vs. VADER 50.0%</td>
-                <td>Fixes VADER's false positives on <em>"super cheap"</em> and <em>"too sweet"</em>.</td>
-              </tr>
-              <tr>
-                <td>8-Model Hyperparameter Tuning (VAL)</td>
-                <td>Dense Embeddings + PyTorch MLP</td>
-                <td><strong>Val F1 = 0.4254</strong> (2.8s)</td>
-                <td>Beat Balanced LogReg (0.4070), SMOTE+KNN (0.2632), and tree ensembles.</td>
-              </tr>
-              <tr>
-                <td>Final Held-Out Evaluation (TEST)</td>
-                <td>Dense Embeddings + PyTorch MLP</td>
-                <td><strong>Test F1 = 0.4873</strong> (Rec 0.6581)</td>
-                <td>Touched once on 1,256 unseen future comments; +0.097 F1 over LogReg.</td>
-              </tr>
-              <tr>
-                <td>60-Query Cross-Lingual Side Study</td>
-                <td>LLM Translation + Dense Retrieval</td>
-                <td><strong>78.0% R@5</strong> (Abst 70.0%)</td>
-                <td>Beat Glossary (70.0%) and Multilingual Embeddings (56.0%).</td>
-              </tr>
-            </tbody>
-          </table>
+          <h2>1. Summary of All Notebook Benchmarks</h2>
+          <div class="table-wrap">
+            <table class="wikitable">
+              <thead>
+                <tr>
+                  <th>Experiment</th>
+                  <th>Best Approach</th>
+                  <th>Headline Metric</th>
+                  <th>Key Takeaway</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Sentiment Slang Probe (n = 8)</td>
+                  <td><code>SetFit BGE-large</code> (3-LLM)</td>
+                  <td><strong>100.0%</strong> (vs. RoBERTa 62.5%, VADER 50.0%)</td>
+                  <td>Fixes VADER false positives on <em>"smells super cheap"</em> and <em>"way too sweet"</em>.</td>
+                </tr>
+                <tr>
+                  <td>T4 8-Model Classification (VAL)</td>
+                  <td><code>MiniLM-L6</code> + PyTorch MLP</td>
+                  <td><strong>Val F1 = 0.4254</strong> (2.8s)</td>
+                  <td>Beat Balanced LogReg (0.4070), SMOTE+KNN (0.2632), Naive Bayes (0.1294), and trees (0.00–0.07).</td>
+                </tr>
+                <tr>
+                  <td>T4 Final Held-Out Test (TEST)</td>
+                  <td><code>MiniLM-L6</code> + PyTorch MLP</td>
+                  <td><strong>Test F1 = 0.4873</strong> (Acc 87.1%, Rec 65.8%)</td>
+                  <td>Touched once on 1,256 unseen future comments (+0.097 F1 over LogReg); exposed noisy VADER label ceiling.</td>
+                </tr>
+                <tr>
+                  <td>A100 3-Teacher ABSA &amp; Distillation</td>
+                  <td><code>SetFit BGE-large</code> (κ = 0.74–0.75)</td>
+                  <td><strong>Val F1 = 0.7368</strong> (Acc 96.0%, 100% Slang)</td>
+                  <td>3-LLM jury (<code>Qwen3-30B</code> + <code>Mistral-24B</code> + <code>Qwen2.5-72B</code>) beat 435M <code>DeBERTa-v3-large</code> (collapsed to 0.00 F1 on 71 negs); exposed Q4 seasonal drift (-0.17 F1 even on zero-shot RoBERTa).</td>
+                </tr>
+                <tr>
+                  <td>Full-Corpus ABSA &amp; Topic Modeling</td>
+                  <td><code>Qwen3-30B-A3B</code> + <code>BERTopic</code></td>
+                  <td><strong>2,635 brand mentions</strong> (100% JSON)</td>
+                  <td>Scent (79.4%) &amp; Projection (78.0%) praised; <strong>Price/Value (44.7%)</strong> is #1 regret driver. BERTopic isolated 26.6% video-praise spam.</td>
+                </tr>
+                <tr>
+                  <td>Grounded RAG — T4 Baseline (31q)</td>
+                  <td><code>MiniLM</code> + FAISS + <code>Qwen3-4B</code></td>
+                  <td><strong>Recall@10 = 80.0%</strong> · 100% Citations · 2.29s</td>
+                  <td>100% generation abstention (6/6), but <strong>0% retrieval abstention</strong> on in-domain policy/allergy queries (<code>Q-29..31</code>).</td>
+                </tr>
+                <tr>
+                  <td>Grounded RAG — A100 Upgrade (31q)</td>
+                  <td><code>Qwen3-Emb-4B</code> + <code>bge-reranker-v2-m3</code> + <code>vLLM</code></td>
+                  <td><strong>100% Policy Gate</strong> · <strong>96.0% Faithful</strong> · <strong>0.192s</strong></td>
+                  <td>Fixed policy retrieval abstention (0% → 100%, Balanced 0.00 → 0.75), <strong>11.9× faster</strong> via <code>vLLM</code>, 4.15/5 helpfulness (72B judge).</td>
+                </tr>
+                <tr>
+                  <td>Cross-Lingual Side Study (60 ZH Queries)</td>
+                  <td><code>Qwen3-Emb-4B</code> + <code>bge-reranker-v2-m3</code></td>
+                  <td><strong>100.0% R@5</strong> · 0.920 MRR@5 · <strong>138.4 ms</strong></td>
+                  <td>Native multilingual retrieval eliminated translation (T4 <code>Qwen3-4B</code> translation: 78.0% R@5 in 638 ms; 4.6× faster, 100% abstention).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
 
-          <h2>Visualizations</h2>
+          <h2>2. Full-Corpus Brand &amp; Aspect Leaderboard (9,897 Reviews · 2,635 Mentions)</h2>
+          <div class="table-wrap">
+            <table class="wikitable">
+              <thead>
+                <tr>
+                  <th>Brand</th>
+                  <th>Mentions</th>
+                  <th>Scent % Pos</th>
+                  <th>Longevity % Pos</th>
+                  <th>Projection % Pos</th>
+                  <th>Price / Value % Pos</th>
+                  <th>Takeaway</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Dior</strong></td><td>201</td><td>77.1%</td><td>75.0%</td><td>75.0%</td><td><strong>28.6%</strong></td><td>Strong performance, heavy price pushback</td></tr>
+                <tr><td><strong>Chanel</strong></td><td>153</td><td>87.0%</td><td>54.5%</td><td>28.6%</td><td><strong>25.0%</strong></td><td>Beloved scent, criticized on value &amp; projection</td></tr>
+                <tr><td><strong>Prada</strong></td><td>136</td><td>87.3%</td><td><strong>37.5%</strong></td><td>75.0%</td><td>40.0%</td><td>High scent praise, weak longevity complaints</td></tr>
+                <tr><td><strong>YSL</strong></td><td>124</td><td>79.6%</td><td><strong>33.3%</strong></td><td>66.7%</td><td><strong>22.2%</strong></td><td>Longevity &amp; value pain points</td></tr>
+                <tr><td><strong>Versace</strong></td><td>118</td><td>87.8%</td><td>75.0%</td><td>60.0%</td><td><strong>75.0%</strong></td><td>Strong value-for-money designer</td></tr>
+                <tr><td><strong>Armaf</strong> <em>(Clone)</em></td><td>102</td><td><strong>90.6%</strong></td><td>72.7%</td><td><strong>83.3%</strong></td><td><strong>57.1%</strong></td><td>High projection &amp; value disruptor</td></tr>
+                <tr><td><strong>Giorgio Armani</strong></td><td>94</td><td>81.3%</td><td>71.4%</td><td>40.0%</td><td>50.0%</td><td>Balanced designer performer</td></tr>
+                <tr><td><strong>Afnan</strong> <em>(Clone)</em></td><td>89</td><td><strong>93.6%</strong></td><td><strong>87.5%</strong></td><td><strong>100.0%</strong></td><td>40.0%</td><td>Top longevity &amp; projection praise</td></tr>
+                <tr><td><strong>Tom Ford</strong></td><td>80</td><td><strong>94.9%</strong></td><td><strong>80.0%</strong></td><td>66.7%</td><td><strong>66.7%</strong></td><td>Elite scent &amp; performance justify price</td></tr>
+                <tr><td><strong>Lattafa</strong> <em>(Clone)</em></td><td>79</td><td><strong>94.9%</strong></td><td><strong>100.0%</strong></td><td><strong>100.0%</strong></td><td><strong>100.0%</strong></td><td>Dominates value + performance (small aspect n)</td></tr>
+                <tr><td><strong>Creed</strong> <em>(Niche)</em></td><td>77</td><td>86.2%</td><td>60.0%</td><td>0.0%</td><td><strong>12.5%</strong></td><td>#1 "overpriced" luxury house in corpus</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>3. Social Media Analytics, ABSA &amp; Classification Charts</h2>
           <div class="wiki-gallery">
+            <figure class="thumb wide">
+              <img src="figures/slide3_classification_story.png" alt="VADER slang probe and 8-model classification bake-off" />
+              <figcaption><strong>Figure 1.</strong> Off-the-shelf sentiment slang failures (VADER 50% vs. RoBERTa 62.5%) &amp; controlled 8-model supervised classification benchmark.</figcaption>
+            </figure>
+            <figure class="thumb wide">
+              <img src="figures/slide4_llm_distillation_story.png" alt="3-LLM ABSA distillation into SetFit and Q4 seasonal drift" />
+              <figcaption><strong>Figure 2.</strong> A100 3-Teacher ABSA distillation into <code>SetFit BGE-large</code> (0.737 Val F1, 100% Slang), <code>DeBERTa</code> collapse, and Summer → Q4 holiday drift check.</figcaption>
+            </figure>
+            <figure class="thumb wide">
+              <img src="figures/slide6_luxury_vs_clones.png" alt="Overall buyer sentiment by aspect and luxury value gap" />
+              <figcaption><strong>Figure 3.</strong> Full-corpus 4-aspect breakdown (9,897 reviews) and the Luxury Value Gap (Scent praise 77–87% vs. Price/Value backlash 12.5–28.6%).</figcaption>
+            </figure>
             <figure class="thumb">
               <img src="figures/01_sentiment_distribution.png" alt="VADER sentiment distribution by platform" />
-              <figcaption><strong>Figure 1.</strong> VADER sentiment distribution across YouTube comments and Reddit posts (TRAIN).</figcaption>
+              <figcaption><strong>Figure 4.</strong> Baseline VADER sentiment distribution across YouTube comments and Reddit posts (TRAIN).</figcaption>
             </figure>
             <figure class="thumb">
               <img src="figures/02_lda_topics.png" alt="LDA topic prevalence" />
-              <figcaption><strong>Figure 2.</strong> LDA topic prevalence (k = 10) across fragrance social discussions.</figcaption>
+              <figcaption><strong>Figure 5.</strong> Classical LDA topic prevalence (k = 10) across fragrance social discussions.</figcaption>
             </figure>
             <figure class="thumb">
               <img src="figures/03_model_comparison_f1.png" alt="8-model validation comparison" />
-              <figcaption><strong>Figure 3.</strong> 8-model controlled benchmark using 5-fold <code>StratifiedGroupKFold</code> (VAL).</figcaption>
+              <figcaption><strong>Figure 6.</strong> T4 8-model Validation F1 &amp; Recall comparison (5-fold <code>StratifiedGroupKFold</code>).</figcaption>
             </figure>
             <figure class="thumb">
               <img src="figures/04_final_test_confusion_matrix.png" alt="Held-out test confusion matrix" />
-              <figcaption><strong>Figure 4.</strong> Final held-out TEST confusion matrix (n = 1,256).</figcaption>
+              <figcaption><strong>Figure 7.</strong> Final held-out TEST confusion matrix for <code>MiniLM + PyTorch MLP</code> (n = 1,256).</figcaption>
+            </figure>
+          </div>
+
+          <h2>4. Grounded RAG &amp; Cross-Lingual Evaluation Charts</h2>
+          <div class="wiki-gallery">
+            <figure class="thumb wide">
+              <img src="figures/slide5_rag_pipeline_story.png" alt="Encoder Cross-Encoder Decoder RAG pipeline and 5-metric scorecard" />
+              <figcaption><strong>Figure 8.</strong> 3-stage Encoder → Cross-Encoder → Decoder pipeline &amp; 5-metric RAG Scorecard (T4 <code>HF transformers</code> vs. A100 <code>vLLM</code>).</figcaption>
+            </figure>
+            <figure class="thumb">
+              <img src="figures/recall_at_k.png" alt="RAG Recall at K" />
+              <figcaption><strong>Figure 9.</strong> T4 RAG <code>Recall@K</code> across TF-IDF, FAISS, and Hybrid RRF (31 curated queries).</figcaption>
+            </figure>
+            <figure class="thumb">
+              <img src="figures/fractional_recall_at_k.png" alt="RAG Fractional Recall at K" />
+              <figcaption><strong>Figure 10.</strong> T4 RAG <code>Fractional Recall@K</code> across retrieval modes.</figcaption>
+            </figure>
+            <figure class="thumb">
+              <img src="figures/abstention_accuracy.png" alt="RAG retrieval abstention accuracy" />
+              <figcaption><strong>Figure 11.</strong> T4 retrieval abstention accuracy across thresholds (exposing the 0% in-domain policy gap solved by our Cross-Encoder).</figcaption>
+            </figure>
+            <figure class="thumb">
+              <img src="figures/grounded_abstention_comparison.png" alt="Qwen3-4B grounded abstention comparison" />
+              <figcaption><strong>Figure 12.</strong> <code>Qwen3-4B</code> grounded generation citation accuracy (100%) and abstention comparison (6/6).</figcaption>
             </figure>
             <figure class="thumb wide">
               <img src="figures/05_cross_lingual_benchmark.png" alt="Cross-lingual 60-query side benchmark" />
-              <figcaption><strong>Figure 5.</strong> <code>[EXPERIMENTAL]</code> 60-query cross-lingual benchmark comparing Glossary, LLM translation, Native Multilingual embeddings, and English reference.</figcaption>
+              <figcaption><strong>Figure 13.</strong> <code>[EXPERIMENTAL]</code> 60-query Chinese cross-lingual benchmark (T4 translation 78% R@5 vs. A100 native <code>Qwen3-Emb-4B + bge-reranker-v2-m3</code> 100% R@5 in 138.4 ms).</figcaption>
             </figure>
           </div>
         </section>
