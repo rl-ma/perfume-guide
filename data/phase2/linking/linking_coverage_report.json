@@ -1,0 +1,165 @@
+{
+  "total_rows": 57700,
+  "class_totals": {
+    "catalog_match": 17202,
+    "not_a_perfume": 32452,
+    "out_of_catalog_perfume": 8046
+  },
+  "by_split": {
+    "train_thru_2024": {
+      "catalog_match": 6583,
+      "not_a_perfume": 11601,
+      "out_of_catalog_perfume": 2422
+    },
+    "val_2025": {
+      "catalog_match": 3843,
+      "not_a_perfume": 6698,
+      "out_of_catalog_perfume": 1920
+    },
+    "test_2026": {
+      "not_a_perfume": 14153,
+      "catalog_match": 6776,
+      "out_of_catalog_perfume": 3704
+    }
+  },
+  "by_source": {
+    "youtube_p2": {
+      "catalog_match": 9190,
+      "not_a_perfume": 18410,
+      "out_of_catalog_perfume": 5129
+    },
+    "reddit_arctic_shift_p2": {
+      "out_of_catalog_perfume": 2917,
+      "not_a_perfume": 14042,
+      "catalog_match": 8012
+    }
+  },
+  "perfumes_linked_ge_5": 602,
+  "perfumes_linked_ge_10": 436,
+  "perfumes_linked_ge_20": 283,
+  "top_15_perfumes": [
+    [
+      "PERF-1477",
+      471
+    ],
+    [
+      "PERF-0005",
+      438
+    ],
+    [
+      "PERF-1103",
+      415
+    ],
+    [
+      "PERF-0004",
+      409
+    ],
+    [
+      "PERF-0917",
+      389
+    ],
+    [
+      "PERF-1450",
+      386
+    ],
+    [
+      "PERF-0056",
+      371
+    ],
+    [
+      "PERF-1054",
+      370
+    ],
+    [
+      "PERF-0054",
+      324
+    ],
+    [
+      "PERF-0453",
+      300
+    ],
+    [
+      "PERF-0042",
+      295
+    ],
+    [
+      "PERF-0420",
+      272
+    ],
+    [
+      "PERF-0012",
+      259
+    ],
+    [
+      "PERF-0582",
+      254
+    ],
+    [
+      "PERF-0008",
+      252
+    ]
+  ],
+  "top_15_brands": [
+    [
+      "lattafa",
+      2815
+    ],
+    [
+      "dior",
+      1754
+    ],
+    [
+      "yves saint laurent",
+      1721
+    ],
+    [
+      "afnan",
+      1510
+    ],
+    [
+      "giorgio armani",
+      1493
+    ],
+    [
+      "tom ford",
+      1379
+    ],
+    [
+      "armaf",
+      1271
+    ],
+    [
+      "creed",
+      1175
+    ],
+    [
+      "jean paul gaultier",
+      1167
+    ],
+    [
+      "versace",
+      1147
+    ],
+    [
+      "parfums de marly",
+      1012
+    ],
+    [
+      "maison francis kurkdjian",
+      914
+    ],
+    [
+      "prada",
+      886
+    ],
+    [
+      "rasasi",
+      624
+    ],
+    [
+      "guess",
+      619
+    ]
+  ],
+  "audit_sample_size": 150
+}

@@ -1,0 +1,7 @@
+{
+  "total_rows": 57700,
+  "youtube_comments_with_video_title": 32722,
+  "youtube_unique_videos": 396,
+  "reddit_posts_with_structured_title": 24971,
+  "output_csv": "data/phase2/metadata/item_metadata.csv"
+}

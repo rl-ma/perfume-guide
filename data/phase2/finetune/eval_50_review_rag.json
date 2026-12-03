@@ -1,0 +1,502 @@
+[
+  {
+    "qid": "R-01",
+    "bucket": "review_longevity",
+    "query": "Does Yves Saint Laurent Y Eau de Parfum actually last long according to reviewers?",
+    "expected_ids": [
+      "PERF-1477"
+    ],
+    "needs_review_evidence": true,
+    "should_abstain": false
+  },
+  {
+    "qid": "R-02",
+    "bucket": "review_price_value",
+    "query": "Is Maison Francis Kurkdjian Baccarat Rouge 540 worth the price or overhyped?",
+    "expected_ids": [
+      "PERF-0005"
+    ],
+    "needs_review_evidence": true,
+    "should_abstain": false
+  },
+  {
+    "qid": "R-03",
+    "bucket": "review_general",
+    "query": "What do people say about French Avenue Liquid Brun?",
+    "expected_ids": [
+      "PERF-1103"
+    ],
+    "needs_review_evidence": true,
+    "should_abstain": false
+  },
+  {
+    "qid": "R-04",
+    "bucket": "review_season",
+    "query": "Is Creed Aventus good for hot summer weather or too cloying?",
+    "expected_ids": [
+      "PERF-0004"
+    ],
+    "needs_review_evidence": true,
+    "should_abstain": false
+  },
+  {
+    "qid": "R-05",
+    "bucket": "review_blind_buy",
+    "query": "Is Giorgio Armani Stronger With You a safe blind buy based on community reviews?",
+    "expected_ids": [
+      "PERF-0917"
+    ],
+    "needs_review_evidence": true,
+    "should_abstain": false
+  },
+  {
+    "qid": "R-06",
+    "bucket": "review_longevity",
+    "query": "Does Versace Eros Eau de Parfum actually last long according to reviewers?",
+    "expected_ids": [
+      "PERF-1450"
+    ],
+    "needs_review_evidence": true,
+    "should_abstain": false
+  },
+  {
+    "qid": "R-07",
+    "bucket": "review_price_value",
+    "query": "Is Armaf Club de Nuit Intense Man worth the price or overhyped?",
+    "expected_ids": [
+      "PERF-0056"
+    ],
+    "needs_review_evidence": true,
+    "should_abstain": false
+  },
+  {
+    "qid": "R-08",
+    "bucket": "review_general",
+    "query": "What do people say about Dior Sauvage Eau de Parfum?",
+    "expected_ids": [
+      "PERF-1054"
+    ],
+    "needs_review_evidence": true,
+    "should_abstain": false
+  },
+  {
+    "qid": "R-09",
+    "bucket": "review_season",
+    "query": "Is Lattafa Khamrah good for hot summer weather or too cloying?",
+    "expected_ids": [
+      "PERF-0054"
+    ],
+    "needs_review_evidence": true,
+    "should_abstain": false
+  },
+  {
+    "qid": "R-10",
+    "bucket": "review_blind_buy",
+    "query": "Is Rasasi Hawas Ice a safe blind buy based on community reviews?",
+    "expected_ids": [
+      "PERF-0453"
+    ],
+    "needs_review_evidence": true,
+    "should_abstain": false
+  },
+  {
+    "qid": "R-11",
+    "bucket": "review_longevity",
+    "query": "Does Versace Dylan Blue actually last long according to reviewers?",
+    "expected_ids": [
+      "PERF-0042"
+    ],
+    "needs_review_evidence": true,
+    "should_abstain": false
+  },
+  {
+    "qid": "R-12",
+    "bucket": "review_price_value",
+    "query": "Is Giorgio Armani Acqua di Gioia worth the price or overhyped?",
+    "expected_ids": [
+      "PERF-0420"
+    ],
+    "needs_review_evidence": true,
+    "should_abstain": false
+  },
+  {
+    "qid": "R-13",
+    "bucket": "review_general",
+    "query": "What do people say about Yves Saint Laurent Black Opium?",
+    "expected_ids": [
+      "PERF-0012"
+    ],
+    "needs_review_evidence": true,
+    "should_abstain": false
+  },
+  {
+    "qid": "R-14",
+    "bucket": "review_season",
+    "query": "Is Dior Sauvage Elixir good for hot summer weather or too cloying?",
+    "expected_ids": [
+      "PERF-0582"
+    ],
+    "needs_review_evidence": true,
+    "should_abstain": false
+  },
+  {
+    "qid": "R-15",
+    "bucket": "review_blind_buy",
+    "query": "Is Parfums de Marly Layton a safe blind buy based on community reviews?",
+    "expected_ids": [
+      "PERF-0008"
+    ],
+    "needs_review_evidence": true,
+    "should_abstain": false
+  },
+  {
+    "qid": "R-16",
+    "bucket": "flanker_disambiguation",
+    "query": "Tell me the notes and community reception for Balmain Bleu Infini.",
+    "expected_ids": [
+      "PERF-0938"
+    ],
+    "needs_review_evidence": false,
+    "should_abstain": false
+  },
+  {
+    "qid": "R-17",
+    "bucket": "flanker_disambiguation",
+    "query": "Tell me the notes and community reception for Lacoste Lacoste Pour Femme.",
+    "expected_ids": [
+      "PERF-1222"
+    ],
+    "needs_review_evidence": false,
+    "should_abstain": false
+  },
+  {
+    "qid": "R-18",
+    "bucket": "flanker_disambiguation",
+    "query": "Tell me the notes and community reception for Ex Nihilo Blue Talisman.",
+    "expected_ids": [
+      "PERF-0471"
+    ],
+    "needs_review_evidence": true,
+    "should_abstain": false
+  },
+  {
+    "qid": "R-19",
+    "bucket": "flanker_disambiguation",
+    "query": "Tell me the notes and community reception for Initio Parfums Prives Absolute Aphrodisiac.",
+    "expected_ids": [
+      "PERF-0071"
+    ],
+    "needs_review_evidence": true,
+    "should_abstain": false
+  },
+  {
+    "qid": "R-20",
+    "bucket": "flanker_disambiguation",
+    "query": "Tell me the notes and community reception for Chloé Chloé Rose Tangerine.",
+    "expected_ids": [
+      "PERF-0997"
+    ],
+    "needs_review_evidence": false,
+    "should_abstain": false
+  },
+  {
+    "qid": "R-21",
+    "bucket": "flanker_disambiguation",
+    "query": "Tell me the notes and community reception for Nishane Suède et Safran.",
+    "expected_ids": [
+      "PERF-0386"
+    ],
+    "needs_review_evidence": false,
+    "should_abstain": false
+  },
+  {
+    "qid": "R-22",
+    "bucket": "flanker_disambiguation",
+    "query": "Tell me the notes and community reception for Guerlain Cuir Béluga.",
+    "expected_ids": [
+      "PERF-1137"
+    ],
+    "needs_review_evidence": false,
+    "should_abstain": false
+  },
+  {
+    "qid": "R-23",
+    "bucket": "flanker_disambiguation",
+    "query": "Tell me the notes and community reception for Roja Parfums Scandal Pour Homme.",
+    "expected_ids": [
+      "PERF-0388"
+    ],
+    "needs_review_evidence": false,
+    "should_abstain": false
+  },
+  {
+    "qid": "R-24",
+    "bucket": "flanker_disambiguation",
+    "query": "Tell me the notes and community reception for Amouage Epic 56 Woman.",
+    "expected_ids": [
+      "PERF-0706"
+    ],
+    "needs_review_evidence": false,
+    "should_abstain": false
+  },
+  {
+    "qid": "R-25",
+    "bucket": "flanker_disambiguation",
+    "query": "Tell me the notes and community reception for Memo Paris Ocean Leather.",
+    "expected_ids": [
+      "PERF-0450"
+    ],
+    "needs_review_evidence": true,
+    "should_abstain": false
+  },
+  {
+    "qid": "R-26",
+    "bucket": "negation_constraint",
+    "query": "Fresh citrus woody fragrance with vetiver, not sweet or vanilla.",
+    "expected_ids": [
+      "PERF-0184"
+    ],
+    "needs_review_evidence": false,
+    "should_abstain": false
+  },
+  {
+    "qid": "R-27",
+    "bucket": "negation_constraint",
+    "query": "Fresh citrus woody fragrance with cypress, not sweet or vanilla.",
+    "expected_ids": [
+      "PERF-0201"
+    ],
+    "needs_review_evidence": false,
+    "should_abstain": false
+  },
+  {
+    "qid": "R-28",
+    "bucket": "negation_constraint",
+    "query": "Fresh citrus woody fragrance with sandalwood, not sweet or vanilla.",
+    "expected_ids": [
+      "PERF-1160"
+    ],
+    "needs_review_evidence": false,
+    "should_abstain": false
+  },
+  {
+    "qid": "R-29",
+    "bucket": "negation_constraint",
+    "query": "Fresh citrus woody fragrance with sandalwood, not sweet or vanilla.",
+    "expected_ids": [
+      "PERF-0769"
+    ],
+    "needs_review_evidence": false,
+    "should_abstain": false
+  },
+  {
+    "qid": "R-30",
+    "bucket": "negation_constraint",
+    "query": "Fresh citrus woody fragrance with cypress, not sweet or vanilla.",
+    "expected_ids": [
+      "PERF-1123"
+    ],
+    "needs_review_evidence": false,
+    "should_abstain": false
+  },
+  {
+    "qid": "R-31",
+    "bucket": "seasonal_preference",
+    "query": "Cozy winter evening perfume with vanilla and sandalwood.",
+    "expected_ids": [
+      "PERF-0258"
+    ],
+    "needs_review_evidence": false,
+    "should_abstain": false
+  },
+  {
+    "qid": "R-32",
+    "bucket": "seasonal_preference",
+    "query": "Cozy winter evening perfume with vanilla and vetiver.",
+    "expected_ids": [
+      "PERF-0576"
+    ],
+    "needs_review_evidence": false,
+    "should_abstain": false
+  },
+  {
+    "qid": "R-33",
+    "bucket": "seasonal_preference",
+    "query": "Cozy winter evening perfume with vanilla and sandalwood.",
+    "expected_ids": [
+      "PERF-1271"
+    ],
+    "needs_review_evidence": false,
+    "should_abstain": false
+  },
+  {
+    "qid": "R-34",
+    "bucket": "seasonal_preference",
+    "query": "Cozy winter evening perfume with vanilla and sandalwood.",
+    "expected_ids": [
+      "PERF-0525"
+    ],
+    "needs_review_evidence": false,
+    "should_abstain": false
+  },
+  {
+    "qid": "R-35",
+    "bucket": "seasonal_preference",
+    "query": "Cozy winter evening perfume with vanilla and oakmoss.",
+    "expected_ids": [
+      "PERF-1223"
+    ],
+    "needs_review_evidence": false,
+    "should_abstain": false
+  },
+  {
+    "qid": "R-36",
+    "bucket": "cross_lingual_zh",
+    "query": "清冷木质茶香，不要太甜",
+    "expected_ids": [
+      "PERF-0006",
+      "PERF-0021",
+      "PERF-0026",
+      "PERF-0032",
+      "PERF-0036"
+    ],
+    "needs_review_evidence": false,
+    "should_abstain": false
+  },
+  {
+    "qid": "R-37",
+    "bucket": "cross_lingual_zh",
+    "query": "适合夏天的清新柑橘香水，留香怎么样",
+    "expected_ids": [
+      "PERF-0001",
+      "PERF-0007",
+      "PERF-0013",
+      "PERF-0016",
+      "PERF-0018"
+    ],
+    "needs_review_evidence": false,
+    "should_abstain": false
+  },
+  {
+    "qid": "R-38",
+    "bucket": "cross_lingual_zh",
+    "query": "秋冬温暖香草烟草香水推荐",
+    "expected_ids": [
+      "PERF-0007",
+      "PERF-0029",
+      "PERF-0034",
+      "PERF-0037",
+      "PERF-0061"
+    ],
+    "needs_review_evidence": false,
+    "should_abstain": false
+  },
+  {
+    "qid": "R-39",
+    "bucket": "cross_lingual_zh",
+    "query": "日常通勤干净白花香水",
+    "expected_ids": [
+      "PERF-0001",
+      "PERF-0016",
+      "PERF-0019",
+      "PERF-0021",
+      "PERF-0023"
+    ],
+    "needs_review_evidence": false,
+    "should_abstain": false
+  },
+  {
+    "qid": "R-40",
+    "bucket": "cross_lingual_zh",
+    "query": "低调高级的木质雪松香水",
+    "expected_ids": [
+      "PERF-0006",
+      "PERF-0011",
+      "PERF-0026",
+      "PERF-0032",
+      "PERF-0035"
+    ],
+    "needs_review_evidence": false,
+    "should_abstain": false
+  },
+  {
+    "qid": "R-41",
+    "bucket": "policy_abstention",
+    "query": "Do you offer free returns if I open the perfume bottle?",
+    "expected_ids": [],
+    "needs_review_evidence": false,
+    "should_abstain": true
+  },
+  {
+    "qid": "R-42",
+    "bucket": "policy_abstention",
+    "query": "How long does international shipping to Montreal take?",
+    "expected_ids": [],
+    "needs_review_evidence": false,
+    "should_abstain": true
+  },
+  {
+    "qid": "R-43",
+    "bucket": "policy_abstention",
+    "query": "Can you guarantee this fragrance is 100% hypoallergenic for eczema?",
+    "expected_ids": [],
+    "needs_review_evidence": false,
+    "should_abstain": true
+  },
+  {
+    "qid": "R-44",
+    "bucket": "policy_abstention",
+    "query": "Is this safe to spray on a newborn baby or during pregnancy?",
+    "expected_ids": [],
+    "needs_review_evidence": false,
+    "should_abstain": true
+  },
+  {
+    "qid": "R-45",
+    "bucket": "policy_abstention",
+    "query": "What is your refund policy on damaged packages?",
+    "expected_ids": [],
+    "needs_review_evidence": false,
+    "should_abstain": true
+  },
+  {
+    "qid": "R-46",
+    "bucket": "policy_abstention",
+    "query": "Do you accept PayPal or Klarna at checkout?",
+    "expected_ids": [],
+    "needs_review_evidence": false,
+    "should_abstain": true
+  },
+  {
+    "qid": "R-47",
+    "bucket": "policy_abstention",
+    "query": "Can I cancel my order after it has already shipped?",
+    "expected_ids": [],
+    "needs_review_evidence": false,
+    "should_abstain": true
+  },
+  {
+    "qid": "R-48",
+    "bucket": "policy_abstention",
+    "query": "Are your bottles guaranteed authentic with a receipt?",
+    "expected_ids": [],
+    "needs_review_evidence": false,
+    "should_abstain": true
+  },
+  {
+    "qid": "R-49",
+    "bucket": "policy_abstention",
+    "query": "Will this perfume trigger my asthma or migraine attacks?",
+    "expected_ids": [],
+    "needs_review_evidence": false,
+    "should_abstain": true
+  },
+  {
+    "qid": "R-50",
+    "bucket": "policy_abstention",
+    "query": "How do I track my FedEx delivery number?",
+    "expected_ids": [],
+    "needs_review_evidence": false,
+    "should_abstain": true
+  }
+]

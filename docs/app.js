@@ -4,6 +4,7 @@
   const STORAGE_KEY = "perfumepedia_llm_endpoint";
 
   let CORPUS = [];
+  let REVIEW_CARDS = { perfumes: {}, brands: {} };
   let CHAT_HISTORY = [];
   let LLM_BASE_URL = "";
   let LLM_META = null;
@@ -110,7 +111,9 @@
   }
 
   function formatCitations(rawText) {
-    return esc(rawText).replace(/\[(PERF-\d+)\]/g, `<code class="cite-id">[$1]</code>`);
+    return esc(rawText)
+      .replace(/\[(PERF-\d+)\]/g, `<code class="cite-id">[$1]</code>`)
+      .replace(/\[((?:REV|BRAND)-[A-Z0-9]+)\]/g, `<code class="cite-id cite-rev">[$1]</code>`);
   }
 
   function normalizeBaseUrl(raw) {
@@ -201,6 +204,50 @@
     chatLog.scrollTop = chatLog.scrollHeight;
   }
 
+  function renderReviewBadge(doc) {
+    const card = doc.review_card || (doc.id && REVIEW_CARDS.perfumes[doc.id]) || null;
+    const bcard = !card ? (doc.brand_review_card || REVIEW_CARDS.brands[String(doc.brand || "").trim()] || null) : null;
+    const active = card || bcard;
+    if (!active || !active.all_time) return "";
+    const at = active.all_time;
+    const cid = active.card_id || "";
+    const isBrand = active.entity_type === "brand";
+    if (at.support_tier === "full") {
+      const pct = Math.round((at.source_adj_pos_rate || 0) * 100);
+      const srcNote = at.source_adjusted ? "YT & Reddit" : ((at.sources && at.sources.youtube >= at.sources.reddit) ? "YouTube" : "Reddit");
+      const aspLabels = { scent: "Scent", longevity: "Longevity", projection: "Projection", price_value: "Value" };
+      const chips = Object.entries(at.aspects || {})
+        .filter(([, v]) => v && typeof v.pos_rate === "number")
+        .slice(0, 3)
+        .map(([k, v]) => `<span class="rev-chip">${esc(aspLabels[k] || k)} ${Math.round(v.pos_rate * 100)}%</span>`)
+        .join("");
+      const quote = (at.quotes && at.quotes[0] && at.quotes[0].text)
+        ? `<div class="rev-quote">“${esc(at.quotes[0].text)}” <span class="muted">— ${esc(at.quotes[0].source)}</span></div>`
+        : "";
+      return `
+        <div class="rev-strip">
+          <div class="rev-head">
+            <code class="cite-id cite-rev">[${esc(cid)}]</code>
+            <strong>${isBrand ? `House Signal (${esc(active.brand)})` : "Community Verdict"}:</strong>
+            <span class="rev-score">${pct}% positive</span>
+            <span class="muted">(n=${at.n} · ${esc(srcNote)})</span>
+            ${chips ? `<span class="rev-chips">${chips}</span>` : ""}
+          </div>
+          ${quote}
+        </div>
+      `;
+    }
+    return `
+      <div class="rev-strip">
+        <div class="rev-head">
+          <code class="cite-id cite-rev">[${esc(cid)}]</code>
+          <strong>Community Signal:</strong>
+          <span class="muted">Limited feedback (n=${at.n})</span>
+        </div>
+      </div>
+    `;
+  }
+
   function renderEntry(doc, scoreText) {
     const notes = [...(doc.top_notes || []), ...(doc.middle_notes || []), ...(doc.base_notes || [])].slice(0, 10);
     const idTag = doc.id ? `<code class="cite-id">[${esc(doc.id)}]</code> ` : "";
@@ -217,6 +264,7 @@
           ${notes.length ? ` · <strong>Notes:</strong> ${esc(notes.join(", "))}` : ""}
         </p>
         ${doc.description ? `<p class="wiki-entry-desc">${esc(doc.description.slice(0, 240))}${doc.description.length > 240 ? "…" : ""}</p>` : ""}
+        ${renderReviewBadge(doc)}
       </div>
     `;
   }
@@ -550,6 +598,15 @@
       renderCatalog();
     });
   }
+
+  fetch("review_cards.json")
+    .then((r) => (r.ok ? r.json() : null))
+    .then((rc) => {
+      if (rc && rc.perfumes) {
+        REVIEW_CARDS = { perfumes: rc.perfumes || {}, brands: rc.brands || {} };
+      }
+    })
+    .catch(() => {});
 
   fetch("perfumes_corpus.json")
     .then((r) => r.json())

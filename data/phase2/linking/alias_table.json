@@ -1,0 +1,825 @@
+{
+  "total_catalog_perfumes": 1496,
+  "total_brands": 161,
+  "total_perfume_aliases": 2987,
+  "brand_aliases": {
+    "yves saint laurent": [
+      "yves saint laurent",
+      "ysl"
+    ],
+    "guerlain": [
+      "guerlain"
+    ],
+    "tom ford": [
+      "tom ford",
+      "tf"
+    ],
+    "creed": [
+      "creed"
+    ],
+    "maison francis kurkdjian": [
+      "maison francis kurkdjian",
+      "mfk"
+    ],
+    "le labo": [
+      "le labo"
+    ],
+    "byredo": [
+      "byredo"
+    ],
+    "parfums de marly": [
+      "parfums de marly",
+      "pdm"
+    ],
+    "dior": [
+      "christian dior",
+      "dior"
+    ],
+    "initio parfums prives": [
+      "initio parfums prives",
+      "initio"
+    ],
+    "kilian paris": [
+      "kilian paris"
+    ],
+    "fr\u00e9d\u00e9ric malle": [
+      "fr\u00e9d\u00e9ric malle"
+    ],
+    "jo malone london": [
+      "jo malone london",
+      "jo malone"
+    ],
+    "giorgio armani": [
+      "giorgio armani",
+      "armani"
+    ],
+    "prada": [
+      "prada"
+    ],
+    "amouage": [
+      "amouage"
+    ],
+    "mugler": [
+      "thierry mugler",
+      "mugler"
+    ],
+    "viktor&rolf": [
+      "viktor&rolf"
+    ],
+    "herm\u00e8s": [
+      "herm\u00e8s"
+    ],
+    "kayali": [
+      "kayali"
+    ],
+    "maison margiela fragrances": [
+      "maison margiela fragrances"
+    ],
+    "montale": [
+      "montale"
+    ],
+    "versace": [
+      "versace"
+    ],
+    "mancera": [
+      "mancera"
+    ],
+    "valentino": [
+      "valentino"
+    ],
+    "lanc\u00f4me": [
+      "lanc\u00f4me"
+    ],
+    "nishane": [
+      "nishane"
+    ],
+    "tiziana terenzi": [
+      "tiziana terenzi"
+    ],
+    "lattafa": [
+      "lattafa"
+    ],
+    "armaf": [
+      "armaf"
+    ],
+    "carolina herrera": [
+      "carolina herrera"
+    ],
+    "afnan": [
+      "afnan"
+    ],
+    "givenchy": [
+      "givenchy"
+    ],
+    "chlo\u00e9": [
+      "chlo\u00e9"
+    ],
+    "gucci": [
+      "gucci"
+    ],
+    "burberry": [
+      "burberry"
+    ],
+    "diptyque": [
+      "diptyque"
+    ],
+    "jean paul gaultier": [
+      "jean paul gaultier",
+      "jpg"
+    ],
+    "bvlgari": [
+      "bvlgari"
+    ],
+    "hugo boss": [
+      "hugo boss"
+    ],
+    "montblanc": [
+      "mont blanc",
+      "montblanc"
+    ],
+    "ralph lauren": [
+      "ralph lauren"
+    ],
+    "issey miyake": [
+      "issey miyake"
+    ],
+    "kenzo": [
+      "kenzo"
+    ],
+    "moschino": [
+      "moschino"
+    ],
+    "rabanne": [
+      "rabanne"
+    ],
+    "nina ricci": [
+      "nina ricci"
+    ],
+    "roberto cavalli": [
+      "roberto cavalli"
+    ],
+    "davidoff": [
+      "davidoff"
+    ],
+    "salvatore ferragamo": [
+      "salvatore ferragamo"
+    ],
+    "trussardi": [
+      "trussardi"
+    ],
+    "elie saab": [
+      "elie saab"
+    ],
+    "dolce&gabbana": [
+      "dolce&gabbana"
+    ],
+    "narciso rodriguez": [
+      "narciso rodriguez"
+    ],
+    "calvin klein": [
+      "calvin klein"
+    ],
+    "marc jacobs": [
+      "marc jacobs"
+    ],
+    "loewe": [
+      "loewe"
+    ],
+    "michael kors": [
+      "michael kors"
+    ],
+    "cartier": [
+      "cartier"
+    ],
+    "floris london": [
+      "floris london"
+    ],
+    "lacoste": [
+      "lacoste"
+    ],
+    "memo paris": [
+      "memo paris"
+    ],
+    "etat libre d'orange": [
+      "etat libre d'orange"
+    ],
+    "ex nihilo": [
+      "ex nihilo"
+    ],
+    "annick goutal": [
+      "annick goutal"
+    ],
+    "azzaro": [
+      "azzaro"
+    ],
+    "tommy hilfiger": [
+      "tommy hilfiger"
+    ],
+    "james heeley": [
+      "james heeley"
+    ],
+    "acqua di parma": [
+      "acqua di parma",
+      "adp"
+    ],
+    "jovoy paris": [
+      "jovoy paris"
+    ],
+    "roja parfums": [
+      "roja parfums"
+    ],
+    "santa maria novella": [
+      "santa maria novella"
+    ],
+    "zoologist perfumes": [
+      "zoologist perfumes"
+    ],
+    "boucheron": [
+      "boucheron"
+    ],
+    "dsquared2": [
+      "dsquared2"
+    ],
+    "nicola\u00ef": [
+      "nicola\u00ef"
+    ],
+    "mati\u00e8re premi\u00e8re": [
+      "mati\u00e8re premi\u00e8re"
+    ],
+    "juliette has a gun": [
+      "juliette has a gun"
+    ],
+    "atelier cologne": [
+      "atelier cologne"
+    ],
+    "tauer perfumes": [
+      "tauer perfumes"
+    ],
+    "orto parisi": [
+      "orto parisi"
+    ],
+    "nasomatto": [
+      "nasomatto"
+    ],
+    "profumum roma": [
+      "profumum roma"
+    ],
+    "ormonde jayne": [
+      "ormonde jayne"
+    ],
+    "comme des gar\u00e7ons": [
+      "comme des gar\u00e7ons"
+    ],
+    "serge lutens": [
+      "serge lutens"
+    ],
+    "caron": [
+      "caron"
+    ],
+    "cacharel": [
+      "cacharel"
+    ],
+    "parfums dusita": [
+      "parfums dusita"
+    ],
+    "rasasi": [
+      "rasasi"
+    ],
+    "swiss arabian": [
+      "swiss arabian"
+    ],
+    "van cleef & arpels": [
+      "van cleef & arpels"
+    ],
+    "al haramain": [
+      "al haramain"
+    ],
+    "carner barcelona": [
+      "carner barcelona"
+    ],
+    "penhaligon's": [
+      "penhaligon's",
+      "penhaligons"
+    ],
+    "orientica": [
+      "orientica"
+    ],
+    "escentric molecules": [
+      "escentric molecules"
+    ],
+    "sisley": [
+      "sisley"
+    ],
+    "ajmal": [
+      "ajmal"
+    ],
+    "houbigant": [
+      "houbigant"
+    ],
+    "gisada": [
+      "gisada"
+    ],
+    "lalique": [
+      "lalique"
+    ],
+    "arabian oud": [
+      "arabian oud"
+    ],
+    "kenneth cole": [
+      "kenneth cole"
+    ],
+    "rochas": [
+      "rochas"
+    ],
+    "zadig & voltaire": [
+      "zadig & voltaire"
+    ],
+    "ariana grande": [
+      "ariana grande"
+    ],
+    "billie eilish": [
+      "billie eilish"
+    ],
+    "nautica": [
+      "nautica"
+    ],
+    "sol de janeiro": [
+      "sol de janeiro"
+    ],
+    "jennifer lopez": [
+      "jennifer lopez"
+    ],
+    "the different company": [
+      "the different company"
+    ],
+    "eisenberg": [
+      "eisenberg"
+    ],
+    "molinard": [
+      "molinard"
+    ],
+    "etro": [
+      "etro"
+    ],
+    "jean patou": [
+      "jean patou"
+    ],
+    "robert piguet": [
+      "robert piguet"
+    ],
+    "abercrombie & fitch": [
+      "abercrombie & fitch"
+    ],
+    "atelier des ors": [
+      "atelier des ors"
+    ],
+    "atkinsons": [
+      "atkinsons"
+    ],
+    "balmain": [
+      "balmain"
+    ],
+    "bentley": [
+      "bentley"
+    ],
+    "beyonc\u00e9": [
+      "beyonc\u00e9"
+    ],
+    "boadicea the victorious": [
+      "boadicea the victorious"
+    ],
+    "bond no. 9": [
+      "bond no. 9"
+    ],
+    "clinique": [
+      "clinique"
+    ],
+    "clive christian": [
+      "clive christian"
+    ],
+    "coach": [
+      "coach"
+    ],
+    "dunhill": [
+      "dunhill"
+    ],
+    "elizabeth arden": [
+      "elizabeth arden"
+    ],
+    "ellis brooklyn": [
+      "ellis brooklyn"
+    ],
+    "est\u00e9e lauder": [
+      "est\u00e9e lauder"
+    ],
+    "fragrance du bois": [
+      "fragrance du bois"
+    ],
+    "french avenue": [
+      "french avenue"
+    ],
+    "fugazzi": [
+      "fugazzi"
+    ],
+    "giardini di toscana": [
+      "giardini di toscana"
+    ],
+    "glossier": [
+      "glossier"
+    ],
+    "guess": [
+      "guess"
+    ],
+    "hollister": [
+      "hollister"
+    ],
+    "jaguar": [
+      "jaguar"
+    ],
+    "jimmy choo": [
+      "jimmy choo"
+    ],
+    "joop": [
+      "joop"
+    ],
+    "juicy couture": [
+      "juicy couture"
+    ],
+    "kajal": [
+      "kajal"
+    ],
+    "khadlaj": [
+      "khadlaj"
+    ],
+    "maison crivelli": [
+      "maison crivelli"
+    ],
+    "maison noir": [
+      "maison noir"
+    ],
+    "marc-antoine barrois": [
+      "marc-antoine barrois"
+    ],
+    "mercedes-benz": [
+      "mercedes-benz"
+    ],
+    "miu miu": [
+      "miu miu"
+    ],
+    "nabeel": [
+      "nabeel"
+    ],
+    "pantheon roma": [
+      "pantheon roma"
+    ],
+    "phlur": [
+      "phlur"
+    ],
+    "rayhaan": [
+      "rayhaan"
+    ],
+    "rihanna": [
+      "rihanna"
+    ],
+    "sospiro": [
+      "sospiro"
+    ],
+    "st\u00e9phane humbert lucas 777": [
+      "st\u00e9phane humbert lucas 777"
+    ],
+    "taylor swift": [
+      "taylor swift"
+    ],
+    "vilhelm parfumerie": [
+      "vilhelm parfumerie"
+    ],
+    "widian": [
+      "widian"
+    ],
+    "khuloud perfumes": [
+      "khuloud perfumes"
+    ]
+  },
+  "sample_aliases": [
+    {
+      "id": "PERF-0910",
+      "brand": "giorgio armani",
+      "alias": "giorgio armani emporio armani stronger with you absolutely",
+      "require_brand": false,
+      "is_nickname": false,
+      "len": 58
+    },
+    {
+      "id": "PERF-0608",
+      "brand": "van cleef & arpels",
+      "alias": "van cleef & arpels collection extraordinaire santal blanc",
+      "require_brand": false,
+      "is_nickname": false,
+      "len": 57
+    },
+    {
+      "id": "PERF-0911",
+      "brand": "giorgio armani",
+      "alias": "giorgio armani emporio armani stronger with you intensely",
+      "require_brand": false,
+      "is_nickname": false,
+      "len": 57
+    },
+    {
+      "id": "PERF-0490",
+      "brand": "acqua di parma",
+      "alias": "acqua di parma blu mediterraneo bergamotto di calabria",
+      "require_brand": false,
+      "is_nickname": false,
+      "len": 54
+    },
+    {
+      "id": "PERF-0318",
+      "brand": "maison margiela fragrances",
+      "alias": "maison margiela fragrances under the lemon trees",
+      "require_brand": false,
+      "is_nickname": false,
+      "len": 48
+    },
+    {
+      "id": "PERF-0617",
+      "brand": "acqua di parma",
+      "alias": "acqua di parma blu mediterraneo arancia di capri",
+      "require_brand": false,
+      "is_nickname": false,
+      "len": 48
+    },
+    {
+      "id": "PERF-0113",
+      "brand": "maison francis kurkdjian",
+      "alias": "maison francis kurkdjian gentle fluidity silver",
+      "require_brand": false,
+      "is_nickname": false,
+      "len": 47
+    },
+    {
+      "id": "PERF-0210",
+      "brand": "maison margiela fragrances",
+      "alias": "maison margiela fragrances springtime in a park",
+      "require_brand": false,
+      "is_nickname": false,
+      "len": 47
+    },
+    {
+      "id": "PERF-0912",
+      "brand": "giorgio armani",
+      "alias": "giorgio armani emporio armani stronger with you",
+      "require_brand": false,
+      "is_nickname": false,
+      "len": 47
+    },
+    {
+      "id": "PERF-1132",
+      "brand": "guerlain",
+      "alias": "guerlain aqua allegoria forte mandarine basilic",
+      "require_brand": false,
+      "is_nickname": false,
+      "len": 47
+    },
+    {
+      "id": "PERF-0088",
+      "brand": "maison margiela fragrances",
+      "alias": "maison margiela fragrances lazy sunday morning",
+      "require_brand": false,
+      "is_nickname": false,
+      "len": 46
+    },
+    {
+      "id": "PERF-0260",
+      "brand": "maison margiela fragrances",
+      "alias": "maison margiela fragrances when the rain stops",
+      "require_brand": false,
+      "is_nickname": false,
+      "len": 46
+    },
+    {
+      "id": "PERF-0909",
+      "brand": "giorgio armani",
+      "alias": "giorgio armani emporio armani because it's you",
+      "require_brand": false,
+      "is_nickname": false,
+      "len": 46
+    },
+    {
+      "id": "PERF-1008",
+      "brand": "clive christian",
+      "alias": "clive christian jump up and kiss me hedonistic",
+      "require_brand": false,
+      "is_nickname": false,
+      "len": 46
+    },
+    {
+      "id": "PERF-1251",
+      "brand": "maison margiela fragrances",
+      "alias": "maison margiela fragrances when the rain stops",
+      "require_brand": false,
+      "is_nickname": false,
+      "len": 46
+    },
+    {
+      "id": "PERF-1418",
+      "brand": "trussardi",
+      "alias": "trussardi behind the curtain piazza alla scala",
+      "require_brand": false,
+      "is_nickname": false,
+      "len": 46
+    },
+    {
+      "id": "PERF-1426",
+      "brand": "trussardi",
+      "alias": "trussardi the italian artists of via solferino",
+      "require_brand": false,
+      "is_nickname": false,
+      "len": 46
+    },
+    {
+      "id": "PERF-1438",
+      "brand": "valentino",
+      "alias": "valentino donna born in roma green stravaganza",
+      "require_brand": false,
+      "is_nickname": false,
+      "len": 46
+    },
+    {
+      "id": "PERF-0081",
+      "brand": "maison francis kurkdjian",
+      "alias": "maison francis kurkdjian gentle fluidity gold",
+      "require_brand": false,
+      "is_nickname": false,
+      "len": 45
+    },
+    {
+      "id": "PERF-1133",
+      "brand": "guerlain",
+      "alias": "guerlain aqua allegoria forte nerolia vetiver",
+      "require_brand": false,
+      "is_nickname": false,
+      "len": 45
+    },
+    {
+      "id": "PERF-1173",
+      "brand": "jean paul gaultier",
+      "alias": "jean paul gaultier scandal pour homme intense",
+      "require_brand": false,
+      "is_nickname": false,
+      "len": 45
+    },
+    {
+      "id": "PERF-1347",
+      "brand": "penhaligon's",
+      "alias": "penhaligon's the coveted duchess rose intense",
+      "require_brand": false,
+      "is_nickname": false,
+      "len": 45
+    },
+    {
+      "id": "PERF-1442",
+      "brand": "valentino",
+      "alias": "valentino uomo born in roma green stravaganza",
+      "require_brand": false,
+      "is_nickname": false,
+      "len": 45
+    },
+    {
+      "id": "PERF-1421",
+      "brand": "trussardi",
+      "alias": "trussardi limitless shopping via della spiga",
+      "require_brand": false,
+      "is_nickname": false,
+      "len": 44
+    },
+    {
+      "id": "PERF-0005",
+      "brand": "maison francis kurkdjian",
+      "alias": "maison francis kurkdjian baccarat rouge 540",
+      "require_brand": false,
+      "is_nickname": false,
+      "len": 43
+    },
+    {
+      "id": "PERF-0038",
+      "brand": "maison margiela fragrances",
+      "alias": "maison margiela fragrances by the fireplace",
+      "require_brand": false,
+      "is_nickname": false,
+      "len": 43
+    },
+    {
+      "id": "PERF-0623",
+      "brand": "acqua di parma",
+      "alias": "acqua di parma buongiorno gioco del destino",
+      "require_brand": false,
+      "is_nickname": false,
+      "len": 43
+    },
+    {
+      "id": "PERF-0853",
+      "brand": "armaf",
+      "alias": "armaf profumi d'art 03 legni dolci bruciati",
+      "require_brand": false,
+      "is_nickname": false,
+      "len": 43
+    },
+    {
+      "id": "PERF-0910",
+      "brand": "giorgio armani",
+      "alias": "emporio armani stronger with you absolutely",
+      "require_brand": false,
+      "is_nickname": false,
+      "len": 43
+    },
+    {
+      "id": "PERF-0916",
+      "brand": "giorgio armani",
+      "alias": "giorgio armani stronger with you absolutely",
+      "require_brand": false,
+      "is_nickname": false,
+      "len": 43
+    },
+    {
+      "id": "PERF-1156",
+      "brand": "initio parfums prives",
+      "alias": "initio parfums prives oud for greatness neo",
+      "require_brand": false,
+      "is_nickname": false,
+      "len": 43
+    },
+    {
+      "id": "PERF-1164",
+      "brand": "jean paul gaultier",
+      "alias": "jean paul gaultier la belle paradise garden",
+      "require_brand": false,
+      "is_nickname": false,
+      "len": 43
+    },
+    {
+      "id": "PERF-1246",
+      "brand": "maison margiela fragrances",
+      "alias": "maison margiela fragrances by the fireplace",
+      "require_brand": false,
+      "is_nickname": false,
+      "len": 43
+    },
+    {
+      "id": "PERF-1349",
+      "brand": "penhaligon's",
+      "alias": "penhaligon's the manoeuvres of the baroness",
+      "require_brand": false,
+      "is_nickname": false,
+      "len": 43
+    },
+    {
+      "id": "PERF-1394",
+      "brand": "st\u00e9phane humbert lucas 777",
+      "alias": "st\u00e9phane humbert lucas 777 lady white snake",
+      "require_brand": false,
+      "is_nickname": false,
+      "len": 43
+    },
+    {
+      "id": "PERF-0071",
+      "brand": "initio parfums prives",
+      "alias": "initio parfums prives absolute aphrodisiac",
+      "require_brand": false,
+      "is_nickname": false,
+      "len": 42
+    },
+    {
+      "id": "PERF-0248",
+      "brand": "jo malone london",
+      "alias": "jo malone london nectarine blossom & honey",
+      "require_brand": false,
+      "is_nickname": false,
+      "len": 42
+    },
+    {
+      "id": "PERF-0616",
+      "brand": "acqua di parma",
+      "alias": "acqua di parma arancia di capri la riserva",
+      "require_brand": false,
+      "is_nickname": false,
+      "len": 42
+    },
+    {
+      "id": "PERF-0622",
+      "brand": "acqua di parma",
+      "alias": "acqua di parma buongiorno dolce far niente",
+      "require_brand": false,
+      "is_nickname": false,
+      "len": 42
+    },
+    {
+      "id": "PERF-0630",
+      "brand": "acqua di parma",
+      "alias": "acqua di parma gelsomino a freddo ambrosia",
+      "require_brand": false,
+      "is_nickname": false,
+      "len": 42
+    }
+  ]
+}

@@ -799,6 +799,53 @@ input:focus {
   line-height: 1.5;
 }
 
+/* Community Review Verdict Strip */
+.cite-rev {
+  background: rgba(92, 131, 105, 0.24) !important;
+  color: #cfe6d6 !important;
+  border-color: rgba(122, 166, 137, 0.45) !important;
+}
+.rev-strip {
+  margin-top: 9px;
+  padding: 8px 11px;
+  border-radius: var(--radius-sm);
+  background: rgba(92, 131, 105, 0.13);
+  border: 1px solid rgba(122, 166, 137, 0.30);
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--ink-primary);
+}
+.rev-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.rev-score {
+  color: #a9d9b7;
+  font-weight: 700;
+}
+.rev-chips {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-left: 2px;
+}
+.rev-chip {
+  font-size: 11px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(122, 166, 137, 0.32);
+  color: var(--bg-sand);
+}
+.rev-quote {
+  margin-top: 5px;
+  font-size: 12px;
+  color: var(--ink-secondary);
+  font-style: italic;
+}
+
 .wiki-footer {
   margin-top: 20px;
   font-size: 12px;
