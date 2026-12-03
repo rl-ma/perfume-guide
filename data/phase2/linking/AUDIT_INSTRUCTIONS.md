@@ -2,7 +2,7 @@
 
 Thanks for helping check our perfume review linker!  
 **Time needed:** ~25–35 minutes (about 10–15 seconds per row).  
-**File to edit:** `entity_link_audit_150.csv`
+**File to edit:** `entity_link_audit_150_reviewer.xlsx` *(works in both Excel and Google Sheets, with dropdown menus and an auto-updating scorecard tab; raw CSV is also kept in `entity_link_audit_150.csv`)*
 
 ---
 
@@ -15,32 +15,28 @@ Before we show these community review stats inside PerfumePedia's AI Advisor, we
 
 ---
 
-## Step 1 — Open the Spreadsheet
+## Step 1 — Open the Workbook
 
-1. Open **`entity_link_audit_150.csv`** in **Excel** or **Google Sheets**.
-2. Turn on **Freeze Top Row** (`View → Freeze → 1 row`).
-3. Turn on **Text Wrapping** for columns **`parent_title`** and **`text_snippet`** so you can read the full text comfortably.
+1. Open **`entity_link_audit_150_reviewer.xlsx`** in **Excel** or **Google Sheets** (`File → Import` or upload to Google Drive).
+2. Technical columns are already removed, text wrapping and frozen headers are already set, and the **3 columns you fill in (`H`, `I`, `J`) are highlighted in light cream**.
 
 ---
 
-## Step 2 — Only Focus on 6 Columns
+## Step 2 — Only Focus on the Cream Columns (`H`, `I`, `J`)
 
-You can ignore technical columns like `split`, `item_id`, `created_at`, `season`, and `confidence`.  
-For each row, just read these **4 input columns**:
+For each row on the **`Audit (150 Rows)`** tab, read:
+- **`Video / Post Title`** — YouTube video title or Reddit post title (context).
+- **`Comment / Post Text`** — the actual comment or post written by the user.
+- **`System Decision`** — `catalog_match`, `out_of_catalog_perfume`, or `not_a_perfume`.
+- **`Matched Perfume(s) / Brand(s)`** — exact perfume name(s) or brand(s) matched.
 
-| Column | What it shows |
+Then fill in the **3 cream columns**:
+
+| Column | What to do |
 |---|---|
-| **`parent_title`** | The YouTube video title or Reddit post title (gives context for short comments). |
-| **`text_snippet`** | The actual comment or post text written by the user. |
-| **`link_class`** | What our system decided: `catalog_match`, `out_of_catalog_perfume`, or `not_a_perfume`. |
-| **`linked_perfume_names`** *(and `linked_brands`)* | The exact perfume name(s) or brand(s) our system matched. |
-
-Then fill in the **2 blank columns** at the far right:
-
-| Column to fill | What to enter |
-|---|---|
-| **`human_correct_1_or_0`** | Type **`1`** if the match is right, or **`0`** if it's wrong. |
-| **`human_notes`** | Leave blank if you typed `1`. If you typed `0`, write a short tag + reason (see below). |
+| **`Correct? (1 or 0)`** (Col `H`) | Use the **dropdown** to pick **`1`** (correct) or **`0`** (wrong). |
+| **`Error Tag (if 0)`** (Col `I`) | Leave blank if `1`. If `0`, use the **dropdown** (`false_phrase`, `wrong_flanker`, `listicle_mismatch`, `missed_alias`, `wrong_brand`, `other`). |
+| **`Optional Notes`** (Col `J`) | Optional short note (e.g., which nickname was missed or what phrase caused the error). |
 
 ---
 
