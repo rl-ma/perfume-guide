@@ -482,14 +482,32 @@ def main() -> None:
         "out_of_catalog": 30,
         "not_a_perfume": 20,
     }
+    id_to_label = {
+        d["id"]: f"{d.get('brand', '').strip()} — {d.get('name', '').strip()}"
+        for d in docs
+    }
     audit_rows = []
     for bname, q in quotas.items():
         pool = audit_buckets.get(bname, [])
         rng.shuffle(pool)
         for item in pool[:q]:
+            pids = [p for p in (item.get("linked_perfume_ids") or "").split("|") if p]
+            pnames = " | ".join(id_to_label.get(p, p) for p in pids)
             audit_rows.append({
                 "audit_bucket": bname,
-                **item,
+                "split": item["split"],
+                "source": item["source"],
+                "item_id": item["item_id"],
+                "created_at": item["created_at"],
+                "season": item["season"],
+                "link_class": item["link_class"],
+                "linked_perfume_ids": item["linked_perfume_ids"],
+                "linked_perfume_names": pnames,
+                "linked_brands": item["linked_brands"],
+                "match_source": item["match_source"],
+                "confidence": item["confidence"],
+                "parent_title": item["parent_title"],
+                "text_snippet": item["text_snippet"],
                 "human_correct_1_or_0": "",
                 "human_notes": "",
             })
