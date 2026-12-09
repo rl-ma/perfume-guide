@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PerfumePedia — Deliverable 2: Complete Prompt Log</title>
+  <style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+  :root {
+    --ink: #1f1a17;
+    --muted: #5a524c;
+    --dark: #241c18;
+    --sage: #3f624a;
+    --sage-soft: #edf4ef;
+    --sand: #f7f4ef;
+    --gold: #9a6b2f;
+    --border: #ddd5cb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 28px 18px 48px;
+    background: #ece8e1;
+    color: var(--ink);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 13.5px;
+    line-height: 1.56;
+    -webkit-font-smoothing: antialiased;
+  }
+  .doc {
+    max-width: 840px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 12px 36px rgba(36, 28, 24, 0.10);
+    padding: 40px 46px 46px;
+  }
+  .banner {
+    background: var(--sand);
+    border: 1px solid var(--border);
+    border-left: 6px solid var(--sage);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 22px;
+  }
+  .banner h1 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 28px;
+    line-height: 1.18;
+    margin: 0 0 6px;
+    color: var(--dark);
+  }
+  .banner .sub {
+    color: var(--muted);
+    font-size: 12.8px;
+    margin: 0 0 6px;
+  }
+  .banner .links {
+    font-size: 12px;
+    color: var(--sage);
+    font-weight: 600;
+  }
+  .banner .links a { color: var(--sage); text-decoration: none; }
+  .banner .links a:hover { text-decoration: underline; }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 16px 0 22px;
+  }
+  .kpi {
+    background: var(--sage-soft);
+    border: 1px solid #c9ddcf;
+    border-radius: 8px;
+    padding: 11px 12px;
+    text-align: center;
+  }
+  .kpi .val {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--sage);
+    line-height: 1.15;
+  }
+  .kpi .lbl {
+    font-size: 10.8px;
+    color: var(--muted);
+    margin-top: 3px;
+    font-weight: 600;
+  }
+  h2 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 21px;
+    color: var(--dark);
+    margin: 24px 0 10px;
+    padding-bottom: 5px;
+    border-bottom: 2px solid var(--sage);
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 14px;
+    color: var(--sage);
+    margin: 16px 0 6px;
+    font-weight: 700;
+    page-break-after: avoid;
+  }
+  p { margin: 0 0 10px; }
+  ul, ol { margin: 0 0 12px; padding-left: 20px; }
+  li { margin-bottom: 6px; }
+  code {
+    background: #f3efe9;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 12px;
+    color: #5b3b16;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 16px;
+    font-size: 12.2px;
+    page-break-inside: avoid;
+  }
+  th {
+    background: var(--dark);
+    color: #f8f4ee;
+    text-align: left;
+    padding: 8px 10px;
+    font-weight: 600;
+  }
+  td {
+    border: 1px solid var(--border);
+    padding: 7px 10px;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: #faf8f5; }
+  tr.highlight td { background: var(--sage-soft); font-weight: 700; }
+  figure {
+    margin: 14px 0 18px;
+    text-align: center;
+    page-break-inside: avoid;
+  }
+  figure img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #fff;
+    padding: 4px;
+  }
+  figcaption {
+    font-size: 11.5px;
+    color: var(--muted);
+    font-style: italic;
+    margin-top: 6px;
+  }
+  .callout {
+    background: var(--sand);
+    border-left: 4px solid var(--gold);
+    padding: 10px 14px;
+    border-radius: 0 6px 6px 0;
+    margin: 12px 0 14px;
+    font-size: 12.5px;
+  }
+  .phase-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+  .p1 { background: #e8efe9; color: #2b5438; border: 1px solid #bfd4c4; }
+  .p2 { background: #f6ede0; color: #7a4f1d; border: 1px solid #e1caa6; }
+  .p3 { background: #eae8f5; color: #3d3478; border: 1px solid #cbc5e8; }
+  .exchange {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 13px 16px;
+    margin: 12px 0 16px;
+    background: #fff;
+    page-break-inside: avoid;
+  }
+  .exchange-title {
+    font-weight: 700;
+    font-size: 13.5px;
+    color: var(--dark);
+    margin-bottom: 8px;
+  }
+  .msg-user {
+    background: #f6f2ec;
+    border-left: 3px solid var(--gold);
+    padding: 8px 12px;
+    border-radius: 0 6px 6px 0;
+    margin: 6px 0;
+    font-size: 12.6px;
+  }
+  .msg-ai {
+    background: var(--sage-soft);
+    border-left: 3px solid var(--sage);
+    padding: 8px 12px;
+    border-radius: 0 6px 6px 0;
+    margin: 6px 0;
+    font-size: 12.6px;
+  }
+  .msg-impact {
+    margin-top: 7px;
+    font-size: 12.2px;
+    color: var(--muted);
+  }
+  .msg-impact strong { color: var(--dark); }
+  .page-break { page-break-before: always; }
+  .footnote { font-size: 11.5px; color: var(--muted); margin-top: -8px; margin-bottom: 12px; }
+  @media print {
+    @page { size: letter; margin: 0.5in 0.55in; }
+    body { background: #fff; padding: 0; font-size: 11.4px; line-height: 1.44; }
+    .doc { box-shadow: none; border-radius: 0; padding: 0; max-width: 100%; }
+    .banner { padding: 14px 18px; margin-bottom: 14px; }
+    .banner h1 { font-size: 22px; }
+    h2 { font-size: 17px; margin: 15px 0 7px; }
+    h3 { font-size: 12.2px; margin: 11px 0 4px; }
+    .kpi .val { font-size: 16px; }
+    table { font-size: 10.6px; margin: 8px 0 11px; }
+    th, td { padding: 5px 7px; }
+    figure img { max-height: 2.35in; }
+  }
+</style>
+</head>
+<body>
+  <main class="doc">
+    
+<header class="banner">
+  <h1>Deliverable 2 — Complete LLM &amp; AI Prompt Log</h1>
+  <p class="sub">PerfumePedia: Grounded Fragrance Discovery &amp; Social Buyer Intelligence &nbsp;|&nbsp; McGill MMA INSY 669 / 670 (Group 15)</p>
+  <p class="sub"><strong>Team:</strong> Ruilei Ma &nbsp;|&nbsp; Quanlong Jiang &nbsp;|&nbsp; Asad Nadeem &nbsp;|&nbsp; Jingyu Wu &nbsp;|&nbsp; Antonin Laferrière-Mailfait</p>
+</header>
+
+<p>This log captures our complete, chronological human&ndash;AI collaboration across <strong>six project stages</strong> — from initial problem framing and data-source discovery through model training, UI/UX engineering, Phase 2 active learning and reranker fine-tuning, and Phase 3 moonshots — alongside our <strong>production LLM system prompts</strong>. Each entry lists the prompt text, a summary of generated output, and its concrete project contribution.</p>
+
+<!-- ══════════ STAGE 1: PROBLEM DEFINITION & ARCHITECTURE ══════════ -->
+<h2><span class="phase-badge p1">Phase 1</span> Stage 1 — Problem Definition &amp; Architecture Planning</h2>
+
+<div class="exchange">
+  <div class="exchange-title">1.1 End-to-End Scope, Public Fragrance Databases &amp; Rubric Alignment (Turns 0, 40, 51, 53)</div>
+  <div class="msg-user"><strong>User Prompt:</strong> <em>"My plan is to have a workable demo with a front end and back end. Check if there's any public database for perfume reviews and lists... Validate this against our analysis and let me know if the data source claim makes sense... Review again on the proposal using the grading guide... Give me a gap analysis, and I'm planning to find a more powerful model than Qwen 2.5."</em></div>
+  <div class="msg-ai"><strong>Summary of Generated Output:</strong> Audited public CC BY 4.0 fragrance catalogs (<code>Scento</code> + <code>Khuloud</code>, <code>1,496</code> SKUs), mapped the project against the INSY 669/670 rubric (30% novelty, 30% analytical rigor, 30% tool quality &amp; tuning, 10% proposal), and proposed upgrading from <code>Qwen2.5</code> to a 3-stage <code>BAAI/bge-m3</code> + <code>bge-reranker-v2-m3</code> + <code>Qwen3</code> architecture.</div>
+  <div class="msg-impact"><strong>Contribution to Project:</strong> Established the dual-layer architecture (verified product catalog + social review analytics) and defined our Generative Engine Optimization (GEO) retail problem statement.</div>
+</div>
+
+<div class="exchange">
+  <div class="exchange-title">1.2 Multilingual Embeddings vs. Direct Translation Debate (Turns 47 &rarr; 49)</div>
+  <div class="msg-user"><strong>User Prompt:</strong> <em>"From a text analytics perspective, it might not be the best choice to translate languages directly since the meanings might be twisted... Keep the report English only, but on the side I want to benchmark the performance between translate and multilingual embedding models."</em></div>
+  <div class="msg-ai"><strong>Summary of Generated Output:</strong> Designed a controlled 60-query cross-lingual experiment comparing query translation (<code>Qwen2.5-1.5B</code> / <code>Qwen3-4B</code>) against native multilingual dense retrieval (<code>BAAI/bge-m3</code> and <code>Qwen3-Embedding-4B + bge-reranker-v2-m3</code>) on native Chinese fragrance queries.</div>
+  <div class="msg-impact"><strong>Contribution to Project:</strong> Proved native multilingual retrieval hits <strong>100.0% R@5 / 0.920 MRR@5 / 100% Abstention</strong> in <code>138.4 ms</code> without translation drift — anchoring PerfumePedia's bilingual EN+ZH RAG advisor.</div>
+</div>
+
+<!-- ══════════ STAGE 2: DATA COLLECTION & ANTI-LEAKAGE ══════════ -->
+<h2><span class="phase-badge p1">Phase 1</span> Stage 2 — Data Collection, Cleaning &amp; Anti-Leakage Splits</h2>
+
+<div class="exchange">
+  <div class="exchange-title">2.1 Reddit API Shutdown Pivot &amp; Broad YouTube Video Sampling (Turns 65, 69, 75)</div>
+  <div class="msg-user"><strong>User Prompt:</strong> <em>"Reddit just shut its public API on Oct 31, is there another way? ... Include additional subreddits in Arctic Shift, and let me know where to start to fetch YouTube comments... Find 100 fragrance review videos — focus on recommendations for newbies, special occasions, and best fragrances to avoid narrow single-fragrance comment bias."</em></div>
+  <div class="msg-ai"><strong>Summary of Generated Output:</strong> Pivoted Reddit collection to the open <strong>Arctic Shift Archive API</strong> across 5 fragrance subreddits (<code>r/fragrance</code>, <code>r/Perfumes</code>, <code>r/fragranceclones</code>, <code>r/FemFragLab</code>, <code>r/DesiFragranceAddicts</code>) and built the YouTube Data API v3 comment collector across broad discovery and regret videos (<code>9,897</code> Phase 1 rows).</div>
+  <div class="msg-impact"><strong>Contribution to Project:</strong> Unblocked compliant multi-platform social data collection and ensured broad market coverage rather than fanboy bias from single-bottle videos.</div>
+</div>
+
+<div class="exchange">
+  <div class="exchange-title">2.2 Leakage-Safe Splitting, Character Noise &amp; Hashed Author IDs (Turns 147, 157, 159, 161, 180)</div>
+  <div class="msg-user"><strong>User Prompt:</strong> <em>"Continue with cleaning and dedupes, then split into test, validation, and train — take care of data leakage on the user and the time... Explain the 70/15/15 split rather than 60/20/20... What's the char noise?... Add the hashed_id, rerun data collection, then do the split again... What if we use a stratified split?"</em></div>
+  <div class="msg-ai"><strong>Summary of Generated Output:</strong> Explained why stratified random splits leak future trends and repeat authors across train/test, implemented SHA-256 <code>author_id</code> hashing, removed URLs/handles/character artifacts, and enforced strictly chronological, user-disjoint <code>70/15/15</code> splits.</div>
+  <div class="msg-impact"><strong>Contribution to Project:</strong> Established rigorous anti-leakage hygiene that later exposed seasonal drift (<code>9.2% &rarr; 4.0%</code> complaint shift) and motivated our Phase 2 5-year walk-forward splits.</div>
+</div>
+
+<div class="page-break"></div>
+
+<!-- ══════════ STAGE 3: MODEL TRAINING, TUNING & LLM ANNOTATION ══════════ -->
+<h2><span class="phase-badge p1">Phase 1</span> Stage 3 — Model Exploration, Hyperparameter Tuning &amp; LLM Annotation</h2>
+
+<div class="exchange">
+  <div class="exchange-title">3.1 Broad Model Benchmarking, SMOTE &amp; GPU Annotation Strategy (Turns 202, 412, 444, 586, 759)</div>
+  <div class="msg-user"><strong>User Prompt:</strong> <em>"Try SMOTE for KNN, try Naive Bayes, try deep learning methods, try ensemble methods... Does oversampling the minority class help with performance?... Try with a more advanced model like Qwen3-4B... I can get a G4 or A100 GPU — what other models can I use for annotation?"</em></div>
+  <div class="msg-ai"><strong>Summary of Generated Output:</strong> Executed a controlled 9-model benchmark (<code>TF-IDF LogReg</code>, <code>Linear SVM</code>, <code>Random Forest</code>, <code>Neural Network (MLP)</code>, <code>KNN</code>, <code>Naive Bayes</code>, <code>DistilBERT</code>, <code>MiniLM</code>, <code>SetFit BGE-large</code>) with hyperparameter tuning and class-imbalance testing; designed the Colab A100 3-teacher ensemble (<code>Qwen3-30B-A3B-FP8</code> + <code>Mistral-Small-24B</code> + <code>Qwen2.5-72B-AWQ</code>) and BERTopic vs. LDA comparison (<code>26.6%</code> spam isolated).</div>
+  <div class="msg-impact"><strong>Contribution to Project:</strong> Delivered full hyperparameter-tuning evidence across classical, neural, and transformer families and proved that 3-teacher LLM distillation outperforms naive SMOTE oversampling on noisy text.</div>
+</div>
+
+<div class="exchange">
+  <div class="exchange-title">3.2 Production LLM Prompts: Brand/4-Aspect Extraction &amp; 72B Faithfulness Judge</div>
+  <div class="msg-user"><strong>Aspect Prompt (<code>Qwen3-30B-A3B-FP8</code>):</strong> <em>"Extract all perfume brands mentioned in the comment and score sentiment (positive, negative, neutral, not_mentioned) across four aspects: scent, longevity, projection, price_value. Output strict JSON."</em><br/><br/><strong>Judge Prompt (<code>Qwen2.5-72B-Instruct-AWQ</code>):</strong> <em>"Given the query, retrieved catalog evidence, and assistant answer, score: faithful (0/1), citation_accurate (0/1), abstained_correctly (0/1), and helpfulness (1–5). Output strict JSON."</em></div>
+  <div class="msg-ai"><strong>Summary of Generated Output:</strong> Aspect extraction over <code>9,897</code> comments (<code>2,635</code> brand mentions) exposed the Luxury vs. Clone value inversion (Dior <code>28.6%</code>, Chanel <code>25.0%</code>, Creed <code>12.5%</code> vs. Lattafa <code>100%</code> value/longevity). The 72B Judge verified <strong>96.0% Faithfulness</strong>, <strong>100.0% Citations</strong>, <strong>100.0% Abstention</strong>, and <strong>4.15/5 Helpfulness</strong>.</div>
+  <div class="msg-impact"><strong>Contribution to Project:</strong> Produced our centerpiece commercial finding (Figure 1) and an objective automated QA gate for our grounded RAG system.</div>
+</div>
+
+<!-- ══════════ STAGE 4: UI/UX, WEBSITE & PRESENTATION ══════════ -->
+<h2><span class="phase-badge p1">Phase 1</span> Stage 4 — UI/UX Redesign, Live Bilingual RAG &amp; Presentation Polish</h2>
+
+<div class="exchange">
+  <div class="exchange-title">4.1 Luxury Editorial UI Redesign, Mobile Optimization &amp; Interactive Advisor UX (Turns 520, 1056, 1167, 1445, 1558, 1633)</div>
+  <div class="msg-user"><strong>User Prompt:</strong> <em>"Standardize all names of the product to PerfumePedia... Change the UI inspired by this [espresso/champagne-sand/sage aesthetic]... Make the pipeline in 1 line and enable sending messages with Enter... For the agent to reply and ask clarifying questions (notes or occasion), what's the quickest way?... Optimize for mobile and add a hamburger menu on the frozen banner."</em></div>
+  <div class="msg-ai"><strong>Summary of Generated Output:</strong> Redesigned <code>docs/index.html</code>, <code>styles.css</code>, and <code>app.js</code> into an editorial luxury web app with responsive mobile drawer navigation, stacked catalog cards, single-line pipeline strip, Enter-to-send, queue/abort controls, and clarifying follow-up memory in <code>serve_colab_rag_api.py</code>.</div>
+  <div class="msg-impact"><strong>Contribution to Project:</strong> Transformed a prototype script into a polished, mobile-ready live product at https://rl-ma.github.io/perfume-guide/.</div>
+</div>
+
+<div class="exchange">
+  <div class="exchange-title">4.2 Live RAG Debugging, Chinese Abstention Fix, CV Footnotes &amp; Slide Review (Turns 1251, 1280, 1643, 1669, 1691, 1693, 1711)</div>
+  <div class="msg-user"><strong>User Prompt:</strong> <em>"With Lattafa removed how is this graph going to change?... Deck done, check if this makes sense... The model response to the Chinese example question is abstention, why?... Include all model and hyperparameter tuning metrics on the website... Why is there some CV missing? Add an asterisk at the bottom explaining why... For the RAG, do we set the temperature?"</em></div>
+  <div class="msg-ai"><strong>Summary of Generated Output:</strong> Fixed Chinese over-abstention via <code>ZH_HINTS</code> + calibrated CJK floor (<code>0.001</code>), verified deterministic decoding (<code>do_sample=False</code>, temp=0), populated all 8 Analytics tables with explicit <code>*</code> footnotes for non-applicable CV cells, and audited the 10-slide Canva deck.</div>
+  <div class="msg-impact"><strong>Contribution to Project:</strong> Ensured full scientific transparency on the live Analytics tab and reliable bilingual live-demo behavior.</div>
+</div>
+
+<div class="page-break"></div>
+
+<!-- ══════════ STAGE 5: PHASE 2 ACTIVE LEARNING, AUDIT & FINE-TUNING ══════════ -->
+<h2><span class="phase-badge p2">Phase 2</span> Stage 5 — Multi-Season Active Learning, Metadata Recovery, Audit &amp; Fine-Tuning</h2>
+
+<div class="exchange">
+  <div class="exchange-title">5.1 5-Year Multi-Season Expansion &amp; 3-Teacher Active Learning (Turns 831, 939)</div>
+  <div class="msg-user"><strong>User Prompt:</strong> <em>"F1 is still low, meaning the model still fell short without active learning... What if the dataset could be 3+ years?"</em><br/><br/><strong>3-Teacher Active-Learning Prompt:</strong> <em>"Classify whether this comment expresses a negative product complaint (weak longevity, cloying, synthetic, overpriced, blind-buy regret, reformulation). Return 1 for complaint, 0 otherwise. Output ONLY JSON."</em></div>
+  <div class="msg-ai"><strong>Summary of Generated Output:</strong> Built the 5-year, <code>57,700</code>-row user-disjoint multi-season dataset (<code>scripts/09</code>–<code>11</code>) and ran Round-2 uncertainty sampling (<code>p &isin; [0.25, 0.75]</code>) with 3-teacher labeling (<code>scripts/12</code>), enriching minority density <strong>7.4&times;</strong> (<code>10.2% &rarr; 75.4%</code>).</div>
+  <div class="msg-impact"><strong>Contribution to Project:</strong> Lifted <code>SetFit BGE-large</code> locked <code>test_2026</code> F1 from <strong>0.4444 &rarr; 0.7939</strong> (Summer <code>0.9286</code>, Fall <code>0.8108</code>, Winter <code>0.7568</code>, Spring <code>0.6897</code>).</div>
+</div>
+
+<div class="exchange">
+  <div class="exchange-title">5.2 Connecting Reviews to RAG, Architectural Critique &amp; 99.99% Metadata Recovery (Turns 1727, 1731, 1734)</div>
+  <div class="msg-user"><strong>User Prompt:</strong> <em>"For Phase 2, add the connection between RAG and the reviews to pull more info, and include RAG fine-tuning as well (show me a roadmap first)... Review these architectural critiques [entity-linking ambiguity, dropped YouTube video_id, platform shift 29%&rarr;79%, temporal snapshots]."</em></div>
+  <div class="msg-ai"><strong>Summary of Generated Output:</strong> Designed the 4-step <strong>Community Evidence Layer</strong> (<code>scripts/13</code>–<code>17</code>) instead of naive prompt stuffing: recovered <strong>57,693 / 57,700 (99.99%)</strong> parent titles (<code>32,722</code> YouTube + <code>24,971</code> Reddit), built a 3-way entity linker, and aggregated dual-snapshot Review Cards (<code>2025-11-30</code> &amp; <code>2026-12-01</code>) with Wilson 95% CIs and 50/50 source-mix adjustment.</div>
+  <div class="msg-impact"><strong>Contribution to Project:</strong> Eliminated naive substring pollution and platform-shift bias while turning 32.7k short YouTube comments into linkable community evidence.</div>
+</div>
+
+<div class="exchange">
+  <div class="exchange-title">5.3 Teammate 150-Row Manual Audit Workbook &amp; Linker Precision Patching (Turns 1844, 1850, 1871, 1904)</div>
+  <div class="msg-user"><strong>User Prompt:</strong> <em>"What about the active learning and the 150 rows?... I need a step-by-step guide since I'm handing it to someone else... Add a dropdown selection for the error tags column in a separate file and remove technical columns... Here's the 150 manual review."</em></div>
+  <div class="msg-ai"><strong>Summary of Generated Output:</strong> Built <code>entity_link_audit_150_reviewer.xlsx</code> with human-readable perfume names, dropdown menus, and auto-updating precision formulas. After receiving the 150 graded rows, identified 11 snippet-truncation artifacts + 4 real error classes (listicle video titles, note/common-word collisions, multi-word flanker collapse, missed aliases), patched <code>scripts/14</code>, and verified <strong>18/19 audited error cases fixed</strong> (pruning <code>2,907</code> noisy links).</div>
+  <div class="msg-impact"><strong>Contribution to Project:</strong> Produced <code>14,295</code> high-precision matches feeding <strong>703 perfume Review Cards</strong> + <strong>148 brand cards</strong> in <code>docs/review_cards.json</code>.</div>
+</div>
+
+<div class="exchange">
+  <div class="exchange-title">5.4 Colab CLI Fine-Tuning (A100 &rarr; L4 Pivot) &amp; Dual-Evidence Grounded RAG Prompt (Turns 1930, 1960)</div>
+  <div class="msg-user"><strong>User Prompt:</strong> <em>"Run using the colab CLI, try to grab an A100, retry if unavailable... [after A100 503] ... turn to L4."</em><br/><br/><strong>Production Dual-Evidence RAG Prompt (<code>Qwen3-4B</code>):</strong> <em>"Recommend ONLY perfumes in VERIFIED CATALOG EVIDENCE with exact [PERF-XXXX] IDs. Keep catalog facts ([PERF-XXXX]) and community opinions ([REV-XXXX]/[BRAND-XXXX]) visibly separate. NEVER invent percentages, review counts, return windows, shipping promises, or medical/allergy guarantees."</em></div>
+  <div class="msg-ai"><strong>Summary of Generated Output:</strong> Fine-tuned <code>BAAI/bge-reranker-v2-m3</code> on <code>6,653</code> hard negatives on Colab L4 (<strong>80.95% &rarr; 99.59%</strong> val acc) and ran the 3-Arm 50-query eval (<code>scripts/17</code>): Citation Validity rose <strong>78.0% &rarr; 98.0%</strong>, Numeric Grounding &amp; Abstention hit <strong>100.0%</strong>, and retrieval sped up <strong>4&times; (83.5 ms)</strong>.</div>
+  <div class="msg-impact"><strong>Contribution to Project:</strong> Empirically proved Review Cards + fine-tuned cross-encoder + <code>&lt;2 ms</code> verifier achieve production reliability without decoder QLoRA.</div>
+</div>
+
+<!-- ══════════ STAGE 6: PHASE 3 MOONSHOTS ══════════ -->
+<h2><span class="phase-badge p3">Moonshot</span> Stage 6 — Visual Intelligence, Social Networks &amp; GraphRAG / KAG</h2>
+
+<div class="exchange">
+  <div class="exchange-title">6.1 Multimodal Brand Imagery, Social/Creator Networks &amp; GraphRAG / KAG (Turns 1885, 1895, 2040)</div>
+  <div class="msg-user"><strong>User Prompt:</strong> <em>"In a separate file start noting moonshot ideas for image (brand image, marketing image, Instagram post) &amp; network analysis (Reddit group, YouTube audience)... Explore the option of using GraphRAG and KAG in the moonshot... Add more explanations on what commercial value this will bring to the vendors."</em></div>
+  <div class="msg-ai"><strong>Summary of Generated Output:</strong> Authored <code>research_notes/10_moonshot_vision_image_and_network.md</code> detailing visual <em>Ad Promise vs. Buyer Reality</em> audits (<code>SigLIP</code> / <code>Qwen2.5-VL</code>), Reddit/YouTube clone-displacement &amp; creator hype-bias networks, and a routed <strong>Vector + LightRAG + NetworkX Mini-KAG</strong> architecture, explicitly tied to vendor ad-spend ROI, influencer ROI, 30–90 day inventory timing, and return-rate reduction.</div>
+  <div class="msg-impact"><strong>Contribution to Project:</strong> Grounded Section 6.2 of the Written Report in actionable retail strategy and concrete Phase 3 architectures.</div>
+</div>
+
+  </main>
+</body>
+</html>
