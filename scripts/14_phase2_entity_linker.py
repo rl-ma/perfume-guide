@@ -73,6 +73,9 @@ BRAND_ALIASES: dict[str, list[str]] = {
     "chanel": ["chanel"],
     "guerlain": ["guerlain"],
     "hermes": ["hermes", "hermès"],
+    "ariana grande": ["ariana grande", "arianna grande"],
+    "joop!": ["joop!", "joop"],
+    "lancome": ["lancome", "lancôme"],
     "prada": ["prada"],
     "versace": ["versace"],
     "valentino": ["valentino"],
@@ -130,6 +133,20 @@ PERFUME_NICKNAMES: list[tuple[str, str, str]] = [
     ("naxos", "xerjoff", "naxos"),
     ("khamrah", "lattafa", "khamrah"),
     ("asad", "lattafa", "asad"),
+    ("one million lucky", "rabanne", "1 million lucky"),
+    ("1 million lucky", "rabanne", "1 million lucky"),
+    ("infusion d'iris", "prada", "infusions iris"),
+    ("infusion diris", "prada", "infusions iris"),
+    ("joop homme", "joop", "homme"),
+    ("joop! homme", "joop", "homme"),
+    ("faranheit", "dior", "fahrenheit"),
+    ("prada paradoxe", "prada", "paradoxe"),
+    ("prada paradox", "prada", "paradoxe"),
+    ("i want choo", "jimmy choo", "i want choo"),
+    ("blooming bouquet", "dior", "blooming bouquet"),
+    ("gentleman reserve privee", "givenchy", "reserve privee"),
+    ("ariana grande rem", "ariana grande", "r.e.m."),
+    ("rem by ariana grande", "ariana grande", "r.e.m."),
 ]
 
 # Common words / generic fragrance terms that must NEVER match without their brand nearby
@@ -146,11 +163,51 @@ GENERIC_WORDS = {
     "icon", "hero", "legend", "king", "queen", "pure", "clean", "skin", "water",
     "rain", "sun", "moon", "star", "fire", "smoke", "air", "earth", "ocean", "sea",
     "y", "no 5", "no. 5", "one", "two", "good", "bad", "girl", "boy", "man", "woman",
+    "white tea", "irresistible", "reaction", "wanted", "seductive", "bella vita",
+    "candy", "flora", "euphoria", "romance", "guilty", "poison", "blanche", "her",
 }
+
+# Ambiguous brands that are also everyday English words (must be followed by a known fragrance word)
+CONTEXT_ONLY_BRANDS = {
+    "guess": re.compile(
+        r"\bguess\s+(?:seductive|marciano|1981|indigo|bella vita|uomo|for men|for women|by marciano|dare|girl|noir|gold|forever)\b",
+        re.IGNORECASE,
+    ),
+}
+
+# Flanker / concentration modifiers that signal a DIFFERENT variant if adjacent to a matched base name
+PRE_FLANKER_MODS = {"pure", "tender", "most", "ultra", "very", "my", "miss"}
+POST_FLANKER_MODS = {
+    "elixir", "intense", "intensely", "parfum", "absolu", "absolut", "absolutely",
+    "extreme", "prive", "privee", "reserve", "unlimited", "forever", "blush",
+    "rouge", "edt", "edp", "extrait", "cologne", "sport", "fraiche", "le", "nuit",
+    "toilette",
+}
+
+# Video titles that are listicles / comparisons / alternatives (NEVER auto-link comments from these titles)
+LISTICLE_TITLE_RE = re.compile(
+    r"\b(?:top\s*\d+|\d+\s+(?:best|worst|amazing|cheap|fragrances?|perfumes?|clones?|dupes?|alternatives?|choices?)|"
+    r"alternatives?|clones?|dupes?|vs\.?|versus|battle|war|trying|haul|collection|"
+    r"smell irresistible|date night|worst fragrances|overrated|regrets?)\b",
+    re.IGNORECASE,
+)
+
+# Minimum fragrance/review signal required in a YouTube comment before inheriting a single-perfume video title
+REVIEW_SIGNAL_RE = re.compile(
+    r"\b(?:smell\w*|scent\w*|lasts?|lasting|longevity|performance|project\w*|sillage|dry ?down|"
+    r"opening|notes?|sweet|spicy|fresh|woody|floral|citrus|vanilla|oud|amber|batch\w*|"
+    r"compliment\w*|blind ?buy|wear\w*|worn|bottle|decant|sample|edt|edp|parfum|elixir|"
+    r"beast|weak|cloying|feminine|masculine|unisex|summer|winter|spring|fall|spray\w*|frag\w*)\b",
+    re.IGNORECASE,
+)
 
 
 def norm(s: str) -> str:
     s = str(s or "").lower().replace("’", "'").replace("‘", "'")
+    # Common fragrance spelling normalizations from audit
+    s = re.sub(r"\belexir\b", "elixir", s)
+    s = re.sub(r"\bfaranheit\b", "fahrenheit", s)
+    s = re.sub(r"\barianna grande\b", "ariana grande", s)
     s = re.sub(r"\s+", " ", s).strip()
     return s
 
@@ -285,6 +342,9 @@ def compile_matcher(brand_to_aliases: dict[str, list[str]], entries: list[dict[s
     # Compile fast brand regexes
     brand_res: dict[str, re.Pattern] = {}
     for brand, aliases in brand_to_aliases.items():
+        if brand in CONTEXT_ONLY_BRANDS:
+            brand_res[brand] = CONTEXT_ONLY_BRANDS[brand]
+            continue
         # Filter out ambiguous 2-letter acronyms unless paired with fragrance context
         safe_al = [a for a in aliases if len(a) >= 3 or a in ("ysl", "mfk", "pdm", "jpg", "lv", "tf", "adp", "d&g")]
         if not safe_al:
@@ -308,10 +368,10 @@ def link_text(
     brand_res: dict[str, re.Pattern],
     by_brand: dict[str, list[tuple[dict[str, Any], re.Pattern]]],
     global_unique: list[tuple[dict[str, Any], re.Pattern]],
-) -> tuple[list[str], list[str], str]:
+) -> tuple[list[str], list[str], str, int]:
     t_norm = norm(text)
     if not t_norm:
-        return [], [], "none"
+        return [], [], "none", -1
 
     matched_brands: list[str] = []
     brand_spans: dict[str, list[tuple[int, int]]] = {}
@@ -324,13 +384,27 @@ def link_text(
     claimed_spans: list[tuple[int, int]] = []
     linked_ids: list[str] = []
     seen_ids: set[str] = set()
+    first_match_pos = -1
 
     def overlaps_claimed(s: int, e: int) -> bool:
         return any(not (e <= cs or s >= ce) for cs, ce in claimed_spans)
 
-    def near_brand(brand: str, s: int, e: int, window: int = 85) -> bool:
+    def near_brand(brand: str, s: int, e: int, window: int = 35) -> bool:
         for bs, be in brand_spans.get(brand, []):
             if abs(s - be) <= window or abs(bs - e) <= window or (s >= bs and e <= be):
+                return True
+        return False
+
+    def has_conflicting_flanker(alias: str, s: int, e: int) -> bool:
+        al_words = set(alias.split())
+        # Check immediately preceding token (e.g., "pure white linen", "tender romance", "most wanted")
+        pre_toks = re.findall(r"[a-z0-9']+", t_norm[max(0, s - 16):s])
+        if pre_toks and pre_toks[-1] in PRE_FLANKER_MODS and pre_toks[-1] not in al_words:
+            return True
+        # Check immediately following 1-4 tokens (e.g., "sauvage eau de toilette", "uomo eau de parfum intense")
+        post_toks = re.findall(r"[a-z0-9']+", t_norm[e:min(len(t_norm), e + 34)])[:4]
+        for pt in post_toks:
+            if pt in POST_FLANKER_MODS and pt not in al_words:
                 return True
         return False
 
@@ -341,9 +415,13 @@ def link_text(
                 s, e = m.start(), m.end()
                 if overlaps_claimed(s, e):
                     continue
-                if entry["require_brand"] and not near_brand(brand, s, e):
+                if entry["require_brand"] and not near_brand(brand, s, e, window=35):
+                    continue
+                if has_conflicting_flanker(entry["alias"], s, e):
                     continue
                 claimed_spans.append((s, e))
+                if first_match_pos == -1:
+                    first_match_pos = s
                 if entry["id"] not in seen_ids:
                     seen_ids.add(entry["id"])
                     linked_ids.append(entry["id"])
@@ -356,14 +434,18 @@ def link_text(
             continue
         m = pre.search(t_norm)
         if m and not overlaps_claimed(m.start(), m.end()):
+            if has_conflicting_flanker(entry["alias"], m.start(), m.end()):
+                continue
             claimed_spans.append((m.start(), m.end()))
+            if first_match_pos == -1:
+                first_match_pos = m.start()
             seen_ids.add(entry["id"])
             linked_ids.append(entry["id"])
             if entry["brand"] and entry["brand"] not in matched_brands:
                 matched_brands.append(entry["brand"])
 
     conf = "high" if (linked_ids and explicit_brand_in_text) else ("medium" if linked_ids else "none")
-    return linked_ids, matched_brands, conf
+    return linked_ids, matched_brands, conf, first_match_pos
 
 
 def main() -> None:
@@ -403,18 +485,19 @@ def main() -> None:
                 meta = meta_map.get((src, iid), {})
                 parent_title = (meta.get("parent_title") or "").strip()
 
-                pids, brands, conf = link_text(txt, brand_res, by_brand, global_unique)
+                pids, brands, conf, match_pos = link_text(txt, brand_res, by_brand, global_unique)
                 match_source = "text" if pids else ""
 
-                # If text had no direct perfume match, check parent video/post title (critical for short YT comments)
-                if not pids and parent_title:
-                    t_pids, t_brands, _ = link_text(parent_title, brand_res, by_brand, global_unique)
-                    if t_pids:
-                        pids = t_pids[:2]  # cap listicle video titles to top 2 unless mentioned in text
+                # Only inherit parent video/post title when it is a dedicated single-perfume review (NOT a Top-10/alternatives listicle)
+                # AND the comment itself contains actual fragrance review signal (blocking pure creator praise).
+                if not pids and parent_title and not LISTICLE_TITLE_RE.search(parent_title):
+                    t_pids, t_brands, _, _ = link_text(parent_title, brand_res, by_brand, global_unique)
+                    if len(t_pids) == 1 and REVIEW_SIGNAL_RE.search(txt):
+                        pids = t_pids
                         brands = sorted(set(brands + t_brands))
                         match_source = "parent_title"
                         conf = "medium"
-                    elif t_brands and not brands:
+                    elif t_brands and not brands and len(t_brands) == 1 and REVIEW_SIGNAL_RE.search(txt):
                         brands = t_brands
 
                 if pids:
@@ -431,6 +514,13 @@ def main() -> None:
                 class_by_split[split_name][link_class] += 1
                 class_by_source[src][link_class] += 1
 
+                # Center audit snippet around the matched perfume span (up to 400 chars) so long Reddit posts are never cut off
+                if match_pos > 120 and len(txt) > 400:
+                    sn_start = max(0, match_pos - 140)
+                    snippet = ("..." if sn_start > 0 else "") + txt[sn_start:sn_start + 390]
+                else:
+                    snippet = txt[:400]
+
                 row_out = {
                     "split": split_name,
                     "source": src,
@@ -443,7 +533,7 @@ def main() -> None:
                     "match_source": match_source,
                     "confidence": conf,
                     "parent_title": parent_title[:160],
-                    "text_snippet": txt[:260],
+                    "text_snippet": snippet,
                 }
                 out_rows.append(row_out)
 

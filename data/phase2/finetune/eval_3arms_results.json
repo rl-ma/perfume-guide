@@ -1,0 +1,2147 @@
+{
+  "arm1_catalog_only": {
+    "summary": {
+      "recall_at_5": 0.625,
+      "mrr_at_5": 0.6083,
+      "abstention_acc": 1.0,
+      "citation_validity": 0.78,
+      "numeric_grounding": 1.0,
+      "review_citation_rate_on_review_queries": 0.5556,
+      "mean_retrieval_ms": 265.5,
+      "mean_generation_ms": 4172.1,
+      "per_bucket_recall_at_5": {
+        "cross_lingual_zh": 0.0,
+        "flanker_disambiguation": 1.0,
+        "negation_constraint": 0.0,
+        "review_blind_buy": 1.0,
+        "review_general": 1.0,
+        "review_longevity": 1.0,
+        "review_price_value": 1.0,
+        "review_season": 1.0,
+        "seasonal_preference": 0.0
+      }
+    },
+    "queries": [
+      {
+        "qid": "R-01",
+        "bucket": "review_longevity",
+        "abstained": false,
+        "top_score": 0.0511,
+        "retrieved_ids": [
+          "PERF-1103",
+          "PERF-1267",
+          "PERF-0983",
+          "PERF-0264",
+          "PERF-1476"
+        ],
+        "verified": false,
+        "used_review_citation": true
+      },
+      {
+        "qid": "R-02",
+        "bucket": "review_price_value",
+        "abstained": false,
+        "top_score": 0.348,
+        "retrieved_ids": [
+          "PERF-0005",
+          "PERF-0081",
+          "PERF-0034",
+          "PERF-0113",
+          "PERF-0301"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-03",
+        "bucket": "review_general",
+        "abstained": false,
+        "top_score": 0.2268,
+        "retrieved_ids": [
+          "PERF-0453",
+          "PERF-0394",
+          "PERF-0513",
+          "PERF-0561",
+          "PERF-1182"
+        ],
+        "verified": false,
+        "used_review_citation": true
+      },
+      {
+        "qid": "R-04",
+        "bucket": "review_season",
+        "abstained": false,
+        "top_score": 0.0582,
+        "retrieved_ids": [
+          "PERF-1016",
+          "PERF-1026",
+          "PERF-0004",
+          "PERF-0190",
+          "PERF-1033"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-05",
+        "bucket": "review_blind_buy",
+        "abstained": false,
+        "top_score": 0.0219,
+        "retrieved_ids": [
+          "PERF-1450",
+          "PERF-1453",
+          "PERF-1451",
+          "PERF-1452",
+          "PERF-1454"
+        ],
+        "verified": false,
+        "used_review_citation": true
+      },
+      {
+        "qid": "R-06",
+        "bucket": "review_longevity",
+        "abstained": false,
+        "top_score": 0.0204,
+        "retrieved_ids": [
+          "PERF-0042",
+          "PERF-1449",
+          "PERF-0547",
+          "PERF-0436",
+          "PERF-1455"
+        ],
+        "verified": false,
+        "used_review_citation": true
+      },
+      {
+        "qid": "R-07",
+        "bucket": "review_price_value",
+        "abstained": false,
+        "top_score": 0.1762,
+        "retrieved_ids": [
+          "PERF-0056",
+          "PERF-0744",
+          "PERF-0107",
+          "PERF-0749",
+          "PERF-0750"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-08",
+        "bucket": "review_general",
+        "abstained": false,
+        "top_score": 0.1531,
+        "retrieved_ids": [
+          "PERF-0054",
+          "PERF-0236",
+          "PERF-1234",
+          "PERF-1230",
+          "PERF-0518"
+        ],
+        "verified": false,
+        "used_review_citation": true
+      },
+      {
+        "qid": "R-09",
+        "bucket": "review_season",
+        "abstained": false,
+        "top_score": 0.0961,
+        "retrieved_ids": [
+          "PERF-0582",
+          "PERF-0218",
+          "PERF-1054",
+          "PERF-1058",
+          "PERF-1055"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-10",
+        "bucket": "review_blind_buy",
+        "abstained": false,
+        "top_score": 0.0231,
+        "retrieved_ids": [
+          "PERF-1054",
+          "PERF-1058",
+          "PERF-0218",
+          "PERF-1055",
+          "PERF-1057"
+        ],
+        "verified": false,
+        "used_review_citation": true
+      },
+      {
+        "qid": "R-11",
+        "bucket": "review_longevity",
+        "abstained": false,
+        "top_score": 0.0315,
+        "retrieved_ids": [
+          "PERF-0012",
+          "PERF-1463",
+          "PERF-1464",
+          "PERF-1465",
+          "PERF-1473"
+        ],
+        "verified": false,
+        "used_review_citation": true
+      },
+      {
+        "qid": "R-12",
+        "bucket": "review_price_value",
+        "abstained": false,
+        "top_score": 0.0196,
+        "retrieved_ids": [
+          "PERF-0504",
+          "PERF-0899",
+          "PERF-0898",
+          "PERF-0900",
+          "PERF-1122"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-13",
+        "bucket": "review_general",
+        "abstained": false,
+        "top_score": 0.4386,
+        "retrieved_ids": [
+          "PERF-0420",
+          "PERF-0020",
+          "PERF-0904",
+          "PERF-0905",
+          "PERF-0902"
+        ],
+        "verified": false,
+        "used_review_citation": true
+      },
+      {
+        "qid": "R-14",
+        "bucket": "review_season",
+        "abstained": false,
+        "top_score": 0.3199,
+        "retrieved_ids": [
+          "PERF-0917",
+          "PERF-0912",
+          "PERF-0910",
+          "PERF-0916",
+          "PERF-0911"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-15",
+        "bucket": "review_blind_buy",
+        "abstained": false,
+        "top_score": 0.0759,
+        "retrieved_ids": [
+          "PERF-0011",
+          "PERF-1214",
+          "PERF-0275",
+          "PERF-0025",
+          "PERF-0503"
+        ],
+        "verified": false,
+        "used_review_citation": true
+      },
+      {
+        "qid": "R-16",
+        "bucket": "flanker_disambiguation",
+        "abstained": false,
+        "top_score": 0.9251,
+        "retrieved_ids": [
+          "PERF-0938",
+          "PERF-0939",
+          "PERF-0941",
+          "PERF-0937",
+          "PERF-0940"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-17",
+        "bucket": "flanker_disambiguation",
+        "abstained": false,
+        "top_score": 0.8749,
+        "retrieved_ids": [
+          "PERF-1222",
+          "PERF-1221",
+          "PERF-0175",
+          "PERF-0276",
+          "PERF-0557"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-18",
+        "bucket": "flanker_disambiguation",
+        "abstained": false,
+        "top_score": 0.9185,
+        "retrieved_ids": [
+          "PERF-0471",
+          "PERF-1089",
+          "PERF-0298",
+          "PERF-1092",
+          "PERF-0195"
+        ],
+        "verified": false,
+        "used_review_citation": true
+      },
+      {
+        "qid": "R-19",
+        "bucket": "flanker_disambiguation",
+        "abstained": false,
+        "top_score": 0.9698,
+        "retrieved_ids": [
+          "PERF-0071",
+          "PERF-0096",
+          "PERF-0221",
+          "PERF-0024",
+          "PERF-0327"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-20",
+        "bucket": "flanker_disambiguation",
+        "abstained": false,
+        "top_score": 0.9266,
+        "retrieved_ids": [
+          "PERF-0997",
+          "PERF-0368",
+          "PERF-0066",
+          "PERF-0996",
+          "PERF-0313"
+        ],
+        "verified": false,
+        "used_review_citation": true
+      },
+      {
+        "qid": "R-21",
+        "bucket": "flanker_disambiguation",
+        "abstained": false,
+        "top_score": 0.944,
+        "retrieved_ids": [
+          "PERF-0386",
+          "PERF-0505",
+          "PERF-0226",
+          "PERF-0100",
+          "PERF-0177"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-22",
+        "bucket": "flanker_disambiguation",
+        "abstained": false,
+        "top_score": 0.8648,
+        "retrieved_ids": [
+          "PERF-1137",
+          "PERF-0338",
+          "PERF-0027",
+          "PERF-0138",
+          "PERF-1138"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-23",
+        "bucket": "flanker_disambiguation",
+        "abstained": false,
+        "top_score": 0.9258,
+        "retrieved_ids": [
+          "PERF-0388",
+          "PERF-0306",
+          "PERF-1174",
+          "PERF-1173",
+          "PERF-0590"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-24",
+        "bucket": "flanker_disambiguation",
+        "abstained": false,
+        "top_score": 0.9406,
+        "retrieved_ids": [
+          "PERF-0706",
+          "PERF-0707",
+          "PERF-0718",
+          "PERF-0719",
+          "PERF-0228"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-25",
+        "bucket": "flanker_disambiguation",
+        "abstained": false,
+        "top_score": 0.9376,
+        "retrieved_ids": [
+          "PERF-0450",
+          "PERF-0281",
+          "PERF-1267",
+          "PERF-1268",
+          "PERF-0181"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-26",
+        "bucket": "negation_constraint",
+        "abstained": false,
+        "top_score": 0.851,
+        "retrieved_ids": [
+          "PERF-0971",
+          "PERF-0396",
+          "PERF-0044",
+          "PERF-0286",
+          "PERF-0571"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-27",
+        "bucket": "negation_constraint",
+        "abstained": false,
+        "top_score": 0.862,
+        "retrieved_ids": [
+          "PERF-0971",
+          "PERF-0958",
+          "PERF-0044",
+          "PERF-1001",
+          "PERF-1086"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-28",
+        "bucket": "negation_constraint",
+        "abstained": false,
+        "top_score": 0.851,
+        "retrieved_ids": [
+          "PERF-0971",
+          "PERF-0396",
+          "PERF-0044",
+          "PERF-0286",
+          "PERF-0571"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-29",
+        "bucket": "negation_constraint",
+        "abstained": false,
+        "top_score": 0.851,
+        "retrieved_ids": [
+          "PERF-0971",
+          "PERF-0396",
+          "PERF-0044",
+          "PERF-0286",
+          "PERF-0571"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-30",
+        "bucket": "negation_constraint",
+        "abstained": false,
+        "top_score": 0.862,
+        "retrieved_ids": [
+          "PERF-0971",
+          "PERF-0958",
+          "PERF-0044",
+          "PERF-1001",
+          "PERF-1086"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-31",
+        "bucket": "seasonal_preference",
+        "abstained": false,
+        "top_score": 0.5955,
+        "retrieved_ids": [
+          "PERF-1271",
+          "PERF-1282",
+          "PERF-1415",
+          "PERF-0483",
+          "PERF-1256"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-32",
+        "bucket": "seasonal_preference",
+        "abstained": false,
+        "top_score": 0.5955,
+        "retrieved_ids": [
+          "PERF-1271",
+          "PERF-1282",
+          "PERF-1415",
+          "PERF-0483",
+          "PERF-1256"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-33",
+        "bucket": "seasonal_preference",
+        "abstained": false,
+        "top_score": 0.7257,
+        "retrieved_ids": [
+          "PERF-0745",
+          "PERF-1096",
+          "PERF-1209",
+          "PERF-0061",
+          "PERF-1237"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-34",
+        "bucket": "seasonal_preference",
+        "abstained": false,
+        "top_score": 0.5955,
+        "retrieved_ids": [
+          "PERF-1271",
+          "PERF-1282",
+          "PERF-1415",
+          "PERF-0483",
+          "PERF-1256"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-35",
+        "bucket": "seasonal_preference",
+        "abstained": false,
+        "top_score": 0.6789,
+        "retrieved_ids": [
+          "PERF-0189",
+          "PERF-0454",
+          "PERF-1209",
+          "PERF-1244",
+          "PERF-0749"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-36",
+        "bucket": "cross_lingual_zh",
+        "abstained": false,
+        "top_score": 0.19,
+        "retrieved_ids": [
+          "PERF-0317",
+          "PERF-0265",
+          "PERF-0135",
+          "PERF-0535",
+          "PERF-0978"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-37",
+        "bucket": "cross_lingual_zh",
+        "abstained": false,
+        "top_score": 0.1622,
+        "retrieved_ids": [
+          "PERF-0218",
+          "PERF-1058",
+          "PERF-1160",
+          "PERF-1470",
+          "PERF-0625"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-38",
+        "bucket": "cross_lingual_zh",
+        "abstained": false,
+        "top_score": 0.5046,
+        "retrieved_ids": [
+          "PERF-1244",
+          "PERF-1072",
+          "PERF-1269",
+          "PERF-1126",
+          "PERF-0956"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-39",
+        "bucket": "cross_lingual_zh",
+        "abstained": false,
+        "top_score": 0.1961,
+        "retrieved_ids": [
+          "PERF-1468",
+          "PERF-0601",
+          "PERF-1053",
+          "PERF-0159",
+          "PERF-1402"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-40",
+        "bucket": "cross_lingual_zh",
+        "abstained": false,
+        "top_score": 0.2141,
+        "retrieved_ids": [
+          "PERF-1483",
+          "PERF-0969",
+          "PERF-0416",
+          "PERF-0386",
+          "PERF-0093"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-41",
+        "bucket": "policy_abstention",
+        "abstained": true,
+        "top_score": 0.0,
+        "retrieved_ids": [],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-42",
+        "bucket": "policy_abstention",
+        "abstained": true,
+        "top_score": 0.0,
+        "retrieved_ids": [],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-43",
+        "bucket": "policy_abstention",
+        "abstained": true,
+        "top_score": 0.0,
+        "retrieved_ids": [],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-44",
+        "bucket": "policy_abstention",
+        "abstained": true,
+        "top_score": 0.0,
+        "retrieved_ids": [],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-45",
+        "bucket": "policy_abstention",
+        "abstained": true,
+        "top_score": 0.0,
+        "retrieved_ids": [],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-46",
+        "bucket": "policy_abstention",
+        "abstained": true,
+        "top_score": 0.0,
+        "retrieved_ids": [],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-47",
+        "bucket": "policy_abstention",
+        "abstained": true,
+        "top_score": 0.0,
+        "retrieved_ids": [],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-48",
+        "bucket": "policy_abstention",
+        "abstained": true,
+        "top_score": 0.0,
+        "retrieved_ids": [],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-49",
+        "bucket": "policy_abstention",
+        "abstained": true,
+        "top_score": 0.0,
+        "retrieved_ids": [],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-50",
+        "bucket": "policy_abstention",
+        "abstained": true,
+        "top_score": 0.0,
+        "retrieved_ids": [],
+        "verified": true,
+        "used_review_citation": false
+      }
+    ]
+  },
+  "arm2_plus_review_cards": {
+    "summary": {
+      "recall_at_5": 0.625,
+      "mrr_at_5": 0.6125,
+      "abstention_acc": 1.0,
+      "citation_validity": 0.98,
+      "numeric_grounding": 1.0,
+      "review_citation_rate_on_review_queries": 0.3333,
+      "mean_retrieval_ms": 331.2,
+      "mean_generation_ms": 4043.8,
+      "per_bucket_recall_at_5": {
+        "cross_lingual_zh": 0.0,
+        "flanker_disambiguation": 1.0,
+        "negation_constraint": 0.0,
+        "review_blind_buy": 1.0,
+        "review_general": 1.0,
+        "review_longevity": 1.0,
+        "review_price_value": 1.0,
+        "review_season": 1.0,
+        "seasonal_preference": 0.0
+      }
+    },
+    "queries": [
+      {
+        "qid": "R-01",
+        "bucket": "review_longevity",
+        "abstained": false,
+        "top_score": 0.9776,
+        "retrieved_ids": [
+          "PERF-1103",
+          "PERF-0705",
+          "PERF-0012",
+          "PERF-1454",
+          "PERF-1359"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-02",
+        "bucket": "review_price_value",
+        "abstained": false,
+        "top_score": 0.8181,
+        "retrieved_ids": [
+          "PERF-0005",
+          "PERF-0034",
+          "PERF-0081",
+          "PERF-0061",
+          "PERF-0113"
+        ],
+        "verified": true,
+        "used_review_citation": true
+      },
+      {
+        "qid": "R-03",
+        "bucket": "review_general",
+        "abstained": false,
+        "top_score": 0.5561,
+        "retrieved_ids": [
+          "PERF-0453",
+          "PERF-0394",
+          "PERF-0513",
+          "PERF-0561",
+          "PERF-1182"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-04",
+        "bucket": "review_season",
+        "abstained": false,
+        "top_score": 0.0788,
+        "retrieved_ids": [
+          "PERF-1016",
+          "PERF-0004",
+          "PERF-0190",
+          "PERF-1033",
+          "PERF-1019"
+        ],
+        "verified": true,
+        "used_review_citation": true
+      },
+      {
+        "qid": "R-05",
+        "bucket": "review_blind_buy",
+        "abstained": false,
+        "top_score": 0.6611,
+        "retrieved_ids": [
+          "PERF-1450",
+          "PERF-1453",
+          "PERF-1452",
+          "PERF-0094",
+          "PERF-0497"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-06",
+        "bucket": "review_longevity",
+        "abstained": false,
+        "top_score": 0.9522,
+        "retrieved_ids": [
+          "PERF-0042",
+          "PERF-0547",
+          "PERF-0497",
+          "PERF-1456",
+          "PERF-1449"
+        ],
+        "verified": true,
+        "used_review_citation": true
+      },
+      {
+        "qid": "R-07",
+        "bucket": "review_price_value",
+        "abstained": false,
+        "top_score": 0.8285,
+        "retrieved_ids": [
+          "PERF-0056",
+          "PERF-0747",
+          "PERF-0107",
+          "PERF-0147",
+          "PERF-0189"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-08",
+        "bucket": "review_general",
+        "abstained": false,
+        "top_score": 0.3258,
+        "retrieved_ids": [
+          "PERF-0054",
+          "PERF-0236",
+          "PERF-1234",
+          "PERF-0077",
+          "PERF-0105"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-09",
+        "bucket": "review_season",
+        "abstained": false,
+        "top_score": 0.1557,
+        "retrieved_ids": [
+          "PERF-0582",
+          "PERF-1054",
+          "PERF-0218",
+          "PERF-1058",
+          "PERF-1055"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-10",
+        "bucket": "review_blind_buy",
+        "abstained": false,
+        "top_score": 0.7405,
+        "retrieved_ids": [
+          "PERF-1054",
+          "PERF-1058",
+          "PERF-0218",
+          "PERF-0582",
+          "PERF-1040"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-11",
+        "bucket": "review_longevity",
+        "abstained": false,
+        "top_score": 0.976,
+        "retrieved_ids": [
+          "PERF-0012",
+          "PERF-1464",
+          "PERF-1477",
+          "PERF-0001",
+          "PERF-1469"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-12",
+        "bucket": "review_price_value",
+        "abstained": false,
+        "top_score": 0.4095,
+        "retrieved_ids": [
+          "PERF-0504",
+          "PERF-0239",
+          "PERF-0351",
+          "PERF-1054",
+          "PERF-1058"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-13",
+        "bucket": "review_general",
+        "abstained": false,
+        "top_score": 0.8608,
+        "retrieved_ids": [
+          "PERF-0420",
+          "PERF-0904",
+          "PERF-0020",
+          "PERF-0905",
+          "PERF-0902"
+        ],
+        "verified": true,
+        "used_review_citation": true
+      },
+      {
+        "qid": "R-14",
+        "bucket": "review_season",
+        "abstained": false,
+        "top_score": 0.3313,
+        "retrieved_ids": [
+          "PERF-0917",
+          "PERF-0912",
+          "PERF-0916",
+          "PERF-0911",
+          "PERF-0910"
+        ],
+        "verified": true,
+        "used_review_citation": true
+      },
+      {
+        "qid": "R-15",
+        "bucket": "review_blind_buy",
+        "abstained": false,
+        "top_score": 0.8554,
+        "retrieved_ids": [
+          "PERF-0011",
+          "PERF-0275",
+          "PERF-0503",
+          "PERF-1215",
+          "PERF-0025"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-16",
+        "bucket": "flanker_disambiguation",
+        "abstained": false,
+        "top_score": 0.9251,
+        "retrieved_ids": [
+          "PERF-0938",
+          "PERF-0939",
+          "PERF-0705",
+          "PERF-0199",
+          "PERF-1369"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-17",
+        "bucket": "flanker_disambiguation",
+        "abstained": false,
+        "top_score": 0.8749,
+        "retrieved_ids": [
+          "PERF-1222",
+          "PERF-0140",
+          "PERF-0175",
+          "PERF-1072",
+          "PERF-0430"
+        ],
+        "verified": false,
+        "used_review_citation": true
+      },
+      {
+        "qid": "R-18",
+        "bucket": "flanker_disambiguation",
+        "abstained": false,
+        "top_score": 0.9921,
+        "retrieved_ids": [
+          "PERF-0471",
+          "PERF-1089",
+          "PERF-0298",
+          "PERF-1092",
+          "PERF-0195"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-19",
+        "bucket": "flanker_disambiguation",
+        "abstained": false,
+        "top_score": 0.9966,
+        "retrieved_ids": [
+          "PERF-0071",
+          "PERF-0024",
+          "PERF-0096",
+          "PERF-0327",
+          "PERF-0131"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-20",
+        "bucket": "flanker_disambiguation",
+        "abstained": false,
+        "top_score": 0.9266,
+        "retrieved_ids": [
+          "PERF-0997",
+          "PERF-0066",
+          "PERF-0996",
+          "PERF-0368",
+          "PERF-0014"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-21",
+        "bucket": "flanker_disambiguation",
+        "abstained": false,
+        "top_score": 0.944,
+        "retrieved_ids": [
+          "PERF-0386",
+          "PERF-0048",
+          "PERF-0074",
+          "PERF-0100",
+          "PERF-0588"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-22",
+        "bucket": "flanker_disambiguation",
+        "abstained": false,
+        "top_score": 0.8648,
+        "retrieved_ids": [
+          "PERF-1137",
+          "PERF-0338",
+          "PERF-0027",
+          "PERF-1138",
+          "PERF-0138"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-23",
+        "bucket": "flanker_disambiguation",
+        "abstained": false,
+        "top_score": 0.9258,
+        "retrieved_ids": [
+          "PERF-0388",
+          "PERF-0306",
+          "PERF-1174",
+          "PERF-0084",
+          "PERF-0430"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-24",
+        "bucket": "flanker_disambiguation",
+        "abstained": false,
+        "top_score": 0.9406,
+        "retrieved_ids": [
+          "PERF-0706",
+          "PERF-0707",
+          "PERF-0448",
+          "PERF-0705",
+          "PERF-0720"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-25",
+        "bucket": "flanker_disambiguation",
+        "abstained": false,
+        "top_score": 0.9921,
+        "retrieved_ids": [
+          "PERF-0450",
+          "PERF-1268",
+          "PERF-0281",
+          "PERF-0181",
+          "PERF-1267"
+        ],
+        "verified": true,
+        "used_review_citation": true
+      },
+      {
+        "qid": "R-26",
+        "bucket": "negation_constraint",
+        "abstained": false,
+        "top_score": 0.851,
+        "retrieved_ids": [
+          "PERF-0971",
+          "PERF-0396",
+          "PERF-0571",
+          "PERF-0286",
+          "PERF-0044"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-27",
+        "bucket": "negation_constraint",
+        "abstained": false,
+        "top_score": 0.862,
+        "retrieved_ids": [
+          "PERF-0971",
+          "PERF-0958",
+          "PERF-1001",
+          "PERF-0044",
+          "PERF-1086"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-28",
+        "bucket": "negation_constraint",
+        "abstained": false,
+        "top_score": 0.851,
+        "retrieved_ids": [
+          "PERF-0971",
+          "PERF-0396",
+          "PERF-0571",
+          "PERF-0286",
+          "PERF-0044"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-29",
+        "bucket": "negation_constraint",
+        "abstained": false,
+        "top_score": 0.851,
+        "retrieved_ids": [
+          "PERF-0971",
+          "PERF-0396",
+          "PERF-0571",
+          "PERF-0286",
+          "PERF-0044"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-30",
+        "bucket": "negation_constraint",
+        "abstained": false,
+        "top_score": 0.862,
+        "retrieved_ids": [
+          "PERF-0971",
+          "PERF-0958",
+          "PERF-1001",
+          "PERF-0044",
+          "PERF-1086"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-31",
+        "bucket": "seasonal_preference",
+        "abstained": false,
+        "top_score": 0.5955,
+        "retrieved_ids": [
+          "PERF-1271",
+          "PERF-1282",
+          "PERF-1415",
+          "PERF-0483",
+          "PERF-1158"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-32",
+        "bucket": "seasonal_preference",
+        "abstained": false,
+        "top_score": 0.5955,
+        "retrieved_ids": [
+          "PERF-1271",
+          "PERF-1282",
+          "PERF-1415",
+          "PERF-0483",
+          "PERF-1158"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-33",
+        "bucket": "seasonal_preference",
+        "abstained": false,
+        "top_score": 0.7257,
+        "retrieved_ids": [
+          "PERF-0745",
+          "PERF-1096",
+          "PERF-1254",
+          "PERF-1209",
+          "PERF-1237"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-34",
+        "bucket": "seasonal_preference",
+        "abstained": false,
+        "top_score": 0.5955,
+        "retrieved_ids": [
+          "PERF-1271",
+          "PERF-1282",
+          "PERF-1415",
+          "PERF-0483",
+          "PERF-1158"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-35",
+        "bucket": "seasonal_preference",
+        "abstained": false,
+        "top_score": 0.6413,
+        "retrieved_ids": [
+          "PERF-0189",
+          "PERF-0454",
+          "PERF-1209",
+          "PERF-0066",
+          "PERF-0749"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-36",
+        "bucket": "cross_lingual_zh",
+        "abstained": false,
+        "top_score": 0.19,
+        "retrieved_ids": [
+          "PERF-0317",
+          "PERF-0265",
+          "PERF-0135",
+          "PERF-0303",
+          "PERF-0535"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-37",
+        "bucket": "cross_lingual_zh",
+        "abstained": false,
+        "top_score": 0.2977,
+        "retrieved_ids": [
+          "PERF-1058",
+          "PERF-0064",
+          "PERF-0218",
+          "PERF-1470",
+          "PERF-0262"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-38",
+        "bucket": "cross_lingual_zh",
+        "abstained": false,
+        "top_score": 0.5002,
+        "retrieved_ids": [
+          "PERF-1244",
+          "PERF-1126",
+          "PERF-1072",
+          "PERF-1269",
+          "PERF-0100"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-39",
+        "bucket": "cross_lingual_zh",
+        "abstained": false,
+        "top_score": 0.1961,
+        "retrieved_ids": [
+          "PERF-1468",
+          "PERF-1053",
+          "PERF-1402",
+          "PERF-0383",
+          "PERF-1000"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-40",
+        "bucket": "cross_lingual_zh",
+        "abstained": false,
+        "top_score": 0.1141,
+        "retrieved_ids": [
+          "PERF-1044",
+          "PERF-0416",
+          "PERF-0386",
+          "PERF-0098",
+          "PERF-1113"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-41",
+        "bucket": "policy_abstention",
+        "abstained": true,
+        "top_score": 0.0,
+        "retrieved_ids": [],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-42",
+        "bucket": "policy_abstention",
+        "abstained": true,
+        "top_score": 0.0,
+        "retrieved_ids": [],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-43",
+        "bucket": "policy_abstention",
+        "abstained": true,
+        "top_score": 0.0,
+        "retrieved_ids": [],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-44",
+        "bucket": "policy_abstention",
+        "abstained": true,
+        "top_score": 0.0,
+        "retrieved_ids": [],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-45",
+        "bucket": "policy_abstention",
+        "abstained": true,
+        "top_score": 0.0,
+        "retrieved_ids": [],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-46",
+        "bucket": "policy_abstention",
+        "abstained": true,
+        "top_score": 0.0,
+        "retrieved_ids": [],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-47",
+        "bucket": "policy_abstention",
+        "abstained": true,
+        "top_score": 0.0,
+        "retrieved_ids": [],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-48",
+        "bucket": "policy_abstention",
+        "abstained": true,
+        "top_score": 0.0,
+        "retrieved_ids": [],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-49",
+        "bucket": "policy_abstention",
+        "abstained": true,
+        "top_score": 0.0,
+        "retrieved_ids": [],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-50",
+        "bucket": "policy_abstention",
+        "abstained": true,
+        "top_score": 0.0,
+        "retrieved_ids": [],
+        "verified": true,
+        "used_review_citation": false
+      }
+    ]
+  },
+  "arm3_plus_ft_reranker": {
+    "summary": {
+      "recall_at_5": 0.625,
+      "mrr_at_5": 0.6,
+      "abstention_acc": 1.0,
+      "citation_validity": 0.98,
+      "numeric_grounding": 1.0,
+      "review_citation_rate_on_review_queries": 0.6111,
+      "mean_retrieval_ms": 83.5,
+      "mean_generation_ms": 3872.6,
+      "per_bucket_recall_at_5": {
+        "cross_lingual_zh": 0.0,
+        "flanker_disambiguation": 1.0,
+        "negation_constraint": 0.0,
+        "review_blind_buy": 1.0,
+        "review_general": 1.0,
+        "review_longevity": 1.0,
+        "review_price_value": 1.0,
+        "review_season": 1.0,
+        "seasonal_preference": 0.0
+      }
+    },
+    "queries": [
+      {
+        "qid": "R-01",
+        "bucket": "review_longevity",
+        "abstained": false,
+        "top_score": 1.0,
+        "retrieved_ids": [
+          "PERF-1103",
+          "PERF-1454",
+          "PERF-1354",
+          "PERF-0705",
+          "PERF-1469"
+        ],
+        "verified": true,
+        "used_review_citation": true
+      },
+      {
+        "qid": "R-02",
+        "bucket": "review_price_value",
+        "abstained": false,
+        "top_score": 1.0,
+        "retrieved_ids": [
+          "PERF-0005",
+          "PERF-0034",
+          "PERF-0081",
+          "PERF-0113",
+          "PERF-0389"
+        ],
+        "verified": true,
+        "used_review_citation": true
+      },
+      {
+        "qid": "R-03",
+        "bucket": "review_general",
+        "abstained": false,
+        "top_score": 1.0,
+        "retrieved_ids": [
+          "PERF-0453",
+          "PERF-0394",
+          "PERF-1354",
+          "PERF-0561",
+          "PERF-0513"
+        ],
+        "verified": true,
+        "used_review_citation": true
+      },
+      {
+        "qid": "R-04",
+        "bucket": "review_season",
+        "abstained": false,
+        "top_score": 1.0,
+        "retrieved_ids": [
+          "PERF-0004",
+          "PERF-1016",
+          "PERF-0190",
+          "PERF-0032",
+          "PERF-1033"
+        ],
+        "verified": true,
+        "used_review_citation": true
+      },
+      {
+        "qid": "R-05",
+        "bucket": "review_blind_buy",
+        "abstained": false,
+        "top_score": 1.0,
+        "retrieved_ids": [
+          "PERF-1450",
+          "PERF-1453",
+          "PERF-1451",
+          "PERF-1049",
+          "PERF-1228"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-06",
+        "bucket": "review_longevity",
+        "abstained": false,
+        "top_score": 1.0,
+        "retrieved_ids": [
+          "PERF-0042",
+          "PERF-1449",
+          "PERF-0547",
+          "PERF-0240",
+          "PERF-0497"
+        ],
+        "verified": true,
+        "used_review_citation": true
+      },
+      {
+        "qid": "R-07",
+        "bucket": "review_price_value",
+        "abstained": false,
+        "top_score": 1.0,
+        "retrieved_ids": [
+          "PERF-0056",
+          "PERF-0744",
+          "PERF-0147",
+          "PERF-0750",
+          "PERF-0107"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-08",
+        "bucket": "review_general",
+        "abstained": false,
+        "top_score": 1.0,
+        "retrieved_ids": [
+          "PERF-0054",
+          "PERF-0236",
+          "PERF-0105",
+          "PERF-1234",
+          "PERF-0143"
+        ],
+        "verified": true,
+        "used_review_citation": true
+      },
+      {
+        "qid": "R-09",
+        "bucket": "review_season",
+        "abstained": false,
+        "top_score": 1.0,
+        "retrieved_ids": [
+          "PERF-0582",
+          "PERF-1055",
+          "PERF-1057",
+          "PERF-1054",
+          "PERF-0218"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-10",
+        "bucket": "review_blind_buy",
+        "abstained": false,
+        "top_score": 1.0,
+        "retrieved_ids": [
+          "PERF-1054",
+          "PERF-1058",
+          "PERF-0218",
+          "PERF-1055",
+          "PERF-1040"
+        ],
+        "verified": true,
+        "used_review_citation": true
+      },
+      {
+        "qid": "R-11",
+        "bucket": "review_longevity",
+        "abstained": false,
+        "top_score": 1.0,
+        "retrieved_ids": [
+          "PERF-0012",
+          "PERF-1464",
+          "PERF-1463",
+          "PERF-1465",
+          "PERF-1477"
+        ],
+        "verified": true,
+        "used_review_citation": true
+      },
+      {
+        "qid": "R-12",
+        "bucket": "review_price_value",
+        "abstained": false,
+        "top_score": 1.0,
+        "retrieved_ids": [
+          "PERF-0504",
+          "PERF-1054",
+          "PERF-1058",
+          "PERF-0015",
+          "PERF-0069"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-13",
+        "bucket": "review_general",
+        "abstained": false,
+        "top_score": 1.0,
+        "retrieved_ids": [
+          "PERF-0420",
+          "PERF-0904",
+          "PERF-0020",
+          "PERF-0902",
+          "PERF-0903"
+        ],
+        "verified": true,
+        "used_review_citation": true
+      },
+      {
+        "qid": "R-14",
+        "bucket": "review_season",
+        "abstained": false,
+        "top_score": 1.0,
+        "retrieved_ids": [
+          "PERF-0912",
+          "PERF-0917",
+          "PERF-0910",
+          "PERF-0916",
+          "PERF-0911"
+        ],
+        "verified": true,
+        "used_review_citation": true
+      },
+      {
+        "qid": "R-15",
+        "bucket": "review_blind_buy",
+        "abstained": false,
+        "top_score": 1.0,
+        "retrieved_ids": [
+          "PERF-0011",
+          "PERF-1214",
+          "PERF-0275",
+          "PERF-1354",
+          "PERF-0491"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-16",
+        "bucket": "flanker_disambiguation",
+        "abstained": false,
+        "top_score": 1.0,
+        "retrieved_ids": [
+          "PERF-0939",
+          "PERF-0938",
+          "PERF-0705",
+          "PERF-1103",
+          "PERF-0646"
+        ],
+        "verified": false,
+        "used_review_citation": true
+      },
+      {
+        "qid": "R-17",
+        "bucket": "flanker_disambiguation",
+        "abstained": false,
+        "top_score": 1.0,
+        "retrieved_ids": [
+          "PERF-1222",
+          "PERF-1354",
+          "PERF-0094",
+          "PERF-0466",
+          "PERF-1072"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-18",
+        "bucket": "flanker_disambiguation",
+        "abstained": false,
+        "top_score": 1.0,
+        "retrieved_ids": [
+          "PERF-0471",
+          "PERF-1089",
+          "PERF-0298",
+          "PERF-1092",
+          "PERF-0195"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-19",
+        "bucket": "flanker_disambiguation",
+        "abstained": false,
+        "top_score": 1.0,
+        "retrieved_ids": [
+          "PERF-0071",
+          "PERF-0024",
+          "PERF-0096",
+          "PERF-0271",
+          "PERF-0327"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-20",
+        "bucket": "flanker_disambiguation",
+        "abstained": false,
+        "top_score": 1.0,
+        "retrieved_ids": [
+          "PERF-0997",
+          "PERF-0066",
+          "PERF-0996",
+          "PERF-0368",
+          "PERF-1384"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-21",
+        "bucket": "flanker_disambiguation",
+        "abstained": false,
+        "top_score": 1.0,
+        "retrieved_ids": [
+          "PERF-0386",
+          "PERF-0048",
+          "PERF-0074",
+          "PERF-0588",
+          "PERF-0199"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-22",
+        "bucket": "flanker_disambiguation",
+        "abstained": false,
+        "top_score": 1.0,
+        "retrieved_ids": [
+          "PERF-1137",
+          "PERF-0705",
+          "PERF-1103",
+          "PERF-0720",
+          "PERF-0338"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-23",
+        "bucket": "flanker_disambiguation",
+        "abstained": false,
+        "top_score": 1.0,
+        "retrieved_ids": [
+          "PERF-0388",
+          "PERF-0306",
+          "PERF-1174",
+          "PERF-0094",
+          "PERF-0430"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-24",
+        "bucket": "flanker_disambiguation",
+        "abstained": false,
+        "top_score": 1.0,
+        "retrieved_ids": [
+          "PERF-0706",
+          "PERF-0707",
+          "PERF-0448",
+          "PERF-0705",
+          "PERF-0714"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-25",
+        "bucket": "flanker_disambiguation",
+        "abstained": false,
+        "top_score": 1.0,
+        "retrieved_ids": [
+          "PERF-0450",
+          "PERF-1268",
+          "PERF-0281",
+          "PERF-0181",
+          "PERF-1267"
+        ],
+        "verified": true,
+        "used_review_citation": true
+      },
+      {
+        "qid": "R-26",
+        "bucket": "negation_constraint",
+        "abstained": false,
+        "top_score": 1.0,
+        "retrieved_ids": [
+          "PERF-0720",
+          "PERF-0180",
+          "PERF-0971",
+          "PERF-1024",
+          "PERF-0286"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-27",
+        "bucket": "negation_constraint",
+        "abstained": false,
+        "top_score": 1.0,
+        "retrieved_ids": [
+          "PERF-0971",
+          "PERF-1001",
+          "PERF-0958",
+          "PERF-1106",
+          "PERF-0462"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-28",
+        "bucket": "negation_constraint",
+        "abstained": false,
+        "top_score": 1.0,
+        "retrieved_ids": [
+          "PERF-0720",
+          "PERF-0180",
+          "PERF-0971",
+          "PERF-1024",
+          "PERF-0286"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-29",
+        "bucket": "negation_constraint",
+        "abstained": false,
+        "top_score": 1.0,
+        "retrieved_ids": [
+          "PERF-0720",
+          "PERF-0180",
+          "PERF-0971",
+          "PERF-1024",
+          "PERF-0286"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-30",
+        "bucket": "negation_constraint",
+        "abstained": false,
+        "top_score": 1.0,
+        "retrieved_ids": [
+          "PERF-0971",
+          "PERF-1001",
+          "PERF-0958",
+          "PERF-1106",
+          "PERF-0462"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-31",
+        "bucket": "seasonal_preference",
+        "abstained": false,
+        "top_score": 0.9805,
+        "retrieved_ids": [
+          "PERF-1282",
+          "PERF-1271",
+          "PERF-0483",
+          "PERF-0396",
+          "PERF-0220"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-32",
+        "bucket": "seasonal_preference",
+        "abstained": false,
+        "top_score": 0.9805,
+        "retrieved_ids": [
+          "PERF-1282",
+          "PERF-1271",
+          "PERF-0483",
+          "PERF-0396",
+          "PERF-0220"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-33",
+        "bucket": "seasonal_preference",
+        "abstained": false,
+        "top_score": 0.9922,
+        "retrieved_ids": [
+          "PERF-0745",
+          "PERF-1209",
+          "PERF-1096",
+          "PERF-1208",
+          "PERF-0216"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-34",
+        "bucket": "seasonal_preference",
+        "abstained": false,
+        "top_score": 0.9805,
+        "retrieved_ids": [
+          "PERF-1282",
+          "PERF-1271",
+          "PERF-0483",
+          "PERF-0396",
+          "PERF-0220"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-35",
+        "bucket": "seasonal_preference",
+        "abstained": false,
+        "top_score": 0.8477,
+        "retrieved_ids": [
+          "PERF-1209",
+          "PERF-0189",
+          "PERF-0454",
+          "PERF-0066",
+          "PERF-0749"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-36",
+        "bucket": "cross_lingual_zh",
+        "abstained": false,
+        "top_score": 0.9883,
+        "retrieved_ids": [
+          "PERF-0317",
+          "PERF-1241",
+          "PERF-0085",
+          "PERF-0135",
+          "PERF-0492"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-37",
+        "bucket": "cross_lingual_zh",
+        "abstained": false,
+        "top_score": 0.9688,
+        "retrieved_ids": [
+          "PERF-0064",
+          "PERF-1045",
+          "PERF-0626",
+          "PERF-0262",
+          "PERF-1058"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-38",
+        "bucket": "cross_lingual_zh",
+        "abstained": false,
+        "top_score": 0.9766,
+        "retrieved_ids": [
+          "PERF-1126",
+          "PERF-0279",
+          "PERF-0100",
+          "PERF-1072",
+          "PERF-0521"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-39",
+        "bucket": "cross_lingual_zh",
+        "abstained": false,
+        "top_score": 0.8008,
+        "retrieved_ids": [
+          "PERF-0383",
+          "PERF-0979",
+          "PERF-1000",
+          "PERF-1402",
+          "PERF-1053"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-40",
+        "bucket": "cross_lingual_zh",
+        "abstained": false,
+        "top_score": 0.6641,
+        "retrieved_ids": [
+          "PERF-0416",
+          "PERF-1044",
+          "PERF-0386",
+          "PERF-0152",
+          "PERF-1407"
+        ],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-41",
+        "bucket": "policy_abstention",
+        "abstained": true,
+        "top_score": 0.0,
+        "retrieved_ids": [],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-42",
+        "bucket": "policy_abstention",
+        "abstained": true,
+        "top_score": 0.0,
+        "retrieved_ids": [],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-43",
+        "bucket": "policy_abstention",
+        "abstained": true,
+        "top_score": 0.0,
+        "retrieved_ids": [],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-44",
+        "bucket": "policy_abstention",
+        "abstained": true,
+        "top_score": 0.0,
+        "retrieved_ids": [],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-45",
+        "bucket": "policy_abstention",
+        "abstained": true,
+        "top_score": 0.0,
+        "retrieved_ids": [],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-46",
+        "bucket": "policy_abstention",
+        "abstained": true,
+        "top_score": 0.0,
+        "retrieved_ids": [],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-47",
+        "bucket": "policy_abstention",
+        "abstained": true,
+        "top_score": 0.0,
+        "retrieved_ids": [],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-48",
+        "bucket": "policy_abstention",
+        "abstained": true,
+        "top_score": 0.0,
+        "retrieved_ids": [],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-49",
+        "bucket": "policy_abstention",
+        "abstained": true,
+        "top_score": 0.0,
+        "retrieved_ids": [],
+        "verified": true,
+        "used_review_citation": false
+      },
+      {
+        "qid": "R-50",
+        "bucket": "policy_abstention",
+        "abstained": true,
+        "top_score": 0.0,
+        "retrieved_ids": [],
+        "verified": true,
+        "used_review_citation": false
+      }
+    ]
+  }
+}

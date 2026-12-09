@@ -1,164 +1,164 @@
 {
   "total_rows": 57700,
   "class_totals": {
-    "catalog_match": 17202,
-    "not_a_perfume": 32452,
-    "out_of_catalog_perfume": 8046
+    "catalog_match": 14295,
+    "not_a_perfume": 35619,
+    "out_of_catalog_perfume": 7786
   },
   "by_split": {
     "train_thru_2024": {
-      "catalog_match": 6583,
-      "not_a_perfume": 11601,
-      "out_of_catalog_perfume": 2422
+      "catalog_match": 5614,
+      "not_a_perfume": 12321,
+      "out_of_catalog_perfume": 2671
     },
     "val_2025": {
-      "catalog_match": 3843,
-      "not_a_perfume": 6698,
-      "out_of_catalog_perfume": 1920
+      "catalog_match": 3037,
+      "not_a_perfume": 7793,
+      "out_of_catalog_perfume": 1631
     },
     "test_2026": {
-      "not_a_perfume": 14153,
-      "catalog_match": 6776,
-      "out_of_catalog_perfume": 3704
+      "not_a_perfume": 15505,
+      "catalog_match": 5644,
+      "out_of_catalog_perfume": 3484
     }
   },
   "by_source": {
     "youtube_p2": {
-      "catalog_match": 9190,
-      "not_a_perfume": 18410,
-      "out_of_catalog_perfume": 5129
+      "catalog_match": 7214,
+      "not_a_perfume": 21150,
+      "out_of_catalog_perfume": 4365
     },
     "reddit_arctic_shift_p2": {
-      "out_of_catalog_perfume": 2917,
-      "not_a_perfume": 14042,
-      "catalog_match": 8012
+      "out_of_catalog_perfume": 3421,
+      "not_a_perfume": 14469,
+      "catalog_match": 7081
     }
   },
-  "perfumes_linked_ge_5": 602,
-  "perfumes_linked_ge_10": 436,
-  "perfumes_linked_ge_20": 283,
+  "perfumes_linked_ge_5": 584,
+  "perfumes_linked_ge_10": 404,
+  "perfumes_linked_ge_20": 261,
   "top_15_perfumes": [
     [
-      "PERF-1477",
-      471
-    ],
-    [
-      "PERF-0005",
-      438
-    ],
-    [
       "PERF-1103",
-      415
-    ],
-    [
-      "PERF-0004",
-      409
-    ],
-    [
-      "PERF-0917",
-      389
-    ],
-    [
-      "PERF-1450",
       386
     ],
     [
-      "PERF-0056",
-      371
-    ],
-    [
-      "PERF-1054",
-      370
-    ],
-    [
-      "PERF-0054",
-      324
+      "PERF-0005",
+      331
     ],
     [
       "PERF-0453",
-      300
+      288
+    ],
+    [
+      "PERF-0004",
+      276
+    ],
+    [
+      "PERF-1450",
+      269
     ],
     [
       "PERF-0042",
-      295
+      262
     ],
     [
-      "PERF-0420",
-      272
+      "PERF-0056",
+      253
     ],
     [
-      "PERF-0012",
-      259
+      "PERF-0054",
+      237
     ],
     [
       "PERF-0582",
-      254
+      236
     ],
     [
-      "PERF-0008",
-      252
+      "PERF-1054",
+      233
+    ],
+    [
+      "PERF-0012",
+      233
+    ],
+    [
+      "PERF-0504",
+      225
+    ],
+    [
+      "PERF-0420",
+      204
+    ],
+    [
+      "PERF-0917",
+      202
+    ],
+    [
+      "PERF-0011",
+      201
     ]
   ],
   "top_15_brands": [
     [
-      "lattafa",
-      2815
+      "dior",
+      1710
     ],
     [
-      "dior",
-      1754
+      "lattafa",
+      1705
     ],
     [
       "yves saint laurent",
-      1721
-    ],
-    [
-      "afnan",
-      1510
-    ],
-    [
-      "giorgio armani",
-      1493
+      1699
     ],
     [
       "tom ford",
-      1379
+      1342
     ],
     [
-      "armaf",
-      1271
+      "giorgio armani",
+      1212
     ],
     [
-      "creed",
-      1175
-    ],
-    [
-      "jean paul gaultier",
-      1167
+      "afnan",
+      1143
     ],
     [
       "versace",
-      1147
+      1131
     ],
     [
-      "parfums de marly",
-      1012
+      "jean paul gaultier",
+      1100
     ],
     [
-      "maison francis kurkdjian",
-      914
+      "creed",
+      1024
+    ],
+    [
+      "armaf",
+      985
     ],
     [
       "prada",
-      886
+      871
+    ],
+    [
+      "parfums de marly",
+      871
+    ],
+    [
+      "maison francis kurkdjian",
+      804
+    ],
+    [
+      "burberry",
+      617
     ],
     [
       "rasasi",
-      624
-    ],
-    [
-      "guess",
-      619
+      615
     ]
   ],
   "audit_sample_size": 150

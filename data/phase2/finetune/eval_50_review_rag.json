@@ -2,9 +2,9 @@
   {
     "qid": "R-01",
     "bucket": "review_longevity",
-    "query": "Does Yves Saint Laurent Y Eau de Parfum actually last long according to reviewers?",
+    "query": "Does French Avenue Liquid Brun actually last long according to reviewers?",
     "expected_ids": [
-      "PERF-1477"
+      "PERF-1103"
     ],
     "needs_review_evidence": true,
     "should_abstain": false
@@ -22,9 +22,9 @@
   {
     "qid": "R-03",
     "bucket": "review_general",
-    "query": "What do people say about French Avenue Liquid Brun?",
+    "query": "What do people say about Rasasi Hawas Ice?",
     "expected_ids": [
-      "PERF-1103"
+      "PERF-0453"
     ],
     "needs_review_evidence": true,
     "should_abstain": false
@@ -42,9 +42,9 @@
   {
     "qid": "R-05",
     "bucket": "review_blind_buy",
-    "query": "Is Giorgio Armani Stronger With You a safe blind buy based on community reviews?",
+    "query": "Is Versace Eros Eau de Parfum a safe blind buy based on community reviews?",
     "expected_ids": [
-      "PERF-0917"
+      "PERF-1450"
     ],
     "needs_review_evidence": true,
     "should_abstain": false
@@ -52,9 +52,9 @@
   {
     "qid": "R-06",
     "bucket": "review_longevity",
-    "query": "Does Versace Eros Eau de Parfum actually last long according to reviewers?",
+    "query": "Does Versace Dylan Blue actually last long according to reviewers?",
     "expected_ids": [
-      "PERF-1450"
+      "PERF-0042"
     ],
     "needs_review_evidence": true,
     "should_abstain": false
@@ -72,17 +72,7 @@
   {
     "qid": "R-08",
     "bucket": "review_general",
-    "query": "What do people say about Dior Sauvage Eau de Parfum?",
-    "expected_ids": [
-      "PERF-1054"
-    ],
-    "needs_review_evidence": true,
-    "should_abstain": false
-  },
-  {
-    "qid": "R-09",
-    "bucket": "review_season",
-    "query": "Is Lattafa Khamrah good for hot summer weather or too cloying?",
+    "query": "What do people say about Lattafa Khamrah?",
     "expected_ids": [
       "PERF-0054"
     ],
@@ -90,47 +80,7 @@
     "should_abstain": false
   },
   {
-    "qid": "R-10",
-    "bucket": "review_blind_buy",
-    "query": "Is Rasasi Hawas Ice a safe blind buy based on community reviews?",
-    "expected_ids": [
-      "PERF-0453"
-    ],
-    "needs_review_evidence": true,
-    "should_abstain": false
-  },
-  {
-    "qid": "R-11",
-    "bucket": "review_longevity",
-    "query": "Does Versace Dylan Blue actually last long according to reviewers?",
-    "expected_ids": [
-      "PERF-0042"
-    ],
-    "needs_review_evidence": true,
-    "should_abstain": false
-  },
-  {
-    "qid": "R-12",
-    "bucket": "review_price_value",
-    "query": "Is Giorgio Armani Acqua di Gioia worth the price or overhyped?",
-    "expected_ids": [
-      "PERF-0420"
-    ],
-    "needs_review_evidence": true,
-    "should_abstain": false
-  },
-  {
-    "qid": "R-13",
-    "bucket": "review_general",
-    "query": "What do people say about Yves Saint Laurent Black Opium?",
-    "expected_ids": [
-      "PERF-0012"
-    ],
-    "needs_review_evidence": true,
-    "should_abstain": false
-  },
-  {
-    "qid": "R-14",
+    "qid": "R-09",
     "bucket": "review_season",
     "query": "Is Dior Sauvage Elixir good for hot summer weather or too cloying?",
     "expected_ids": [
@@ -140,11 +90,61 @@
     "should_abstain": false
   },
   {
+    "qid": "R-10",
+    "bucket": "review_blind_buy",
+    "query": "Is Dior Sauvage Eau de Parfum a safe blind buy based on community reviews?",
+    "expected_ids": [
+      "PERF-1054"
+    ],
+    "needs_review_evidence": true,
+    "should_abstain": false
+  },
+  {
+    "qid": "R-11",
+    "bucket": "review_longevity",
+    "query": "Does Yves Saint Laurent Black Opium actually last long according to reviewers?",
+    "expected_ids": [
+      "PERF-0012"
+    ],
+    "needs_review_evidence": true,
+    "should_abstain": false
+  },
+  {
+    "qid": "R-12",
+    "bucket": "review_price_value",
+    "query": "Is Nautica Voyage worth the price or overhyped?",
+    "expected_ids": [
+      "PERF-0504"
+    ],
+    "needs_review_evidence": true,
+    "should_abstain": false
+  },
+  {
+    "qid": "R-13",
+    "bucket": "review_general",
+    "query": "What do people say about Giorgio Armani Acqua di Gioia?",
+    "expected_ids": [
+      "PERF-0420"
+    ],
+    "needs_review_evidence": true,
+    "should_abstain": false
+  },
+  {
+    "qid": "R-14",
+    "bucket": "review_season",
+    "query": "Is Giorgio Armani Stronger With You good for hot summer weather or too cloying?",
+    "expected_ids": [
+      "PERF-0917"
+    ],
+    "needs_review_evidence": true,
+    "should_abstain": false
+  },
+  {
     "qid": "R-15",
     "bucket": "review_blind_buy",
-    "query": "Is Parfums de Marly Layton a safe blind buy based on community reviews?",
+    "query": "Is Kilian Paris Angels' Share a safe blind buy based on community reviews?",
     "expected_ids": [
-      "PERF-0008"
+      "PERF-0011"
     ],
     "needs_review_evidence": true,
     "should_abstain": false
@@ -272,9 +272,9 @@
   {
     "qid": "R-28",
     "bucket": "negation_constraint",
-    "query": "Fresh citrus woody fragrance with sandalwood, not sweet or vanilla.",
+    "query": "Fresh citrus woody fragrance with vetiver, not sweet or vanilla.",
     "expected_ids": [
-      "PERF-1160"
+      "PERF-1173"
     ],
     "needs_review_evidence": false,
     "should_abstain": false
@@ -282,7 +282,7 @@
   {
     "qid": "R-29",
     "bucket": "negation_constraint",
-    "query": "Fresh citrus woody fragrance with sandalwood, not sweet or vanilla.",
+    "query": "Fresh citrus woody fragrance with vetiver, not sweet or vanilla.",
     "expected_ids": [
       "PERF-0769"
     ],
@@ -304,7 +304,7 @@
     "bucket": "seasonal_preference",
     "query": "Cozy winter evening perfume with vanilla and sandalwood.",
     "expected_ids": [
-      "PERF-0258"
+      "PERF-0264"
     ],
     "needs_review_evidence": false,
     "should_abstain": false
@@ -312,9 +312,9 @@
   {
     "qid": "R-32",
     "bucket": "seasonal_preference",
-    "query": "Cozy winter evening perfume with vanilla and vetiver.",
+    "query": "Cozy winter evening perfume with vanilla and sandalwood.",
     "expected_ids": [
-      "PERF-0576"
+      "PERF-1037"
     ],
     "needs_review_evidence": false,
     "should_abstain": false
@@ -322,9 +322,9 @@
   {
     "qid": "R-33",
     "bucket": "seasonal_preference",
-    "query": "Cozy winter evening perfume with vanilla and sandalwood.",
+    "query": "Cozy winter evening perfume with vanilla and oud.",
     "expected_ids": [
-      "PERF-1271"
+      "PERF-0812"
     ],
     "needs_review_evidence": false,
     "should_abstain": false
@@ -334,7 +334,7 @@
     "bucket": "seasonal_preference",
     "query": "Cozy winter evening perfume with vanilla and sandalwood.",
     "expected_ids": [
-      "PERF-0525"
+      "PERF-1389"
     ],
     "needs_review_evidence": false,
     "should_abstain": false
@@ -344,7 +344,7 @@
     "bucket": "seasonal_preference",
     "query": "Cozy winter evening perfume with vanilla and oakmoss.",
     "expected_ids": [
-      "PERF-1223"
+      "PERF-0685"
     ],
     "needs_review_evidence": false,
     "should_abstain": false
@@ -370,9 +370,9 @@
     "expected_ids": [
       "PERF-0001",
       "PERF-0007",
+      "PERF-0008",
       "PERF-0013",
-      "PERF-0016",
-      "PERF-0018"
+      "PERF-0016"
     ],
     "needs_review_evidence": false,
     "should_abstain": false
@@ -411,10 +411,10 @@
     "query": "低调高级的木质雪松香水",
     "expected_ids": [
       "PERF-0006",
-      "PERF-0011",
       "PERF-0026",
       "PERF-0032",
-      "PERF-0035"
+      "PERF-0035",
+      "PERF-0036"
     ],
     "needs_review_evidence": false,
     "should_abstain": false

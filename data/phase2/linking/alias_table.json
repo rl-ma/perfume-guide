@@ -1,7 +1,7 @@
 {
   "total_catalog_perfumes": 1496,
   "total_brands": 161,
-  "total_perfume_aliases": 2987,
+  "total_perfume_aliases": 2996,
   "brand_aliases": {
     "yves saint laurent": [
       "yves saint laurent",
@@ -335,6 +335,7 @@
       "zadig & voltaire"
     ],
     "ariana grande": [
+      "arianna grande",
       "ariana grande"
     ],
     "billie eilish": [
