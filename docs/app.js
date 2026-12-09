@@ -10,6 +10,11 @@
   let LLM_META = null;
 
   const statusPill = document.getElementById("status-pill");
+  const chatPanel = document.getElementById("chat-panel");
+  const chatMatteOverlay = document.getElementById("chat-matte-overlay");
+  const matteConnectForm = document.getElementById("matte-connect-form");
+  const matteUrlInput = document.getElementById("matte-url-input");
+  const matteStatus = document.getElementById("matte-status");
   const btnMobileMenu = document.getElementById("btn-mobile-menu");
   const wikiSidebar = document.querySelector(".wiki-sidebar");
   const advisorModeLabel = document.getElementById("advisor-mode-label");
@@ -124,7 +129,13 @@
     return url;
   }
 
+  function setChatUnlocked(unlocked) {
+    if (chatPanel) chatPanel.classList.toggle("is-locked", !unlocked);
+    if (chatMatteOverlay) chatMatteOverlay.classList.toggle("hidden", unlocked);
+  }
+
   function updateConnectionUI(connected, meta) {
+    setChatUnlocked(Boolean(connected && meta));
     if (connected && meta) {
       const shortModel = String(meta.llm || "Qwen3-4B").split("/").pop();
       const shortGpu = String(meta.device || "GPU").replace(/NVIDIA\s+/i, "");
@@ -134,12 +145,17 @@
       if (pipeEncoder && meta.encoder) pipeEncoder.textContent = meta.encoder;
       if (pipeReranker && meta.reranker) pipeReranker.textContent = meta.reranker;
       if (pipeDecoder && meta.llm) pipeDecoder.textContent = meta.llm;
+      if (matteStatus) {
+        matteStatus.textContent = "Connected!";
+        matteStatus.classList.remove("is-error");
+      }
     } else {
-      statusPill.textContent = CORPUS.length
-        ? `${CORPUS.length.toLocaleString()} perfumes indexed`
-        : "Loading catalog…";
+      statusPill.textContent = "Live LLM Offline · Launch Colab";
       statusPill.classList.remove("is-live");
-      advisorModeLabel.textContent = `(static catalog mode · ${CORPUS.length ? CORPUS.length.toLocaleString() : "1,496"} perfumes)`;
+      advisorModeLabel.textContent = "(connect live LLM to chat)";
+      if (matteStatus && !matteStatus.classList.contains("is-error")) {
+        matteStatus.textContent = "Catalog Explorer, Analytics & Slides remain available anytime.";
+      }
     }
   }
 
@@ -558,6 +574,23 @@
     }).join("");
 
     renderPagination(totalPages);
+  }
+
+  if (matteConnectForm && matteUrlInput) {
+    matteConnectForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const raw = matteUrlInput.value.trim();
+      if (!raw) return;
+      if (matteStatus) {
+        matteStatus.textContent = "Connecting to live LLM…";
+        matteStatus.classList.remove("is-error");
+      }
+      const ok = await connectToLlm(raw);
+      if (!ok && matteStatus) {
+        matteStatus.textContent = "Could not reach /health at that URL. Check that Cell 2 is running in Colab.";
+        matteStatus.classList.add("is-error");
+      }
+    });
   }
 
   document.getElementById("chat-form").addEventListener("submit", (e) => {

@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261209a" />
+  <link rel="stylesheet" href="styles.css?v=20261209b" />
 </head>
 <body>
   <div class="wiki-topbar">
@@ -53,7 +53,26 @@
       <article class="wiki-article">
         <!-- TAB 1: FRAGRANCE ADVISOR -->
         <section id="tab-advisor" class="panel active">
-          <div class="chat-panel">
+          <div class="chat-panel is-locked" id="chat-panel">
+            <!-- Frosted Matte Overlay (visible until connected to Live LLM) -->
+            <div id="chat-matte-overlay" class="chat-matte-overlay">
+              <div class="matte-card">
+                <div class="matte-badge">❖ Live Grounded RAG Offline</div>
+                <h2 class="matte-title">Connect Live LLM to Unlock the Advisor</h2>
+                <p class="matte-desc">
+                  Start the pre-filled Colab GPU notebook (<code>BAAI/bge-m3</code> + <code>bge-reranker-v2-m3</code> + <code>Qwen3-4B</code> + <code>703</code> Community Review Cards), then click its printed link or paste the tunnel URL below.
+                </p>
+                <a href="https://colab.research.google.com/github/rl-ma/perfume-guide/blob/main/Launch_Live_PerfumePedia_RAG.ipynb" target="_blank" rel="noopener noreferrer" class="matte-primary-btn">
+                  ⚡ Launch Live LLM in Colab ↗
+                </a>
+                <form id="matte-connect-form" class="matte-connect-row">
+                  <input type="url" id="matte-url-input" placeholder="Paste https://xxxx.trycloudflare.com" autocomplete="off" />
+                  <button type="submit" id="matte-connect-btn" class="wiki-btn">Connect</button>
+                </form>
+                <div id="matte-status" class="matte-status">Checking live backend…</div>
+              </div>
+            </div>
+
             <div class="chat-header">
               <span><strong>Fragrance Advisor</strong> <span class="muted" id="advisor-mode-label">(connecting to live RAG…)</span></span>
               <div class="chat-header-controls">
@@ -462,6 +481,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=20261209a"></script>
+  <script src="app.js?v=20261209b"></script>
 </body>
 </html>
