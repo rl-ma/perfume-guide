@@ -800,6 +800,27 @@ input:focus {
 }
 
 /* Community Review Verdict Strip */
+.colab-launch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: var(--radius-sm);
+  background: rgba(92, 131, 105, 0.24);
+  border: 1px solid rgba(122, 166, 137, 0.55);
+  color: #e6f3ea;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+}
+.colab-launch-btn:hover {
+  background: rgba(92, 131, 105, 0.42);
+  border-color: var(--sage-bright);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
 .cite-rev {
   background: rgba(92, 131, 105, 0.24) !important;
   color: #cfe6d6 !important;

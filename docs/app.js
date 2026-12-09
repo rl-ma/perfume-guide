@@ -622,26 +622,31 @@
       if (!LLM_BASE_URL) statusPill.textContent = "Catalog load failed";
     });
 
-  // Auto-connect priority: 1) ?api= URL param, 2) docs/live_endpoint.json (for QR code), 3) localStorage
+  // Auto-connect priority: 1) ?api= URL param, 2) same-origin /health (HF Spaces / self-hosted), 3) live_endpoint.json, 4) localStorage
   const params = new URLSearchParams(window.location.search);
   const paramApi = params.get("api");
   let savedApi = "";
   try { savedApi = localStorage.getItem(STORAGE_KEY) || ""; } catch (_e) {}
-  if (paramApi) {
-    connectToLlm(paramApi);
-  } else {
-    fetch("live_endpoint.json?t=" + Date.now(), { cache: "no-store" })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((cfg) => {
-        const cfgApi = cfg && cfg.api ? String(cfg.api).trim() : "";
-        if (cfgApi) {
-          connectToLlm(cfgApi);
-        } else if (savedApi) {
-          connectToLlm(savedApi);
-        }
-      })
-      .catch(() => {
-        if (savedApi) connectToLlm(savedApi);
-      });
+
+  async function autoConnect() {
+    if (paramApi) {
+      await connectToLlm(paramApi);
+      return;
+    }
+    if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+      const sameOriginOk = await connectToLlm(window.location.origin);
+      if (sameOriginOk) return;
+    }
+    try {
+      const r = await fetch("live_endpoint.json?t=" + Date.now(), { cache: "no-store" });
+      const cfg = r.ok ? await r.json() : null;
+      const cfgApi = cfg && cfg.api ? String(cfg.api).trim() : "";
+      if (cfgApi) {
+        await connectToLlm(cfgApi);
+        return;
+      }
+    } catch (_e) {}
+    if (savedApi) await connectToLlm(savedApi);
   }
+  autoConnect();
 })();
