@@ -1,30 +1,26 @@
-<p align="center">
-  <img src="./assets/readme/hero.svg" width="100%" alt="perfumepedia: social media text analytics and grounded RAG fragrance encyclopedia">
-</p>
+# PerfumePedia
 
-<h3 align="center">Ask in plain language, get grounded fragrance recommendations</h3>
+**Ask in plain language, get grounded fragrance recommendations**
 
-<p align="center">
-  57,700 community fragrance discussions distilled into aspect sentiment, paired with a cited 1,496-perfume RAG engine.<br>
-  <a href="https://rl-ma.github.io/perfumepedia/"><strong>Live Static Wiki Demo</strong></a> · McGill MMA (INSY 669 / 670)
-</p>
+57,700 community fragrance discussions distilled into aspect sentiment, paired with a cited 1,496-perfume RAG engine.  
+<a href="https://rl-ma.github.io/perfumepedia/"><strong>Live Static Wiki Demo</strong></a> · McGill MMA (INSY 669 / 670)
 
-<br>
+---
 
-<p align="center">
-  <img src="./assets/readme/section-what.svg" width="100%" alt="01 What it does: 57k community reviews distilled into a cited fragrance encyclopedia">
-</p>
+## 01 · What it does
+
+*57k community reviews distilled into a cited fragrance encyclopedia.*
 
 - **Grounded recommendations, zero hallucinations.** Retrieves from `1,496` normalized fragrances (`100%` note coverage) with **`100%` citation validity**, **`96.0%` faithfulness**, and **`100%` out-of-scope abstention** on policy/medical queries.
 - **Understands fragrance slang.** Three-teacher LLM distillation into `SetFit BGE-large` hits **`0.7939` locked 2026 test F1** (`95.67%` accuracy, `100%` slang probe) — beating `Twitter-RoBERTa` by `+0.154` F1.
 - **Separates hype from value.** Full-corpus aspect analytics (`9,897` comments, `2,635` brand mentions) reveals luxury houses facing sharp value pushback (`12–29%` value sentiment) while Middle Eastern houses (`Lattafa`, `Armaf`, `Afnan`) win on longevity and price.
 - **Works natively across languages.** `Qwen3-Embedding-4B` + `BAAI/bge-reranker-v2-m3` reaches **`100%` R@5** and **`0.920` MRR@5** on native Chinese queries in `138.4 ms` — no translation step needed.
 
-<br>
+---
 
-<p align="center">
-  <img src="./assets/readme/section-how.svg" width="100%" alt="02 How it works: teacher-student sentiment distillation meets hybrid RAG reranking">
-</p>
+## 02 · How it works
+
+*Teacher-student sentiment distillation meets hybrid rag reranking.*
 
 1. **Collect multi-year community data.** Gather `35,000` YouTube comments (`397` videos) and `25,603` 5-year Reddit posts (`60` months) alongside `1,496` CC BY 4.0 fragrances (`1,479` Scento + `17` Khuloud).
 2. **Enforce leakage-free splits.** Hash `author_id` (`SHA-256`) and split chronologically + user-disjoint across all four seasons (`20,606` train thru 2024 / `12,461` val 2025 / `24,633` locked test 2026).
@@ -32,11 +28,11 @@
 4. **Retrieve and rerank.** Hybrid BM25/FAISS retrieval upgraded with `Qwen3-Embedding-4B` + `BAAI/bge-reranker-v2-m3` lifts in-domain policy abstention from `0% → 100%` (`Balanced Score 0.750`).
 5. **Generate fast, cited answers.** `vLLM Qwen3-30B-A3B-FP8` cuts generation latency **11.9×** (`2.29s → 0.192s`), audited by a 72B LLM-as-a-Judge (`4.15/5` helpfulness).
 
-<br>
+---
 
-<p align="center">
-  <img src="./assets/readme/section-start.svg" width="100%" alt="03 Get started: browse the live wiki, or launch the local RAG server">
-</p>
+## 03 · Get started
+
+*Browse the live wiki, or launch the local rag server.*
 
 ### Option 1 · Browse the live wiki
 
@@ -90,8 +86,6 @@ research_notes/08_phase2_roadmap.md        Remaining production backlog
 
 </details>
 
-<br>
+---
 
-<p align="center">
-  INSY 669 / 670 · McGill Desautels MMA · Built with Python, PyTorch, SetFit &amp; vLLM
-</p>
+*INSY 669 / 670 · McGill Desautels MMA · Built with Python, PyTorch, SetFit &amp; vLLM*
